@@ -4,29 +4,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f4f1e8">
-<meta name="description" content="Dubai Hair Artist — Men's grooming, haircuts and beard styling in Istanbul.">
-<meta property="og:title" content="Dubai Hair Artist — Istanbul">
-<meta property="og:description" content="Discover your next look. Explore our services and request an appointment.">
+<meta name="theme-color" content="#121210">
+<meta name="description" content="Dubai Hair Artist — Haircuts, beard styling and grooming in Fatih, Istanbul.">
+<meta property="og:title" content="Dubai Hair Artist | The Art of the Cut">
+<meta property="og:description" content="Discover your next style. Fatih, Istanbul.">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/jpeg" href="logo.jpg">
-<title>Dubai Hair Artist — Istanbul</title>
+<link rel="icon" href="assets/logo.webp" type="image/webp">
+<title>Dubai Hair Artist — The Art of the Cut</title>
 
 <style>
 
-/* =========================================
+/* ===========================================
    BRANDCRAFT SIGNATURE DIGITAL EXPERIENCE
-   DUBAI HAIR ARTIST
-========================================= */
+   DUBAI HAIR ARTIST V4
+=========================================== */
 
 :root {
-  --paper: #f4f1e8;
-  --ink: #151612;
-  --gold: #e9c66e;
-  --muted: #69685e;
-  --line: #15161220;
-  --radius: 28px;
-  --dark: #171814;
+  --bg: #121210;
+  --ink: #f7f4eb;
+  --paper: #f1eee5;
+  --gold: #e8bd78;
+  --muted: #b2afa7;
+  --line: #ffffff20;
+  --dark: #1d1d1a;
+  --max: 1320px;
+  --ease: cubic-bezier(.2,.7,.2,1);
 }
 
 * {
@@ -35,27 +37,19 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
 
 body {
   margin: 0;
-  background: var(--paper);
+  background: var(--bg);
   color: var(--ink);
-  font: 15px/1.55 system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+  font: 15px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
-button,input,select {
-  font: inherit;
-}
-
-button,a {
-  touch-action: manipulation;
-}
-
-button {
-  cursor: pointer;
-  color: inherit;
+body:has(dialog[open]) {
+  overflow: hidden;
 }
 
 a {
@@ -63,21 +57,44 @@ a {
   text-decoration: none;
 }
 
+button,input,select {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+  cursor: pointer;
+}
+
+button,a,input,select {
+  -webkit-tap-highlight-color: transparent;
+}
+
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 2px solid #ad781a;
+  outline: 3px solid #d7a34c;
   outline-offset: 4px;
 }
 
-::selection {
-  background: var(--gold);
-  color: var(--ink);
+button:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+img {
+  display: block;
+  max-width: 100%;
 }
 
 [hidden] {
   display: none !important;
+}
+
+.wrap {
+  width: min(var(--max),calc(100% - 64px));
+  margin-inline: auto;
 }
 
 .ico {
@@ -88,19 +105,20 @@ select:focus-visible {
   stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
-  flex-shrink: 0;
+  flex: none;
 }
 
-.shell {
-  max-width: 1240px;
-  width: calc(100% - 56px);
-  margin: auto;
-}
-
-.eyebrow {
-  font: 700 10px/1.3 system-ui,sans-serif;
-  letter-spacing: .16em;
+.tag {
+  font: 700 10px/1.4 system-ui,sans-serif;
+  letter-spacing: .18em;
+  direction: ltr;
+  unicode-bidi: isolate;
   text-transform: uppercase;
+}
+
+.num {
+  font: 600 12px/1.4 system-ui,sans-serif;
+  letter-spacing: .12em;
   direction: ltr;
   unicode-bidi: isolate;
 }
@@ -109,653 +127,888 @@ select:focus-visible {
   color: var(--muted);
 }
 
-/* BUTTON SYSTEM */
+.gold {
+  color: var(--gold);
+}
 
-.pill {
+/* PREMIUM BUTTONS */
+
+.btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  min-height: 50px;
-  padding: 12px 20px;
-  border: 0;
-  border-radius: 100px;
-  font-weight: 750;
-  transition: transform .22s,background .22s;
+  gap: 13px;
+  border: 1px solid transparent;
+  min-height: 52px;
+  padding: 12px 23px;
+  border-radius: 8px;
+  font-weight: 800;
+  transition:
+    transform .25s var(--ease),
+    background .25s;
+  white-space: nowrap;
 }
 
-.pill:hover {
-  transform: translateY(-2px);
+.btn:hover {
+  transform: translateY(-3px);
 }
 
-.pill:active {
+.btn:active {
   transform: scale(.98);
 }
 
-.gold {
+.btn-gold {
   background: var(--gold);
+  color: #18130d;
+}
+
+.btn-gold:hover {
+  background: #f6d59c;
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: #ffffff43;
   color: var(--ink);
 }
 
-.black {
-  background: var(--ink);
-  color: white;
-}
-
-.outline {
-  background: transparent;
-  border: 1px solid var(--line);
+.btn-dark {
+  background: var(--bg);
+  color: var(--ink);
 }
 
 .circle {
-  border: 1px solid var(--line);
-  background: transparent;
-  border-radius: 50%;
-  width: 43px;
-  height: 43px;
   display: grid;
   place-items: center;
-  flex-shrink: 0;
+  width: 43px;
+  height: 43px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  flex: none;
 }
 
-/* =========================================
-   NAVIGATION & OFFICIAL LOGO
-========================================= */
-
-.header {
-  height: 86px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
+.circle:hover {
+  background: #ffffff12;
 }
 
-.wordmark {
-  direction: ltr;
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  font-weight: 900;
-  letter-spacing: -.055em;
-  line-height: .92;
-  font-size: 19px;
+.skip {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 100;
+  background: var(--gold);
+  color: #111;
+  padding: 10px;
+  transform: translateY(-200%);
 }
 
-.original-logo {
-  display: block;
-  width: 56px;
-  height: 56px;
-  flex-shrink: 0;
-  object-fit: contain;
-  mix-blend-mode: multiply;
-  border-radius: 8px;
+.skip:focus {
+  transform: none;
 }
 
-.wordmark small {
-  display: block;
-  font: 700 8px/1.4 system-ui,sans-serif;
-  letter-spacing: .18em;
-  margin-top: 6px;
+/* ===========================================
+   HEADER & NAVIGATION
+=========================================== */
+
+.topline {
+  border-bottom: 1px solid var(--line);
+  font-size: 10px;
   color: var(--muted);
 }
 
-.header-tools {
+.topline .wrap {
+  height: 31px;
   display: flex;
   align-items: center;
-  gap: 9px;
+  justify-content: space-between;
   direction: ltr;
+  gap: 10px;
+}
+
+.topline a {
+  color: var(--gold);
+}
+
+.header {
+  height: 83px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  direction: ltr;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+}
+
+.brand-logo {
+  width: 56px;
+  height: 56px;
+  padding: 4px;
+  background: #fff;
+  object-fit: contain;
+  border-radius: 5px;
+}
+
+.brand-name {
+  font: 900 18px/.98 system-ui,sans-serif;
+  letter-spacing: -.07em;
+}
+
+.brand-name small {
+  display: block;
+  font: 700 8px/1.4 system-ui,sans-serif;
+  letter-spacing: .24em;
+  color: var(--gold);
+  margin-top: 7px;
+}
+
+.nav {
+  display: flex;
+  gap: 27px;
+  align-items: center;
+  direction: rtl;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.nav a {
+  color: #c8c5bc;
+}
+
+.nav a:hover {
+  color: var(--gold);
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .langs {
   display: flex;
-  background: #e8e4d9;
-  border-radius: 100px;
-  padding: 3px;
   gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  direction: ltr;
 }
 
 .langs button {
-  padding: 8px 12px;
-  font-size: 11px;
-  font-weight: 800;
   border: 0;
   background: transparent;
+  color: var(--muted);
+  padding: 6px 11px;
   border-radius: 100px;
-  color: #666357;
+  font: 750 11px/1.4 system-ui,sans-serif;
 }
 
-.langs button[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--paper);
+.langs button[aria-pressed=true] {
+  background: var(--gold);
+  color: #161411;
 }
 
-/* =========================================
-   SIGNATURE HERO EXPERIENCE
-========================================= */
-
-.hero {
-  display: grid;
-  grid-template-columns: 1fr 1.08fr;
-  border-radius: 36px;
-  overflow: hidden;
-  min-height: 520px;
-  background: var(--dark);
-  color: var(--paper);
-  position: relative;
-}
-
-.hero-copy {
-  padding: clamp(28px,5vw,72px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  position: relative;
-  z-index: 2;
-}
-
-.hero-copy .eyebrow {
-  color: #e9c66e;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-
-.hero-copy .eyebrow:before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border: 1px solid var(--gold);
-  transform: rotate(45deg);
-}
-
-h1 {
-  font-size: clamp(44px,5.3vw,83px);
-  line-height: 1.04;
-  letter-spacing: -.065em;
-  margin: 25px 0 16px;
-  font-weight: 850;
-}
-
-html[dir=rtl] h1 {
-  line-height: 1.17;
-  letter-spacing: -.045em;
-}
-
-h1 span {
-  display: block;
-}
-
-h1 .accent {
-  color: var(--gold);
-}
-
-.intro {
-  max-width: 31ch;
-  color: #c6c2b4;
-  font-size: 15px;
-  line-height: 1.85;
-  margin: 0 0 27px;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 9px;
-}
-
-.hero-actions .outline {
-  border-color: #ffffff2d;
-  color: var(--paper);
-}
-
-.place {
-  margin: 24px 0 0;
-  color: #bcb8aa;
+.header .book-top {
+  min-height: 43px;
+  padding: 8px 15px;
   font-size: 12px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
 }
 
-.place .ico {
+.header .book-top .ico {
   width: 17px;
   height: 17px;
-  color: var(--gold);
 }
 
-/* =========================================
-   REAL INTERACTIVE 3D STAGE
-========================================= */
+/* ===========================================
+   CINEMATIC HERO
+=========================================== */
 
-.stage {
+.hero {
   position: relative;
-  min-height: 490px;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  direction: ltr;
-  background: radial-gradient(
-    ellipse at 48% 34%,
-    #f3dd9c 0%,
-    #c8a25c 38%,
-    #765630 72%,
-    #272019 100%
-  );
   isolation: isolate;
-  touch-action: pan-y;
+  min-height: clamp(525px,49vw,665px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid #ffffff25;
+  border-radius: 12px;
+  direction: ltr;
+  background: #080808;
 }
 
-.stage:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    155deg,
-    #fff4 0%,
-    transparent 28%,
-    transparent 78%,
-    #15100b38 100%
-  );
-  pointer-events: none;
-  z-index: -1;
-}
-
-.orbit {
-  position: absolute;
-  width: 76%;
-  aspect-ratio: 1;
-  border: 1px solid #fff8;
-  transform: rotateX(66deg) rotateZ(-26deg);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 30px #fff1,
-    0 0 0 66px #fff1;
-  top: 15%;
-  pointer-events: none;
-}
-
-.stage-title {
-  position: absolute;
-  top: 23px;
-  left: 24px;
-  color: #2e2318;
-  font-weight: 800;
-  letter-spacing: .14em;
-  font-size: 10px;
-  z-index: 2;
-}
-
-.stage-caption {
-  position: absolute;
-  bottom: 25px;
-  left: 25px;
-  color: #fff5df;
-  font-size: 10px;
-  letter-spacing: .15em;
-  z-index: 2;
-}
-
-.stage-caption strong {
-  display: block;
-  font: italic 25px/1 Georgia,serif;
-  letter-spacing: -.04em;
-  margin-bottom: 5px;
-}
-
-.floor {
-  position: absolute;
-  bottom: 12%;
-  width: 70%;
-  height: 10%;
-  background: #25160480;
-  filter: blur(26px);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.stage canvas {
+.hero picture,
+.hero .hero-img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  z-index: -3;
+}
+
+.hero .hero-img {
+  object-fit: cover;
+  object-position: 70% 47%;
+  transform: scale(1.015);
+  transition: transform .7s var(--ease);
+}
+
+.hero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      #090908f2 0%,
+      #090908d9 27%,
+      #09090840 56%,
+      transparent 75%
+    ),
+    linear-gradient(
+      0deg,
+      #080808a8,
+      transparent 25%
+    );
+  z-index: -2;
+}
+
+.hero-copy {
+  position: relative;
+  width: 52%;
+  padding: clamp(30px,5.2vw,76px);
+  text-align: start;
+  direction: rtl;
+}
+
+.hero-copy .tag {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--gold);
+  letter-spacing: .16em;
+}
+
+.hero-copy .tag:before {
+  content: "";
   display: block;
-  z-index: 1;
-  pointer-events: none;
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
 }
 
-.fallback {
+.hero h1 {
+  margin: 25px 0 19px;
+  font-size: clamp(52px,6vw,91px);
+  line-height: 1.08;
+  letter-spacing: -.075em;
+  font-weight: 850;
+}
+
+.hero h1 span {
+  display: block;
+}
+
+.hero h1 span+span {
+  color: var(--gold);
+}
+
+html[dir=ltr] .hero-copy {
+  direction: ltr;
+}
+
+html[dir=rtl] .hero h1 {
+  letter-spacing: -.045em;
+  line-height: 1.19;
+}
+
+.intro {
+  color: #c6c3bb;
+  max-width: 35ch;
+  font-size: 15px;
+  margin: 0 0 25px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.hero-foot {
   position: absolute;
-  inset: 12% 12%;
-  width: 76%;
-  height: 76%;
-  filter: drop-shadow(8px 20px 15px #24140288);
-  z-index: 1;
-}
-
-.stage.ready .fallback {
-  visibility: hidden;
-}
-
-.spin {
-  position: absolute;
-  right: 20px;
   bottom: 20px;
-  width: 48px;
-  height: 48px;
-  border: 1px solid #fff7;
-  background: #211b1480;
-  color: #fff;
+  left: 25px;
+  right: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #e7e2d4a8;
+  pointer-events: none;
+  gap: 15px;
+}
+
+.hero-foot .tag {
+  font-size: 9px;
+}
+
+.hero-index {
+  position: absolute;
+  top: 21px;
+  right: 25px;
+  border: 1px solid #ffffff45;
+  border-radius: 100px;
+  padding: 6px 12px;
+  color: #f0eee2;
+  direction: ltr;
+  font-size: 10px;
+  letter-spacing: .12em;
+}
+
+/* ===========================================
+   INTERACTIVE 3D BRAND LOGO
+=========================================== */
+
+.badge3d {
+  position: absolute;
+  bottom: 49px;
+  right: 38px;
+  width: 110px;
+  height: 110px;
+  border: 0;
+  background: none;
+  perspective: 700px;
+  z-index: 3;
+  padding: 0;
+  transform: rotate(-9deg);
+}
+
+.badge-inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform:
+    rotateX(-12deg)
+    rotateY(calc(-18deg + var(--turn,0deg)));
+  transition: transform .65s var(--ease);
+}
+
+.badge3d:hover .badge-inner {
+  transform:
+    rotateX(8deg)
+    rotateY(calc(20deg + var(--turn,0deg)));
+}
+
+.badge-face,
+.badge-edge {
+  position: absolute;
+  inset: 0;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  z-index: 3;
-  backdrop-filter: blur(8px);
 }
 
-.spin:hover {
-  background: #211b14;
+.badge-face {
+  background: linear-gradient(
+    150deg,
+    #f5d795,
+    #ae7941 65%,
+    #f4d58d
+  );
+  box-shadow:
+    inset 0 0 0 1px #fff8,
+    inset 0 0 0 5px #b0854c,
+    inset 0 0 0 6px #f0d398;
+  backface-visibility: hidden;
 }
 
-/* =========================================
-   CONTACT ACTIONS
-========================================= */
+.badge-face img {
+  width: 77%;
+  height: 77%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  border-radius: 50%;
+  padding: 4px;
+}
 
-.actions {
+.badge-front {
+  transform: translateZ(7px);
+}
+
+.badge-back {
+  transform: rotateY(180deg) translateZ(7px);
+  color: #312316;
+  font: 900 23px/.9 system-ui;
+  letter-spacing: -.08em;
+  text-align: center;
+}
+
+.badge-back small {
+  display: block;
+  font-size: 8px;
+  letter-spacing: .08em;
+  margin-top: 5px;
+}
+
+.badge-edge {
+  background: #8b653b;
+  box-shadow: inset 0 0 0 2px #d4a961;
+  transform: translateZ(var(--z));
+}
+
+.hero-art-note {
+  position: absolute;
+  bottom: 49px;
+  right: 165px;
+  max-width: 130px;
+  color: #d6d2c5;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  line-height: 1.5;
+  text-align: right;
+  direction: ltr;
+}
+
+/* ===========================================
+   ANIMATED MARQUEE
+=========================================== */
+
+.ticker {
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin: 18px 0 0;
+  background: var(--gold);
+  color: #18140e;
+  direction: ltr;
+}
+
+.ticker-track {
+  width: max-content;
+  display: flex;
+  animation: marquee 27s linear infinite;
+}
+
+.ticker span {
+  font: 900 12px/1 system-ui,sans-serif;
+  letter-spacing: .1em;
+  padding: 13px 0;
+  white-space: nowrap;
+}
+
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* QUICK ACTIONS */
+
+.quick {
   display: grid;
   grid-template-columns: repeat(3,1fr);
-  gap: 10px;
-  margin: 12px 0 58px;
+  gap: 1px;
+  background: var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 76px;
 }
 
-.action {
+.quick a {
+  background: var(--bg);
   display: flex;
   align-items: center;
   gap: 12px;
-  background: #fffdf7;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  min-height: 79px;
-  padding: 13px 16px;
-  transition: .2s;
+  padding: 19px 12px;
+  font-size: 13px;
+  font-weight: 700;
 }
 
-.action:hover {
-  background: #eae6db;
-  transform: translateY(-2px);
+.quick .ico {
+  color: var(--gold);
 }
 
-.action b {
-  font-size: 14px;
+.quick small {
   display: block;
-}
-
-.action small {
+  color: var(--muted);
   font-size: 11px;
-  color: var(--muted);
+  font-weight: 400;
 }
 
-.action .tile {
-  height: 43px;
-  width: 43px;
-  border-radius: 13px;
-  display: grid;
-  place-items: center;
-  background: #e8e4d8;
-  color: var(--ink);
-  flex-shrink: 0;
-}
-
-.action .tile.wa {
-  background: #dcebdc;
-  color: #17603f;
-}
-
-.action .out {
+.quick .out {
   margin-inline-start: auto;
-  width: 17px;
-  height: 17px;
   color: var(--muted);
+  width: 17px;
 }
 
-/* =========================================
-   EDITORIAL SERVICE MENU
-========================================= */
+.quick a:hover {
+  background: var(--dark);
+}
+
+/* ===========================================
+   EDITORIAL LOOKBOOK
+=========================================== */
 
 .section {
-  margin: 0 0 56px;
+  margin: 0 0 76px;
 }
 
 .section-head {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 15px;
-  margin: 0 0 20px;
+  gap: 24px;
+  margin-bottom: 23px;
 }
 
 .section-head h2 {
-  font-size: clamp(28px,4.3vw,49px);
-  line-height: 1.05;
-  letter-spacing: -.055em;
   margin: 8px 0 0;
-  font-weight: 820;
+  font-size: clamp(33px,4.5vw,61px);
+  letter-spacing: -.065em;
+  line-height: 1.13;
+  font-weight: 840;
 }
 
-.section-head p {
-  font-size: 13px;
-  color: var(--muted);
-  max-width: 24ch;
-  margin: 0;
-}
-
-.service-layout {
-  display: grid;
-  grid-template-columns: .72fr 1fr;
-  gap: 12px;
-}
-
-.feature {
-  position: relative;
-  min-height: 340px;
-  overflow: hidden;
-  border-radius: var(--radius);
-  padding: 25px;
-  background: #dfc17d;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  text-align: start;
-  border: 0;
-  isolation: isolate;
-}
-
-.feature:before {
-  content: "DHA";
-  font: 900 clamp(100px,18vw,230px)/.8 system-ui,sans-serif;
-  letter-spacing: -.16em;
-  position: absolute;
-  inset-inline-end: 5%;
-  top: 20%;
-  color: #1f201010;
-  direction: ltr;
-  z-index: -1;
-}
-
-.feature:after {
-  content: "";
-  position: absolute;
-  inset-inline-end: -18%;
-  top: 5%;
-  width: 92%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 1px solid #35290b25;
-  box-shadow:
-    0 0 0 24px #35290b0b,
-    0 0 0 48px #35290b08;
-  z-index: -1;
-}
-
-.feature .feature-art {
-  width: 144px;
-  height: 144px;
-  display: grid;
-  place-items: center;
-  background: #191a14;
-  color: var(--gold);
-  border-radius: 40px 40px 40px 10px;
-  box-shadow:
-    0 22px 32px #4e35053b,
-    inset 0 1px 1px #fff4;
-  transform: rotate(-10deg);
-  margin: 12px auto;
-  transition: transform .3s;
-}
-
-.feature:hover .feature-art {
-  transform: rotate(-3deg) scale(1.05);
-}
-
-.feature-art .ico {
-  width: 75px;
-  height: 75px;
-  stroke-width: 1.3;
-}
-
-.feature strong {
-  font-size: clamp(27px,3vw,40px);
-  line-height: 1.15;
-  display: block;
+html[dir=rtl] .section-head h2 {
   letter-spacing: -.035em;
 }
 
-.feature small {
-  font-size: 13px;
-  display: block;
-  margin-top: 7px;
-}
-
-.service-menu {
-  display: grid;
-  gap: 0;
-  background: #fffdf7;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 3px 17px;
-}
-
-.service-row {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  min-height: 70px;
-  text-align: start;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  background: transparent;
-  padding: 12px 1px;
-  width: 100%;
-}
-
-.service-row:last-child {
-  border-bottom: 0;
-}
-
-.service-row:hover .row-icon {
-  background: #ead6a6;
-  transform: rotate(-6deg);
-}
-
-.service-row .row-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 13px;
-  background: #f0ece2;
-  display: grid;
-  place-items: center;
-  transition: .2s;
-  flex-shrink: 0;
-}
-
-.service-row b {
-  display: block;
-  font-size: 16px;
-}
-
-.service-row small {
-  display: block;
+.section-head p {
+  margin: 0;
   color: var(--muted);
-  font-size: 11px;
-  margin-top: 2px;
+  max-width: 33ch;
+  font-size: 13px;
 }
 
-.service-row .num {
-  font: 700 10px system-ui;
-  color: #807f70;
-  direction: ltr;
-  flex-shrink: 0;
+.filters {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
 }
 
-.service-row .out {
-  margin-inline-start: auto;
-  width: 18px;
-  color: #777466;
+.filter {
+  border: 1px solid var(--line);
+  padding: 8px 16px;
+  border-radius: 100px;
+  background: transparent;
+  color: #bcb9b0;
+  font-size: 12px;
+  font-weight: 650;
 }
 
-/* =========================================
-   SOCIAL EXPERIENCE
-========================================= */
+.filter[aria-pressed=true] {
+  background: var(--paper);
+  color: #141410;
+  border-color: var(--paper);
+}
 
-.social-grid {
+.look-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(4,minmax(0,1fr));
   gap: 12px;
 }
 
-.social {
+.look {
   position: relative;
+  isolation: isolate;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #1b1b18;
+  text-align: start;
+  padding: 0;
+  transition:
+    transform .3s var(--ease),
+    border-color .3s;
+}
+
+.look:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+}
+
+.look-photo {
+  display: block;
+  position: relative;
+  aspect-ratio: 4/4.7;
+  overflow: hidden;
+  background: #282722;
+}
+
+.look-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s var(--ease);
+}
+
+.look:hover img {
+  transform: scale(1.055);
+}
+
+.look-photo:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    #1116,
+    transparent 40%
+  );
+  pointer-events: none;
+}
+
+.look-index {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #141410b0;
+  border: 1px solid #ffffff44;
+  border-radius: 50%;
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  color: white;
+  z-index: 1;
+  font-size: 11px;
+  direction: ltr;
+}
+
+.look-copy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 13px 17px;
+}
+
+.look-copy b {
+  font-size: 17px;
+  display: block;
+}
+
+.look-copy small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.look-copy .out {
+  border: 1px solid var(--line);
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--gold);
+}
+
+.look-copy .out .ico {
+  width: 17px;
+  height: 17px;
+}
+
+.gallery-note {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 14px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gallery-note:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--gold);
+  border-radius: 50%;
+  flex: none;
+}
+
+/* ===========================================
+   SIGNATURE SERVICE MENU
+=========================================== */
+
+.menu {
+  background: var(--paper);
+  color: #191a16;
+  border-radius: 12px;
+  padding: clamp(22px,4vw,52px);
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: clamp(25px,5vw,70px);
+  position: relative;
+  overflow: hidden;
+}
+
+.menu .tag {
+  color: #775825;
+}
+
+.menu h2 {
+  font-size: clamp(35px,4.7vw,69px);
+  line-height: 1.07;
+  letter-spacing: -.055em;
+  margin: 17px 0 16px;
+}
+
+.menu p {
+  color: #5d5b52;
+  max-width: 30ch;
+  font-size: 14px;
+  margin: 0 0 24px;
+}
+
+.menu .menu-mark {
+  font: 900 clamp(65px,12vw,160px)/.83 system-ui,sans-serif;
+  letter-spacing: -.14em;
+  color: #191a1611;
+  direction: ltr;
+  margin-top: 36px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.service-list {
+  border-top: 1px solid #17171330;
+}
+
+.service {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 17px;
+  min-height: 70px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #17171324;
+  color: #181a15;
+  text-align: start;
+  padding: 10px 0;
+  transition: padding .22s;
+}
+
+.service:hover {
+  padding-inline: 7px;
+}
+
+.service .num {
+  color: #857659;
+  font-size: 10px;
+}
+
+.service b {
+  display: block;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.service small {
+  display: block;
+  font-size: 11px;
+  color: #6d6a60;
+}
+
+.service .out {
+  margin-inline-start: auto;
+  width: 35px;
+  height: 35px;
+  border: 1px solid #1717132a;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.service .out .ico {
+  width: 17px;
+  height: 17px;
+}
+
+.service:hover .out {
+  background: #181a15;
+  color: var(--paper);
+}
+
+/* ===========================================
+   SOCIAL MEDIA EXPERIENCE
+=========================================== */
+
+.social-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+}
+
+.social-card {
+  min-height: 190px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 176px;
-  padding: 23px;
-  border-radius: var(--radius);
-  overflow: hidden;
-  background: #262722;
-  color: white;
-  isolation: isolate;
-  transition: transform .22s;
+  padding: 22px;
+  background: #24231f;
+  transition: transform .25s;
 }
 
-.social:hover {
-  transform: translateY(-3px);
+.social-card:hover {
+  transform: translateY(-4px);
 }
 
-.social.ig {
+.social-card:before {
+  content: attr(data-mark);
+  position: absolute;
+  right: 9px;
+  bottom: -12px;
+  direction: ltr;
+  font: 900 clamp(90px,13vw,165px)/.8 system-ui,sans-serif;
+  letter-spacing: -.12em;
+  color: #ffffff12;
+  z-index: -1;
+}
+
+.social-card.ig {
   background: radial-gradient(
-    ellipse at 5% 110%,
-    #f0b459 0%,
-    #a8475b 45%,
-    #55306a 85%
+    ellipse at 3% 110%,
+    #d18b46,
+    #893655 48%,
+    #3b2754 95%
   );
 }
 
-.social.tk {
-  background: #1b1c21;
+.social-card.tt {
+  background: linear-gradient(
+    130deg,
+    #12171b,
+    #22262b
+  );
 }
 
-.social:before {
-  content: attr(data-word);
-  position: absolute;
-  bottom: 8px;
-  inset-inline-end: 12px;
-  font: 900 clamp(60px,11vw,150px)/.8 system-ui,sans-serif;
-  letter-spacing: -.1em;
-  color: #ffffff12;
-  direction: ltr;
-  z-index: -1;
+.social-card.wa {
+  background: linear-gradient(
+    125deg,
+    #143e2d,
+    #1d5439
+  );
 }
 
 .social-top {
@@ -765,166 +1018,183 @@ h1 .accent {
 }
 
 .social-top .ico {
-  width: 28px;
-  height: 28px;
+  width: 29px;
+  height: 29px;
 }
 
 .social-top .out {
-  width: 19px;
-  height: 19px;
+  width: 20px;
+  height: 20px;
 }
 
-.social b {
-  font-size: clamp(23px,3vw,36px);
-  letter-spacing: -.045em;
+.social-card b {
+  font-size: 30px;
   line-height: 1.1;
   display: block;
+  letter-spacing: -.05em;
   direction: ltr;
-  text-align: start;
 }
 
-.social small {
+.social-card small {
+  color: #ffffffc4;
   display: block;
-  color: #ffffffbd;
   font-size: 12px;
-  margin-top: 7px;
+  margin-top: 9px;
 }
 
 .directory {
   display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 9px;
+  grid-template-columns: repeat(3,1fr);
+  gap: 8px;
   margin-top: 10px;
 }
 
-.directory a {
-  background: #fffdf7;
+.directory a,
+.directory button {
+  background: var(--dark);
   border: 1px solid var(--line);
-  border-radius: 17px;
-  padding: 14px;
+  border-radius: 7px;
+  padding: 15px;
+  min-height: 60px;
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   font-size: 12px;
-  font-weight: 700;
-  min-height: 64px;
-  transition: .2s;
+  font-weight: 650;
+  text-align: start;
 }
 
-.directory a:hover {
-  background: #e8e3d6;
+.directory a:hover,
+.directory button:hover {
+  border-color: var(--gold);
+}
+
+.directory .ico {
+  color: var(--gold);
 }
 
 .directory .out {
-  width: 15px;
-  height: 15px;
   margin-inline-start: auto;
+  width: 16px;
+  height: 16px;
   color: var(--muted);
 }
 
-/* LOCATION & DIGITAL CONTACT */
+/* ===========================================
+   VISIT ISTANBUL
+=========================================== */
 
 .visit {
-  position: relative;
   display: grid;
   grid-template-columns: 1fr auto;
+  gap: 26px;
   align-items: center;
-  gap: 22px;
-  padding: 32px;
-  border-radius: var(--radius);
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--gold);
+  color: #181510;
+  border-radius: 9px;
+  padding: clamp(25px,4vw,50px);
+  position: relative;
   overflow: hidden;
   isolation: isolate;
 }
 
-.visit:before {
-  content: "";
+.visit:after {
+  content: "IST.";
   position: absolute;
-  inset-inline-end: -60px;
-  top: -110px;
-  width: 340px;
-  height: 340px;
-  background: repeating-radial-gradient(
-    circle,
-    transparent 0 21px,
-    #d9b76b20 22px 23px
-  );
+  inset-inline-end: 0;
+  bottom: -.12em;
+  font: 900 clamp(130px,28vw,340px)/.75 system-ui,sans-serif;
+  letter-spacing: -.12em;
+  direction: ltr;
+  color: #3528120e;
   z-index: -1;
 }
 
 .visit h2 {
-  font-size: clamp(25px,3.2vw,39px);
-  letter-spacing: -.04em;
-  line-height: 1.1;
-  margin: 8px 0;
+  font-size: clamp(34px,5vw,65px);
+  line-height: 1.08;
+  letter-spacing: -.055em;
+  margin: 12px 0 13px;
 }
 
 .visit p {
   margin: 0;
-  color: #bebdb2;
-  font-size: 13px;
+  font-size: 14px;
+  color: #453924;
 }
 
-.visit .eyebrow {
-  color: var(--gold);
-}
-
-.visit-actions {
+.visit .visit-actions {
   display: flex;
+  gap: 8px;
   flex-wrap: wrap;
-  gap: 9px;
 }
 
-.visit .outline {
-  border-color: #ffffff30;
-  color: var(--paper);
+.visit .btn-outline {
+  border-color: #18151046;
+  color: #181510;
 }
 
-/* BRANDCRAFT SIGNATURE */
+/* FOOTER */
 
 .footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  padding: 8px 0 34px;
-  font-size: 11px;
+  gap: 20px;
+  padding: 0 0 40px;
   color: var(--muted);
+  font-size: 11px;
 }
 
-.credit {
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: .14em;
+.footer .credit {
+  font: 750 10px/1.5 system-ui,sans-serif;
+  letter-spacing: .12em;
   direction: ltr;
+  color: var(--gold);
 }
 
-.credit:hover {
-  color: var(--ink);
+.footer a:hover {
+  text-decoration: underline;
 }
 
-.mobilebar {
+.sticky {
   display: none;
 }
 
-/* =========================================
-   BOOKING INTERFACE
-========================================= */
+/* ===========================================
+   SMART BOOKING MODAL
+=========================================== */
 
-dialog {
-  border: 0;
-  border-radius: 26px;
-  background: #fffdf7;
-  color: var(--ink);
-  width: min(470px,calc(100% - 24px));
-  max-height: calc(100dvh - 24px);
-  padding: 24px;
-  box-shadow: 0 20px 90px #0005;
+.toast {
+  position: fixed;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 20px;
+  border-radius: 100px;
+  background: var(--paper);
+  color: var(--bg);
+  max-width: 90%;
+  z-index: 100;
+  box-shadow: 0 8px 30px #0007;
+  font-size: 12px;
+  text-align: center;
 }
 
-dialog::backdrop {
-  background: #16150ec0;
+.dialog {
+  border: 1px solid #ffffff28;
+  border-radius: 13px;
+  background: #1d1d1a;
+  color: var(--ink);
+  width: min(510px,calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 24px;
+  box-shadow: 0 22px 100px #000a;
+  overflow: auto;
+}
+
+.dialog::backdrop {
+  background: #000b;
   backdrop-filter: blur(7px);
 }
 
@@ -932,38 +1202,41 @@ dialog::backdrop {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 20px;
+  gap: 10px;
+  margin-bottom: 18px;
 }
 
-.dialog-head h2 {
-  font-size: 25px;
+.dialog h2 {
   margin: 0;
+  font-size: 25px;
+  letter-spacing: -.03em;
   line-height: 1.2;
 }
 
-.form-fields {
-  display: grid;
-  gap: 13px;
-}
-
-.field {
+.dialog label {
   display: grid;
   gap: 6px;
-  font-weight: 700;
   font-size: 12px;
+  font-weight: 650;
+  color: #d2cfc5;
 }
 
-.field input,
-.field select {
-  min-height: 48px;
+.dialog input,
+.dialog select {
+  border: 1px solid #ffffff2d;
+  background: #121210;
+  color: var(--ink);
+  color-scheme: dark;
+  border-radius: 7px;
+  padding: 12px;
+  min-height: 47px;
   width: 100%;
   min-width: 0;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: #f1eee5;
-  color: var(--ink);
-  padding: 11px 12px;
+}
+
+.fields {
+  display: grid;
+  gap: 13px;
 }
 
 .two {
@@ -972,259 +1245,454 @@ dialog::backdrop {
   gap: 10px;
 }
 
-.form-note {
+.dialog .notice {
   font-size: 12px;
   color: var(--muted);
-  margin: 16px 0;
+  margin: 15px 0;
+}
+
+.dialog .btn {
+  width: 100%;
 }
 
 .error {
   font-size: 12px;
-  color: #a02b21;
+  color: #ffc3ad;
+  margin: 10px 0;
 }
 
 .error:empty {
   display: none;
 }
 
-.full {
-  width: 100%;
+.selected-look {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: #ffffff08;
+  border: 1px solid var(--line);
+  padding: 8px;
+  border-radius: 8px;
+  margin-bottom: 15px;
 }
 
-.toast {
-  position: fixed;
-  z-index: 10;
-  bottom: 92px;
-  left: 50%;
-  transform: translateX(-50%);
-  max-width: calc(100% - 30px);
-  padding: 11px 19px;
-  border-radius: 100px;
-  background: var(--ink);
-  color: white;
+.selected-look img {
+  width: 54px;
+  height: 58px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.selected-look b {
+  display: block;
   font-size: 13px;
-  text-align: center;
-  box-shadow: 0 10px 30px #0003;
 }
 
-/* =========================================
-   MOBILE FIRST RESPONSIVE SYSTEM
-========================================= */
+.selected-look small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+}
 
-@media(max-width:800px) {
+/* ===========================================
+   SCROLL MOTION SYSTEM
+=========================================== */
 
-  .shell {
-    width: calc(100% - 28px);
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.motion-ready .reveal.pending {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+.motion-ready .reveal {
+  transition:
+    opacity .65s var(--ease),
+    transform .65s var(--ease);
+}
+
+/* ===========================================
+   TABLET RESPONSIVE
+=========================================== */
+
+@media(max-width:1050px) {
+
+  .nav {
+    gap: 15px;
   }
 
-  .header {
-    height: 72px;
-  }
-
-  .wordmark {
-    font-size: 15px;
-    gap: 8px;
-  }
-
-  .wordmark small {
-    font-size: 7px;
-  }
-
-  .original-logo {
-    width: 43px;
-    height: 43px;
-  }
-
-  .header-tools {
-    gap: 5px;
-  }
-
-  .langs button {
-    padding: 8px 9px;
-  }
-
-  .circle {
-    width: 38px;
-    height: 38px;
-  }
-
-  .hero {
-    grid-template-columns: 1fr;
-    border-radius: 26px;
-    min-height: 0;
+  .header .book-top {
+    display: none;
   }
 
   .hero-copy {
-    padding: 29px 24px 23px;
+    width: 56%;
+    padding: 40px;
   }
 
-  .hero-copy h1 {
-    font-size: clamp(43px,10vw,65px);
-    margin: 18px 0 12px;
+  .hero h1 {
+    font-size: clamp(50px,7vw,77px);
   }
 
-  .intro {
-    font-size: 13px;
-    margin-bottom: 19px;
-    max-width: 36ch;
+  .hero {
+    min-height: 540px;
   }
 
-  .hero-actions .pill {
-    min-height: 48px;
-    font-size: 13px;
-    padding: 10px 17px;
+  .quick {
+    margin-bottom: 54px;
   }
 
-  .place {
-    margin-top: 15px;
-    font-size: 11px;
+  .section {
+    margin-bottom: 54px;
   }
 
-  .stage {
-    min-height: 0;
-    height: clamp(260px,77vw,375px);
+  .social-card {
+    min-height: 165px;
+  }
+}
+
+/* ===========================================
+   MOBILE FIRST EXPERIENCE
+=========================================== */
+
+@media(max-width:760px) {
+
+  .wrap {
+    width: calc(100% - 24px);
   }
 
-  .stage-title {
+  .topline .wrap {
+    height: 28px;
     font-size: 9px;
-    top: 16px;
-    left: 17px;
   }
 
-  .stage-caption {
-    bottom: 17px;
-    left: 17px;
+  .topline .tag {
     font-size: 8px;
+    letter-spacing: .08em;
   }
 
-  .stage-caption strong {
-    font-size: 20px;
+  .header {
+    height: 69px;
+    gap: 7px;
   }
 
-  .spin {
-    bottom: 14px;
-    right: 14px;
-    width: 42px;
-    height: 42px;
+  .brand {
+    gap: 8px;
   }
 
-  .actions {
+  .brand-logo {
+    width: 43px;
+    height: 43px;
+    padding: 3px;
+  }
+
+  .brand-name {
+    font-size: 14px;
+  }
+
+  .brand-name small {
+    font-size: 7px;
+    letter-spacing: .17em;
+    margin-top: 4px;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .tools {
     gap: 6px;
-    margin: 9px 0 38px;
   }
 
-  .action {
-    min-height: 76px;
-    padding: 9px 4px;
-    flex-direction: column;
-    gap: 5px;
-    justify-content: center;
-    text-align: center;
-    border-radius: 15px;
+  .langs button {
+    padding: 6px 8px;
+    font-size: 10px;
   }
 
-  .action .tile {
-    width: 32px;
-    height: 32px;
-    border-radius: 10px;
+  .tools .circle {
+    width: 35px;
+    height: 35px;
   }
 
-  .action .tile .ico {
+  .tools .ico {
     width: 18px;
     height: 18px;
   }
 
-  .action b {
-    font-size: 11px;
+  .hero {
+    min-height: 0;
+    height: clamp(580px,155vw,700px);
+    align-items: flex-end;
+    border-radius: 9px;
   }
 
-  .action small,
-  .action .out {
+  .hero picture,
+  .hero .hero-img {
+    height: 66%;
+    bottom: auto;
+    object-position: 52% 28%;
+  }
+
+  .hero:before {
+    background: linear-gradient(
+      0deg,
+      #090908 0%,
+      #090908 29%,
+      #090908f5 37%,
+      #0909088a 56%,
+      transparent 79%
+    );
+  }
+
+  .hero-copy {
+    width: 100%;
+    padding: 24px 22px 50px;
+  }
+
+  .hero-copy .tag {
+    font-size: 9px;
+  }
+
+  .hero h1 {
+    font-size: clamp(47px,11vw,68px);
+    margin: 12px 0;
+  }
+
+  .hero .intro {
+    font-size: 13px;
+    margin-bottom: 18px;
+    max-width: 33ch;
+  }
+
+  .hero .btn {
+    font-size: 12px;
+    padding: 11px 15px;
+    min-height: 47px;
+    gap: 8px;
+  }
+
+  .hero .btn .ico {
+    width: 17px;
+    height: 17px;
+  }
+
+  .hero-index {
+    top: 12px;
+    right: 12px;
+    font-size: 9px;
+  }
+
+  .hero-foot {
+    bottom: 13px;
+    left: 14px;
+    right: 14px;
+  }
+
+  .hero-foot .tag {
+    font-size: 8px;
+    letter-spacing: .09em;
+  }
+
+  .badge3d {
+    width: 74px;
+    height: 74px;
+    right: 15px;
+    bottom: auto;
+    top: 37%;
+  }
+
+  .badge-back {
+    font-size: 18px;
+  }
+
+  .badge-back small {
+    font-size: 6px;
+  }
+
+  .hero-art-note {
+    display: none;
+  }
+
+  .ticker {
+    margin-top: 9px;
+  }
+
+  .ticker span {
+    font-size: 10px;
+    padding: 11px 0;
+  }
+
+  .quick {
+    margin-bottom: 38px;
+  }
+
+  .quick a {
+    padding: 13px 5px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    text-align: center;
+    font-size: 11px;
+    min-height: 62px;
+  }
+
+  .quick .ico {
+    width: 19px;
+    height: 19px;
+  }
+
+  .quick small,
+  .quick .out {
     display: none;
   }
 
   .section {
-    margin-bottom: 36px;
+    margin-bottom: 40px;
   }
 
   .section-head {
-    margin-bottom: 13px;
+    align-items: start;
+    gap: 10px;
+    margin-bottom: 15px;
   }
 
   .section-head h2 {
-    font-size: 31px;
+    font-size: 34px;
+    margin-top: 6px;
   }
 
   .section-head p {
     display: none;
   }
 
-  .service-layout {
-    grid-template-columns: 1fr;
-    gap: 9px;
-  }
-
-  .feature {
-    min-height: 165px;
-    padding: 20px;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .feature .eyebrow {
-    grid-column: 1/-1;
-  }
-
-  .feature .feature-art {
-    grid-row: 2;
-    grid-column: 2;
-    width: 90px;
-    height: 90px;
-    border-radius: 26px 26px 26px 7px;
-    margin: 0 8px;
-    transform: rotate(-9deg);
-  }
-
-  .feature .feature-art .ico {
-    width: 48px;
-    height: 48px;
-  }
-
-  .feature strong {
-    font-size: 27px;
-  }
-
-  .feature small {
-    font-size: 11px;
-  }
-
-  .service-menu {
-    border-radius: 22px;
-    padding: 0 12px;
-  }
-
-  .service-row {
-    min-height: 67px;
-  }
-
-  .social-grid {
+  .look-grid {
+    grid-template-columns: 1fr 1fr;
     gap: 8px;
   }
 
-  .social {
-    padding: 16px;
-    min-height: 139px;
-    border-radius: 21px;
+  .look-copy {
+    padding: 11px 9px;
+    gap: 3px;
   }
 
-  .social b {
-    font-size: 22px;
+  .look-copy b {
+    font-size: 14px;
   }
 
-  .social small {
+  .look-copy small {
     font-size: 10px;
+  }
+
+  .look-copy .out {
+    width: 27px;
+    height: 27px;
+  }
+
+  .look-copy .out .ico {
+    width: 14px;
+    height: 14px;
+  }
+
+  .look-photo {
+    aspect-ratio: 4/4.4;
+  }
+
+  .look-index {
+    width: 25px;
+    height: 25px;
+    font-size: 9px;
+    top: 8px;
+    left: 8px;
+  }
+
+  .filters {
+    gap: 5px;
+    margin-bottom: 11px;
+  }
+
+  .filter {
+    font-size: 11px;
+    padding: 7px 11px;
+  }
+
+  .gallery-note {
+    font-size: 10px;
+    line-height: 1.6;
+  }
+
+  .menu {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 23px 18px;
+  }
+
+  .menu h2 {
+    font-size: 40px;
+    margin: 10px 0;
+  }
+
+  .menu p {
+    font-size: 13px;
+    margin-bottom: 15px;
+  }
+
+  .menu .menu-mark {
+    display: none;
+  }
+
+  .menu .btn {
+    font-size: 12px;
+    min-height: 44px;
+  }
+
+  .service {
+    min-height: 65px;
+    gap: 12px;
+  }
+
+  .service b {
+    font-size: 15px;
+  }
+
+  .service small {
+    font-size: 11px;
+  }
+
+  .service .out {
+    width: 30px;
+    height: 30px;
+  }
+
+  .social-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .social-card {
+    min-height: 137px;
+    padding: 14px;
+  }
+
+  .social-card.wa {
+    grid-column: 1/-1;
+    min-height: 110px;
+  }
+
+  .social-card b {
+    font-size: 23px;
+  }
+
+  .social-card small {
+    font-size: 10px;
+    margin-top: 5px;
+  }
+
+  .social-top .ico {
+    width: 23px;
+    height: 23px;
   }
 
   .directory {
@@ -1232,106 +1700,149 @@ dialog::backdrop {
     gap: 7px;
   }
 
-  .directory a {
-    padding: 10px;
-    min-height: 55px;
+  .directory a,
+  .directory button {
     font-size: 11px;
+    min-height: 54px;
+    padding: 10px;
+    gap: 7px;
+  }
+
+  .directory .ico {
+    width: 17px;
+    height: 17px;
   }
 
   .visit {
     grid-template-columns: 1fr;
-    padding: 25px;
-    gap: 18px;
+    gap: 20px;
+    padding: 23px 19px;
   }
 
-  .visit .pill {
+  .visit h2 {
+    font-size: 38px;
+  }
+
+  .visit p {
     font-size: 12px;
-    padding: 10px 16px;
-    min-height: 46px;
+  }
+
+  .visit .btn {
+    min-height: 45px;
+    font-size: 12px;
+    padding: 10px 14px;
   }
 
   .footer {
     flex-direction: column;
     text-align: center;
+    gap: 8px;
     padding-bottom: 108px;
   }
 
-  .mobilebar {
+  .sticky {
+    display: flex;
     position: fixed;
+    z-index: 20;
     bottom: 0;
     left: 0;
     right: 0;
-    z-index: 5;
-    padding: 10px 14px max(10px,env(safe-area-inset-bottom));
-    background: #f4f1e8e8;
+    padding: 10px 12px max(10px,env(safe-area-inset-bottom));
+    gap: 8px;
+    background: #121210e8;
     border-top: 1px solid var(--line);
     backdrop-filter: blur(14px);
-    display: flex;
-    gap: 8px;
   }
 
-  .mobilebar .pill {
+  .sticky .btn {
     flex: 1;
+    min-height: 49px;
   }
 
-  .mobilebar .circle {
-    width: 50px;
-    height: 50px;
-    background: #fffdf7;
+  .sticky .circle {
+    height: 49px;
+    width: 49px;
+    color: var(--gold);
   }
 
-  .mobilebar .ico {
-    width: 21px;
-    height: 21px;
+  .dialog {
+    padding: 19px;
+  }
+
+  .dialog h2 {
+    font-size: 22px;
   }
 }
 
 @media(max-width:350px) {
 
-  .wordmark small {
+  .brand-name {
+    font-size: 12px;
+  }
+
+  .brand-name small {
     display: none;
   }
 
-  .wordmark {
-    font-size: 13px;
-  }
-
-  .original-logo {
+  .brand-logo {
     width: 36px;
     height: 36px;
   }
 
-  .header-tools .circle {
-    width: 34px;
-    height: 34px;
+  .langs button {
+    padding: 6px;
   }
 
-  .langs button {
-    padding: 7px;
+  .tools .circle {
+    width: 32px;
+    height: 32px;
   }
 
   .hero-copy {
-    padding-inline: 18px;
+    padding-inline: 15px;
   }
 
-  .hero-copy h1 {
-    font-size: 39px;
+  .hero {
+    height: 565px;
   }
 
-  .social b {
-    font-size: 19px;
+  .hero h1 {
+    font-size: 44px;
+  }
+
+  .hero .btn {
+    font-size: 11px;
+    padding-inline: 12px;
   }
 
   .two {
     grid-template-columns: 1fr;
   }
+
+  .social-card b {
+    font-size: 21px;
+  }
 }
 
 @media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    scroll-behavior: auto !important;
-    transition: none !important;
+
+  *,*:before,*:after {
     animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .motion-ready .reveal.pending {
+    opacity: 1;
+    transform: none;
+  }
+
+  .badge-inner {
+    transform: rotateY(var(--turn,0deg));
+  }
+
+  .hero .hero-img {
+    transform: none;
   }
 }
 
@@ -1340,47 +1851,30 @@ dialog::backdrop {
 
 <body>
 
-<!-- LOCAL SVG ICON LIBRARY -->
+<!-- LOCAL SVG ICON SYSTEM -->
 
 <svg xmlns="http://www.w3.org/2000/svg"
      width="0"
      height="0"
-     aria-hidden="true"
-     style="position:absolute">
+     style="position:absolute"
+     aria-hidden="true">
 
 <defs>
 
-<symbol id="i-scissors" viewBox="0 0 24 24">
-  <circle cx="6" cy="6" r="3"/>
-  <circle cx="6" cy="18" r="3"/>
-  <path d="M8.2 8.2 21 21M8.2 15.8 21 3M14 14l-3-3"/>
+<symbol id="i-arrow" viewBox="0 0 24 24">
+  <path d="M5 19 19 5M7 5h12v12"/>
 </symbol>
 
-<symbol id="i-beard" viewBox="0 0 24 24">
-  <path d="M4 6c0 10 2 13 8 16 6-3 8-6 8-16M5 12c3 1 5 0 7 3 2-3 4-2 7-3M8 8h.1M16 8h.1"/>
-</symbol>
-
-<symbol id="i-sparkles" viewBox="0 0 24 24">
-  <path d="M12 2c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10zM20 2v5M17.5 4.5h5"/>
-</symbol>
-
-<symbol id="i-drop" viewBox="0 0 24 24">
-  <path d="M12 2C9 7 4 11 4 15a8 8 0 0 0 16 0c0-4-5-8-8-13zM8 15c0 2 1 3 3 4"/>
-</symbol>
-
-<symbol id="i-color" viewBox="0 0 24 24">
-  <path d="m14 4 6 6-9 10H4v-7L14 4zM12 6l6 6M4 17l3 3M17 3l4 4"/>
-</symbol>
-
-<symbol id="i-wind" viewBox="0 0 24 24">
-  <path d="M3 8h13a3 3 0 1 0-3-3M2 12h18a2 2 0 1 1-2 2M4 16h9a3 3 0 1 1-3 3"/>
+<symbol id="i-calendar" viewBox="0 0 24 24">
+  <rect x="3" y="5" width="18" height="16" rx="3"/>
+  <path d="M7 3v4M17 3v4M3 10h18m-13 5 3 3 5-5"/>
 </symbol>
 
 <symbol id="i-phone" viewBox="0 0 24 24">
   <path d="M7 3H4c-1 0-2 1-2 3 0 8 8 16 16 16 2 0 3-1 3-2v-3l-6-3-2 2c-3-1-4-2-5-5l2-2-3-6z"/>
 </symbol>
 
-<symbol id="i-chat" viewBox="0 0 24 24">
+<symbol id="i-wa" viewBox="0 0 24 24">
   <path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.1-4.4A8.5 8.5 0 1 1 20 11.5z"/>
   <path d="M8 8c0 4 4 7 7 7l1-2-3-1-1 1-2-2 1-1-1-3-2 1z"/>
 </symbol>
@@ -1390,21 +1884,17 @@ dialog::backdrop {
   <circle cx="12" cy="10" r="2.5"/>
 </symbol>
 
-<symbol id="i-arrow" viewBox="0 0 24 24">
-  <path d="M5 19 19 5M7 5h12v12"/>
-</symbol>
-
 <symbol id="i-share" viewBox="0 0 24 24">
   <path d="M12 16V3m-5 5 5-5 5 5M5 12v8h14v-8"/>
 </symbol>
 
-<symbol id="i-instagram" viewBox="0 0 24 24">
+<symbol id="i-ig" viewBox="0 0 24 24">
   <rect x="3" y="3" width="18" height="18" rx="5"/>
   <circle cx="12" cy="12" r="4"/>
   <path d="M17.5 6.5h.01"/>
 </symbol>
 
-<symbol id="i-tiktok" viewBox="0 0 24 24">
+<symbol id="i-tt" viewBox="0 0 24 24">
   <path d="M14 3v13a4 4 0 1 1-4-4M14 3c1 3 3 5 6 5"
         stroke-width="2.7"/>
 </symbol>
@@ -1415,349 +1905,605 @@ dialog::backdrop {
   <path d="M3 12h18"/>
 </symbol>
 
-<symbol id="i-calendar" viewBox="0 0 24 24">
-  <rect x="3" y="5" width="18" height="16" rx="3"/>
-  <path d="M7 3v4M17 3v4M3 10h18m-13 5 3 3 5-5"/>
-</symbol>
-
-<symbol id="i-rotate" viewBox="0 0 24 24">
-  <path d="M20 9a8 8 0 1 0 0 6M20 3v6h-6"/>
-</symbol>
-
 <symbol id="i-save" viewBox="0 0 24 24">
   <rect x="3" y="5" width="18" height="14" rx="3"/>
   <circle cx="8" cy="10" r="2"/>
   <path d="M5.5 15c.5-3 4.5-3 5 0M14 10h4M14 14h4"/>
 </symbol>
 
+<symbol id="i-close" viewBox="0 0 24 24">
+  <path d="m6 6 12 12M18 6 6 18"/>
+</symbol>
+
 </defs>
 </svg>
 
-<main class="shell">
+<a class="skip" href="#top" data-t="skip">
+  انتقل إلى المحتوى
+</a>
+
+<!-- TOP BAR -->
+
+<div class="topline">
+
+  <div class="wrap">
+
+    <span class="tag">
+      DUBAI HAIR ARTIST / ISTANBUL
+    </span>
+
+    <a data-map
+       href="https://maps.google.com/?q=Dubai+Hair+Artist+Fatih+Istanbul"
+       target="_blank"
+       rel="noopener"
+       data-t="find">
+
+      موقع الصالون ↗
+
+    </a>
+
+  </div>
+
+</div>
 
 <!-- HEADER -->
 
-<header class="header">
+<header class="header wrap">
 
-  <a class="wordmark"
-     href="#top"
+  <a href="#top"
+     class="brand"
      aria-label="Dubai Hair Artist">
 
-    <img class="original-logo"
-         src="logo.jpg"
-         alt="Dubai Hair Artist"
+    <img class="brand-logo"
+         src="assets/logo.webp"
          width="56"
-         height="56">
+         height="56"
+         alt="Dubai Hair Artist">
 
-    <span>
+    <span class="brand-name">
       DUBAI HAIR<br>ARTIST
-      <small>ISTANBUL / TÜRKİYE</small>
+      <small>ISTANBUL · TÜRKİYE</small>
     </span>
 
   </a>
 
-  <div class="header-tools">
+  <nav class="nav" aria-label="Navigation">
+
+    <a href="#looks" data-t="navLooks">
+      الإطلالات
+    </a>
+
+    <a href="#menu" data-t="navMenu">
+      الخدمات
+    </a>
+
+    <a href="#contact" data-t="navContact">
+      التواصل
+    </a>
+
+  </nav>
+
+  <div class="tools">
 
     <div class="langs" aria-label="Language">
 
-      <button data-lang="ar" aria-pressed="true">
-        عربي
+      <button type="button"
+              data-lang="ar"
+              aria-pressed="true">
+        AR
       </button>
 
-      <button data-lang="tr" aria-pressed="false">
+      <button type="button"
+              data-lang="tr"
+              aria-pressed="false">
         TR
       </button>
 
-      <button data-lang="en" aria-pressed="false">
+      <button type="button"
+              data-lang="en"
+              aria-pressed="false">
         EN
       </button>
 
     </div>
 
-    <button class="circle" id="share" aria-label="Share">
-      <svg class="ico"><use href="#i-share"/></svg>
+    <button class="circle"
+            id="share"
+            aria-label="Share">
+
+      <svg class="ico">
+        <use href="#i-share"/>
+      </svg>
+
+    </button>
+
+    <button class="btn btn-gold book-top" data-book>
+
+      <span data-t="book">
+        اطلب موعدك
+      </span>
+
+      <svg class="ico">
+        <use href="#i-arrow"/>
+      </svg>
+
     </button>
 
   </div>
 
 </header>
 
-<!-- HERO SECTION -->
+<!-- MAIN EXPERIENCE -->
 
-<section id="top" class="hero">
+<main class="wrap" id="top">
+
+<!-- CINEMATIC HERO -->
+
+<section class="hero" id="hero">
+
+  <picture>
+
+    <source media="(max-width:760px)"
+            srcset="assets/hero-mobile.webp">
+
+    <img class="hero-img"
+         src="assets/hero.webp"
+         alt=""
+         width="1536"
+         height="1024"
+         fetchpriority="high"
+         decoding="async">
+
+  </picture>
+
+  <span class="hero-index">
+    IST. / 01 — DHA
+  </span>
 
   <div class="hero-copy">
 
-    <div class="eyebrow">
-      DUBAI HAIR ARTIST / IST.
+    <div class="tag">
+      THE ART OF THE CUT.
     </div>
 
     <h1>
-      <span data-t="h1">أسلوبك.</span>
-      <span class="accent" data-t="h2">بلمسة فنان.</span>
+
+      <span data-t="hero1">
+        فن الحلاقة.
+      </span>
+
+      <span data-t="hero2">
+        هوية مختلفة.
+      </span>
+
     </h1>
 
     <p class="intro" data-t="intro">
-      من قص الشعر إلى العناية باللحية.
-      اكتشف الخدمات واطلب موعدك في إسطنبول.
+      قصات الشعر والعناية باللحية وتصفيف يعكس أسلوبك.
+      اختر إطلالتك القادمة في قلب إسطنبول.
     </p>
 
-    <div class="hero-actions">
+    <div class="hero-buttons">
 
-      <button class="pill gold" data-book>
-        <svg class="ico"><use href="#i-calendar"/></svg>
-        <span data-t="book">اطلب موعدك</span>
-        <svg class="ico"><use href="#i-arrow"/></svg>
+      <button class="btn btn-gold" data-book>
+
+        <svg class="ico">
+          <use href="#i-calendar"/>
+        </svg>
+
+        <span data-t="book">
+          اطلب موعدك
+        </span>
+
+        <svg class="ico">
+          <use href="#i-arrow"/>
+        </svg>
+
       </button>
 
-      <a class="pill outline" href="#menu" data-t="menu">
-        الخدمات
+      <a class="btn btn-outline"
+         href="#looks"
+         data-t="explore">
+
+        اكتشف الإطلالات
+
       </a>
 
     </div>
 
-    <div class="place">
-      <svg class="ico"><use href="#i-map"/></svg>
-      <span data-t="place">الفاتح، إسطنبول، تركيا</span>
-    </div>
+  </div>
+
+  <!-- 3D INTERACTIVE LOGO -->
+
+  <button class="badge3d"
+          id="badge"
+          aria-label="Rotate logo"
+          aria-pressed="false">
+
+    <span class="badge-inner">
+
+      <span class="badge-edge"
+            style="--z:-5px"></span>
+
+      <span class="badge-edge"
+            style="--z:-2px"></span>
+
+      <span class="badge-edge"
+            style="--z:1px"></span>
+
+      <span class="badge-edge"
+            style="--z:4px"></span>
+
+      <span class="badge-face badge-front">
+
+        <img src="assets/logo.webp"
+             alt=""
+             width="86"
+             height="86">
+
+      </span>
+
+      <span class="badge-face badge-back">
+
+        DHA
+
+        <small>ISTANBUL</small>
+
+      </span>
+
+    </span>
+
+  </button>
+
+  <div class="hero-art-note">
+
+    DHA / SIGNATURE<br>
+
+    IDENTITY IN MOTION
 
   </div>
 
-  <!-- INTERACTIVE 3D ARTWORK -->
+  <div class="hero-foot">
 
-  <div class="stage" id="stage">
+    <span class="tag">
+      FATIH · ISTANBUL
+    </span>
 
-    <div class="orbit"></div>
-    <div class="floor"></div>
-
-    <div class="stage-title">
-      DHA / THE ART OF GROOMING
-    </div>
-
-    <svg class="fallback"
-         viewBox="0 0 300 300"
-         aria-hidden="true">
-
-      <defs>
-
-        <linearGradient id="fg"
-                        gradientUnits="userSpaceOnUse"
-                        x1="110" y1="0"
-                        x2="195" y2="300">
-
-          <stop stop-color="#5f3b12"/>
-          <stop offset=".35" stop-color="#fff0b6"/>
-          <stop offset=".58" stop-color="#b57b2d"/>
-          <stop offset="1" stop-color="#f6d889"/>
-
-        </linearGradient>
-
-      </defs>
-
-      <g stroke="url(#fg)"
-         stroke-width="15"
-         fill="none"
-         stroke-linecap="round">
-
-        <g transform="rotate(-28 150 150)">
-          <ellipse cx="150" cy="229" rx="25" ry="33"/>
-          <path d="M150 196V139L150 38"/>
-        </g>
-
-        <g transform="rotate(28 150 150)">
-          <ellipse cx="150" cy="229" rx="25" ry="33"/>
-          <path d="M150 196V139L150 38"/>
-        </g>
-
-      </g>
-
-      <circle cx="150"
-              cy="150"
-              r="11"
-              fill="#b17a2e"
-              stroke="#fff0b6"
-              stroke-width="3"/>
-
-    </svg>
-
-    <canvas id="scene" aria-hidden="true"></canvas>
-
-    <div class="stage-caption">
-      <strong>Art of grooming.</strong>
-      MEN'S GROOMING / IST.
-    </div>
-
-    <button class="spin"
-            id="spin"
-            aria-label="Rotate 3D object"
-            hidden>
-
-      <svg class="ico"><use href="#i-rotate"/></svg>
-
-    </button>
+    <span class="tag" data-t="concept">
+      صورة إبداعية توضيحية
+    </span>
 
   </div>
 
 </section>
 
-<!-- QUICK CONTACT ACTIONS -->
+<!-- ANIMATED TEXT STRIP -->
 
-<nav class="actions" aria-label="Contact">
+<div class="ticker" aria-hidden="true">
 
-  <a class="action"
+  <div class="ticker-track">
+
+    <span>
+      THE ART OF THE CUT ✳ &nbsp;
+      HAIR &amp; BEARD ✳ &nbsp;
+      DUBAI HAIR ARTIST ✳ &nbsp;
+      ISTANBUL ✳ &nbsp;
+      STYLE IS PERSONAL ✳ &nbsp;
+    </span>
+
+    <span>
+      THE ART OF THE CUT ✳ &nbsp;
+      HAIR &amp; BEARD ✳ &nbsp;
+      DUBAI HAIR ARTIST ✳ &nbsp;
+      ISTANBUL ✳ &nbsp;
+      STYLE IS PERSONAL ✳ &nbsp;
+    </span>
+
+  </div>
+
+</div>
+
+<!-- CONTACT QUICK ACTIONS -->
+
+<nav class="quick" aria-label="Contact actions">
+
+  <a data-wa
      href="https://wa.me/905553336652"
      target="_blank"
      rel="noopener">
 
-    <span class="tile wa">
-      <svg class="ico"><use href="#i-chat"/></svg>
-    </span>
+    <svg class="ico">
+      <use href="#i-wa"/>
+    </svg>
 
     <span>
-      <b>WhatsApp</b>
-      <small dir="ltr">+90 555 333 66 52</small>
+
+      WhatsApp
+
+      <small dir="ltr">
+        +90 555 333 66 52
+      </small>
+
     </span>
 
-    <svg class="ico out"><use href="#i-arrow"/></svg>
+    <svg class="ico out">
+      <use href="#i-arrow"/>
+    </svg>
 
   </a>
 
-  <a class="action" href="tel:+905550333338">
+  <a data-phone href="tel:+905550333338">
 
-    <span class="tile">
-      <svg class="ico"><use href="#i-phone"/></svg>
-    </span>
+    <svg class="ico">
+      <use href="#i-phone"/>
+    </svg>
 
     <span>
-      <b data-t="call">اتصل بنا</b>
-      <small dir="ltr">+90 555 033 33 38</small>
+
+      <span data-t="call">
+        اتصل بنا
+      </span>
+
+      <small dir="ltr">
+        +90 555 033 33 38
+      </small>
+
     </span>
 
-    <svg class="ico out"><use href="#i-arrow"/></svg>
+    <svg class="ico out">
+      <use href="#i-arrow"/>
+    </svg>
 
   </a>
 
-  <a class="action"
-     data-map
+  <a data-map
+     href="https://maps.google.com/?q=Dubai+Hair+Artist+Fatih+Istanbul"
      target="_blank"
-     rel="noopener"
-     href="https://maps.google.com/?q=Dubai+Hair+Artist+Fatih+Istanbul">
+     rel="noopener">
 
-    <span class="tile">
-      <svg class="ico"><use href="#i-map"/></svg>
-    </span>
+    <svg class="ico">
+      <use href="#i-map"/>
+    </svg>
 
     <span>
-      <b data-t="route">الاتجاهات</b>
-      <small data-t="placeShort">الفاتح، إسطنبول</small>
+
+      <span data-t="route">
+        الاتجاهات
+      </span>
+
+      <small>
+        Fatih / Istanbul
+      </small>
+
     </span>
 
-    <svg class="ico out"><use href="#i-arrow"/></svg>
+    <svg class="ico out">
+      <use href="#i-arrow"/>
+    </svg>
 
   </a>
 
 </nav>
 
-<!-- SERVICES -->
+<!-- ===========================================
+     INTERACTIVE HAIRCUT LOOKBOOK
+============================================ -->
 
-<section class="section" id="menu">
+<section class="section reveal" id="looks">
 
   <div class="section-head">
 
     <div>
-      <div class="eyebrow muted">
-        01 / THE SERVICE MENU
+
+      <div class="tag gold">
+        01 / THE LOOKBOOK
       </div>
 
-      <h2 data-t="choose">اختر إطلالتك</h2>
+      <h2 data-t="looks">
+        اختر إطلالتك.
+      </h2>
+
     </div>
 
-    <p data-t="hint">
-      اضغط على الخدمة لطلب موعد.
+    <p data-t="looksDesc">
+      استكشف أفكارًا لقصات مختلفة،
+      ثم اختر ما تود مناقشته مع الحلاق.
     </p>
 
   </div>
 
-  <div class="service-layout">
-
-    <button class="feature" data-service="0">
-
-      <span class="eyebrow">
-        THE SIGNATURE CUT / 01
-      </span>
-
-      <span class="feature-art">
-        <svg class="ico"><use href="#i-scissors"/></svg>
-      </span>
-
-      <span>
-        <strong data-t="first">قص الشعر</strong>
-        <small data-t="firstDesc">قصات عصرية وكلاسيكية</small>
-      </span>
-
-    </button>
-
-    <div class="service-menu" id="services"></div>
-
+  <div class="filters"
+       id="filters"
+       role="group"
+       aria-label="Style filters">
   </div>
+
+  <div class="look-grid" id="gallery"></div>
+
+  <p class="gallery-note" data-t="galleryNote">
+
+    صور إلهامية مولّدة بالذكاء الاصطناعي،
+    وليست أعمالًا موثقة للصالون.
+    شاهد الأعمال الحقيقية على حساباته.
+
+  </p>
 
 </section>
 
-<!-- SOCIAL EXPERIENCE -->
+<!-- ===========================================
+     SERVICES
+============================================ -->
 
-<section class="section">
+<section class="section menu reveal" id="menu">
+
+  <div>
+
+    <div class="tag">
+      02 / THE SERVICE MENU
+    </div>
+
+    <h2 data-t="menuTitle">
+      تفاصيل تصنع الفرق.
+    </h2>
+
+    <p data-t="menuDesc">
+      من الحلاقة إلى العناية،
+      اختر الخدمة المناسبة لك واطلب موعدًا.
+    </p>
+
+    <a class="btn btn-dark"
+       data-site
+       href="https://dubaihairartist.shop/"
+       target="_blank"
+       rel="noopener">
+
+      <span data-t="prices">
+        الأسعار والباقات
+      </span>
+
+      <svg class="ico">
+        <use href="#i-arrow"/>
+      </svg>
+
+    </a>
+
+    <div class="menu-mark" aria-hidden="true">
+      DHA.
+    </div>
+
+  </div>
+
+  <div class="service-list" id="services"></div>
+
+</section>
+
+<!-- ===========================================
+     SOCIAL MEDIA
+============================================ -->
+
+<section class="section reveal" id="contact">
 
   <div class="section-head">
 
     <div>
-      <div class="eyebrow muted">
-        02 / THE SOCIAL CLUB
+
+      <div class="tag gold">
+        03 / STAY CONNECTED
       </div>
 
-      <h2 data-t="social">شاهد أعمالنا</h2>
+      <h2 data-t="social">
+        كل ما تحتاجه، هنا.
+      </h2>
+
     </div>
 
-    <p data-t="socialHint">
-      تابع الإطلالات والفيديوهات على حساباتنا.
+    <p data-t="socialDesc">
+
+      تابع أعمال الصالون
+      أو تواصل معه مباشرة للحجز.
+
     </p>
 
   </div>
 
   <div class="social-grid">
 
-    <a class="social ig"
-       data-word="IG"
+    <!-- INSTAGRAM -->
+
+    <a class="social-card ig"
+       data-mark="IG"
+       data-ig
        href="https://www.instagram.com/dubaihairartist/"
        target="_blank"
        rel="noopener">
 
       <div class="social-top">
-        <svg class="ico"><use href="#i-instagram"/></svg>
-        <svg class="ico out"><use href="#i-arrow"/></svg>
+
+        <svg class="ico">
+          <use href="#i-ig"/>
+        </svg>
+
+        <svg class="ico out">
+          <use href="#i-arrow"/>
+        </svg>
+
       </div>
 
-      <span>
+      <div>
+
         <b>Instagram</b>
-        <small dir="ltr">@dubaihairartist</small>
-      </span>
+
+        <small dir="ltr">
+          @dubaihairartist
+        </small>
+
+      </div>
 
     </a>
 
-    <a class="social tk"
-       data-word="TT"
+    <!-- TIKTOK -->
+
+    <a class="social-card tt"
+       data-mark="TT"
+       data-tt
        href="https://www.tiktok.com/@dubaihairartist"
        target="_blank"
        rel="noopener">
 
       <div class="social-top">
-        <svg class="ico"><use href="#i-tiktok"/></svg>
-        <svg class="ico out"><use href="#i-arrow"/></svg>
+
+        <svg class="ico">
+          <use href="#i-tt"/>
+        </svg>
+
+        <svg class="ico out">
+          <use href="#i-arrow"/>
+        </svg>
+
       </div>
 
-      <span>
+      <div>
+
         <b>TikTok</b>
-        <small dir="ltr">@dubaihairartist</small>
-      </span>
+
+        <small dir="ltr">
+          @dubaihairartist
+        </small>
+
+      </div>
+
+    </a>
+
+    <!-- WHATSAPP -->
+
+    <a class="social-card wa"
+       data-mark="WA"
+       data-wa
+       href="https://wa.me/905553336652"
+       target="_blank"
+       rel="noopener">
+
+      <div class="social-top">
+
+        <svg class="ico">
+          <use href="#i-wa"/>
+        </svg>
+
+        <svg class="ico out">
+          <use href="#i-arrow"/>
+        </svg>
+
+      </div>
+
+      <div>
+
+        <b>WhatsApp</b>
+
+        <small dir="ltr">
+          +90 555 333 66 52
+        </small>
+
+      </div>
 
     </a>
 
@@ -1767,50 +2513,78 @@ dialog::backdrop {
 
 </section>
 
-<!-- LOCATION & CONTACT -->
+<!-- ===========================================
+     LOCATION & CONTACT
+============================================ -->
 
-<section class="section visit">
+<section class="section visit reveal" id="visit">
 
   <div>
 
-    <div class="eyebrow">
-      03 / FIND US
+    <div class="tag">
+      04 / FIND US IN ISTANBUL
     </div>
 
-    <h2 data-t="visit">موعدنا في إسطنبول.</h2>
+    <h2 data-t="visit">
+      نلتقي في الفاتح.
+    </h2>
 
-    <p data-t="place">الفاتح، إسطنبول، تركيا</p>
+    <p dir="ltr">
+
+      Molla Gürani, Sarı Musa Sokak No: 10
+
+      <br>
+
+      34093 Fatih / İstanbul, Türkiye
+
+    </p>
 
   </div>
 
   <div class="visit-actions">
 
-    <a class="pill gold"
+    <a class="btn btn-dark"
        data-map
        href="https://maps.google.com/?q=Dubai+Hair+Artist+Fatih+Istanbul"
        target="_blank"
        rel="noopener">
 
-      <svg class="ico"><use href="#i-map"/></svg>
-      <span data-t="route">الاتجاهات</span>
+      <svg class="ico">
+        <use href="#i-map"/>
+      </svg>
+
+      <span data-t="route">
+        الاتجاهات
+      </span>
 
     </a>
 
-    <button class="pill outline" id="save">
-      <svg class="ico"><use href="#i-save"/></svg>
-      <span data-t="save">حفظ جهة الاتصال</span>
+    <button class="btn btn-outline" data-save>
+
+      <svg class="ico">
+        <use href="#i-save"/>
+      </svg>
+
+      <span data-t="save">
+        حفظ جهة الاتصال
+      </span>
+
     </button>
 
   </div>
 
 </section>
 
-<!-- BRANDCRAFT CREDIT -->
+<!-- BRANDCRAFT SIGNATURE -->
 
 <footer class="footer">
 
   <span>
-    © <span id="year"></span> Dubai Hair Artist
+
+    © <span id="year"></span>
+
+    Dubai Hair Artist
+
   </span>
 
   <a class="credit"
@@ -1818,7 +2592,7 @@ dialog::backdrop {
      target="_blank"
      rel="noopener">
 
-    DESIGN & DEVELOPMENT BY BRANDCRAFT ↗
+    DESIGN &amp; DEVELOPMENT BY BRANDCRAFT ↗
 
   </a>
 
@@ -1826,57 +2600,111 @@ dialog::backdrop {
 
 </main>
 
-<!-- MOBILE FIXED BOOKING BAR -->
+<!-- ===========================================
+     MOBILE FIXED BOOKING BAR
+============================================ -->
 
-<div class="mobilebar">
+<div class="sticky">
 
-  <button class="pill black" data-book>
+  <button class="btn btn-gold" data-book>
 
-    <svg class="ico"><use href="#i-calendar"/></svg>
-    <span data-t="book">اطلب موعدك</span>
+    <svg class="ico">
+      <use href="#i-calendar"/>
+    </svg>
+
+    <span data-t="book">
+      اطلب موعدك
+    </span>
+
+    <svg class="ico">
+      <use href="#i-arrow"/>
+    </svg>
 
   </button>
 
   <a class="circle"
+     data-wa
      href="https://wa.me/905553336652"
      target="_blank"
      rel="noopener"
      aria-label="WhatsApp">
 
-    <svg class="ico"><use href="#i-chat"/></svg>
+    <svg class="ico">
+      <use href="#i-wa"/>
+    </svg>
+
+  </a>
+
+  <a class="circle"
+     data-phone
+     href="tel:+905550333338"
+     aria-label="Phone">
+
+    <svg class="ico">
+      <use href="#i-phone"/>
+    </svg>
 
   </a>
 
 </div>
 
-<!-- BOOKING MODAL -->
+<!-- ===========================================
+     APPOINTMENT BOOKING
+============================================ -->
 
-<dialog id="booking" aria-labelledby="dialogTitle">
+<dialog class="dialog"
+        id="booking"
+        aria-labelledby="bookingTitle">
 
-  <form id="form">
+  <form id="bookingForm">
 
     <div class="dialog-head">
 
-      <h2 id="dialogTitle" data-t="book">
+      <h2 id="bookingTitle" data-t="book">
         اطلب موعدك
       </h2>
 
-      <button type="button"
-              class="circle"
+      <button class="circle"
+              type="button"
               id="close"
               aria-label="Close">
 
-        ×
+        <svg class="ico">
+          <use href="#i-close"/>
+        </svg>
 
       </button>
 
     </div>
 
-    <div class="form-fields">
+    <div class="selected-look"
+         id="selectedLook"
+         hidden>
 
-      <label class="field">
+      <img id="lookImage"
+           alt=""
+           width="54"
+           height="58">
 
-        <span data-t="name">اسمك</span>
+      <span>
+
+        <b id="lookName"></b>
+
+        <small data-t="chosen">
+          الإطلالة المختارة
+        </small>
+
+      </span>
+
+    </div>
+
+    <div class="fields">
+
+      <label>
+
+        <span data-t="name">
+          اسمك
+        </span>
 
         <input id="name"
                autocomplete="name"
@@ -1885,9 +2713,11 @@ dialog::backdrop {
 
       </label>
 
-      <label class="field">
+      <label>
 
-        <span data-t="service">الخدمة</span>
+        <span data-t="service">
+          الخدمة
+        </span>
 
         <select id="service" required></select>
 
@@ -1895,14 +2725,28 @@ dialog::backdrop {
 
       <div class="two">
 
-        <label class="field">
-          <span data-t="date">التاريخ المفضل</span>
-          <input id="date" type="date" required>
+        <label>
+
+          <span data-t="date">
+            التاريخ المفضل
+          </span>
+
+          <input type="date"
+                 id="date"
+                 required>
+
         </label>
 
-        <label class="field">
-          <span data-t="time">الوقت المفضل</span>
-          <input id="time" type="time" required>
+        <label>
+
+          <span data-t="time">
+            الوقت المفضل
+          </span>
+
+          <input type="time"
+                 id="time"
+                 required>
+
         </label>
 
       </div>
@@ -1911,19 +2755,27 @@ dialog::backdrop {
 
     <p class="error" id="error" role="alert"></p>
 
-    <p class="form-note" data-t="note">
+    <p class="notice" data-t="notice">
 
       سيُفتح واتساب لإرسال طلبك.
-      الموعد يحتاج إلى تأكيد الصالون،
-      والأوقات بتوقيت إسطنبول.
+      الموعد يحتاج إلى تأكيد الصالون.
+      التوقيت بتوقيت إسطنبول.
 
     </p>
 
-    <button type="submit" class="pill black full">
+    <button type="submit" class="btn btn-gold">
 
-      <svg class="ico"><use href="#i-chat"/></svg>
+      <svg class="ico">
+        <use href="#i-wa"/>
+      </svg>
 
-      <span data-t="send">متابعة عبر واتساب</span>
+      <span data-t="send">
+        متابعة عبر واتساب
+      </span>
+
+      <svg class="ico">
+        <use href="#i-arrow"/>
+      </svg>
 
     </button>
 
@@ -1931,13 +2783,34 @@ dialog::backdrop {
 
 </dialog>
 
-<div class="toast" id="toast" role="status" hidden></div>
+<div class="toast"
+     id="toast"
+     role="status"
+     hidden>
+</div>
+
+<noscript>
+
+  <p style="text-align:center;padding:15px">
+
+    WhatsApp:
+
+    <a href="https://wa.me/905553336652"
+       dir="ltr">
+
+      +90 555 333 66 52
+
+    </a>
+
+  </p>
+
+</noscript>
 
 <script>
 
-/* =========================================
-   BUSINESS CONFIGURATION
-========================================= */
+/* ===========================================
+   BRANDCRAFT BUSINESS CONFIGURATION
+=========================================== */
 
 const CONFIG = {
 
@@ -1947,71 +2820,85 @@ const CONFIG = {
 
   booking: '905553336652',
 
-  maps: 'https://maps.google.com/?q=Dubai+Hair+Artist+Fatih+Istanbul',
+  instagram: 'https://www.instagram.com/dubaihairartist/',
 
-  links: [
+  tiktok: 'https://www.tiktok.com/@dubaihairartist',
 
-    [
-      'Website',
-      'globe',
-      'https://dubaihairartist.shop/'
-    ],
+  website: 'https://dubaihairartist.shop/',
 
-    [
-      'Seansım',
-      'calendar',
-      'https://bul.seansim.com/isletme/dubai-hair-artist-fatih/'
-    ],
+  maps: 'https://maps.google.com/?cid=5279733624179357306',
 
-    [
-      'Google Maps',
-      'map',
-      'https://maps.google.com/?q=Dubai+Hair+Artist+Fatih+Istanbul'
-    ],
+  yandex: 'https://yandex.com.tr/maps/org/dubai_hair_artist/147918811287/',
 
-    [
-      'Yandex Maps',
-      'map',
-      'https://yandex.com.tr/maps/org/dubai_hair_artist/147918811287/'
-    ]
-
-  ]
+  seansim: 'https://bul.seansim.com/isletme/dubai-hair-artist-fatih/'
 
 };
 
-/* =========================================
-   MULTILINGUAL CONTENT
-========================================= */
+/* ===========================================
+   MULTILINGUAL CONTENT ENGINE
+=========================================== */
 
-const T = {
+const TEXT = {
 
   ar: {
 
-    h1: 'أسلوبك.',
-    h2: 'بلمسة فنان.',
+    skip: 'انتقل إلى المحتوى',
 
-    intro: 'من قص الشعر إلى العناية باللحية. اكتشف الخدمات واطلب موعدك في إسطنبول.',
+    find: 'موقع الصالون ↗',
+
+    navLooks: 'الإطلالات',
+
+    navMenu: 'الخدمات',
+
+    navContact: 'التواصل',
 
     book: 'اطلب موعدك',
-    menu: 'الخدمات',
-    place: 'الفاتح، إسطنبول، تركيا',
-    placeShort: 'الفاتح، إسطنبول',
+
+    hero1: 'فن الحلاقة.',
+
+    hero2: 'هوية مختلفة.',
+
+    intro: 'قصات الشعر والعناية باللحية وتصفيف يعكس أسلوبك. اختر إطلالتك القادمة في قلب إسطنبول.',
+
+    explore: 'اكتشف الإطلالات',
+
+    concept: 'صورة إبداعية توضيحية',
+
     call: 'اتصل بنا',
+
     route: 'الاتجاهات',
-    choose: 'اختر إطلالتك',
-    hint: 'اضغط على الخدمة لطلب موعد.',
-    first: 'قص الشعر',
-    firstDesc: 'قصات عصرية وكلاسيكية',
-    social: 'شاهد أعمالنا',
-    socialHint: 'تابع الإطلالات والفيديوهات على حساباتنا.',
-    visit: 'موعدنا في إسطنبول.',
+
+    looks: 'اختر إطلالتك.',
+
+    looksDesc: 'استكشف أفكارًا لقصات مختلفة، ثم اختر ما تود مناقشته مع الحلاق.',
+
+    galleryNote: 'صور إلهامية مولّدة بالذكاء الاصطناعي، وليست أعمالًا موثقة للصالون. شاهد الأعمال الحقيقية على حساباته.',
+
+    menuTitle: 'تفاصيل تصنع الفرق.',
+
+    menuDesc: 'من الحلاقة إلى العناية، اختر الخدمة المناسبة لك واطلب موعدًا.',
+
+    prices: 'الأسعار والباقات',
+
+    social: 'كل ما تحتاجه، هنا.',
+
+    socialDesc: 'تابع أعمال الصالون أو تواصل معه مباشرة للحجز.',
+
+    visit: 'نلتقي في الفاتح.',
+
     save: 'حفظ جهة الاتصال',
+
+    chosen: 'الإطلالة المختارة',
+
     name: 'اسمك',
+
     service: 'الخدمة',
+
     date: 'التاريخ المفضل',
+
     time: 'الوقت المفضل',
 
-    note: 'سيُفتح واتساب لإرسال طلبك. الموعد يحتاج إلى تأكيد الصالون، والأوقات بتوقيت إسطنبول.',
+    notice: 'سيُفتح واتساب لإرسال طلبك. الموعد يحتاج إلى تأكيد الصالون. التوقيت بتوقيت إسطنبول.',
 
     send: 'متابعة عبر واتساب',
 
@@ -2019,63 +2906,122 @@ const T = {
 
     past: 'يرجى اختيار تاريخ ووقت في المستقبل.',
 
-    copied: 'تم نسخ الرابط',
+    missing: 'يرجى إدخال اسمك.',
 
-    failed: 'انسخ الرابط من شريط عنوان المتصفح.',
+    copied: 'تم نسخ رابط الصفحة',
+
+    copyFail: 'انسخ الرابط من شريط عنوان المتصفح.',
 
     share: 'مشاركة الصفحة',
-    close: 'إغلاق',
-    rotate: 'تدوير المجسم',
-    other: 'خدمة أخرى',
-    website: 'الموقع الإلكتروني',
 
-    items: [
+    close: 'إغلاق',
+
+    rotate: 'تدوير الشعار',
+
+    site: 'الموقع الإلكتروني',
+
+    style: 'الإطلالة',
+
+    other: 'خدمة أخرى',
+
+    filters: [
+      'الكل',
+      'التدرّج',
+      'كلاسيكي',
+      'كيرلي'
+    ],
+
+    looksList: [
+
+      ['Taper Fade','تدرّج ناعم'],
+
+      ['Mid Fade','تدرّج متوسط'],
+
+      ['Classic','أناقة كلاسيكية'],
+
+      ['Curly Fade','تصفيف الشعر المجعد']
+
+    ],
+
+    services: [
 
       ['قص الشعر','قصات عصرية وكلاسيكية'],
 
-      ['تحديد اللحية','تحديد وتصفيف'],
+      ['تحديد اللحية','قص وتحديد وتصفيف'],
 
-      ['العناية بالبشرة','تنظيف وعناية'],
+      ['العناية بالبشرة','تنظيف وعناية للرجال'],
 
-      ['بروتين الشعر','العناية بالشعر'],
+      ['بروتين الشعر','عناية حسب نوع الشعر'],
 
       ['صبغ الشعر','اختيار اللون المناسب'],
 
-      ['تصفيف الشعر','لمسة نهائية']
+      ['تصفيف الشعر','غسيل وتصفيف']
 
     ]
 
   },
 
+  /* TURKISH */
+
   tr: {
 
-    h1: 'Tarzınız.',
-    h2: 'Usta bir dokunuşla.',
+    skip: 'İçeriğe geç',
 
-    intro: 'Saç kesiminden sakal bakımına kadar hizmetlerimizi inceleyin, İstanbul’da randevunuzu planlayın.',
+    find: 'Salonun konumu ↗',
+
+    navLooks: 'Saç modelleri',
+
+    navMenu: 'Hizmetler',
+
+    navContact: 'İletişim',
 
     book: 'Randevu iste',
-    menu: 'Hizmetler',
-    place: 'Fatih, İstanbul, Türkiye',
-    placeShort: 'Fatih, İstanbul',
+
+    hero1: 'Saç kesiminde',
+
+    hero2: 'kendi tarzın.',
+
+    intro: 'Saç kesimi, sakal şekillendirme ve erkek bakımı. İstanbul’da size uygun modeli seçin.',
+
+    explore: 'Modelleri keşfet',
+
+    concept: 'Temsili görsel',
+
     call: 'Bizi arayın',
+
     route: 'Yol tarifi al',
-    choose: 'Tarzınızı seçin',
-    hint: 'Randevu istemek için bir hizmet seçin.',
-    first: 'Saç kesimi',
-    firstDesc: 'Modern ve klasik kesimler',
-    social: 'Çalışmalarımızı görün',
 
-    socialHint: 'Son kesimleri ve videoları hesaplarımızdan takip edin.',
+    looks: 'Tarzınızı seçin.',
 
-    visit: 'İstanbul’da görüşelim.',
+    looksDesc: 'Farklı saç modellerini inceleyin, beğendiğiniz modeli berberinizle paylaşın.',
+
+    galleryNote: 'Görseller yapay zekâyla hazırlanmış örneklerdir; salonda yapılmış kesimleri göstermez. Gerçek çalışmaları sosyal medya hesaplarımızdan inceleyin.',
+
+    menuTitle: 'Her detay önemli.',
+
+    menuDesc: 'Saç ve sakal kesiminden bakıma, dilediğiniz hizmet için randevu isteyin.',
+
+    prices: 'Fiyatlar ve paketler',
+
+    social: 'Bize ulaşın.',
+
+    socialDesc: 'Çalışmalarımızı takip edin veya randevu için doğrudan bize yazın.',
+
+    visit: 'Fatih’te görüşelim.',
+
     save: 'Rehbere kaydet',
+
+    chosen: 'Seçtiğiniz model',
+
     name: 'Adınız',
+
     service: 'Hizmet',
+
     date: 'Tercih ettiğiniz tarih',
+
     time: 'Tercih ettiğiniz saat',
 
-    note: 'Talebinizi WhatsApp üzerinden gönderebilirsiniz. Randevu, salonun onayıyla kesinleşir. Saatler İstanbul saatine göredir.',
+    notice: 'Talebinizi WhatsApp üzerinden gönderin. Randevu, salonun onayıyla kesinleşir. Saatler İstanbul saatine göredir.',
 
     send: 'WhatsApp’a geç',
 
@@ -2083,61 +3029,122 @@ const T = {
 
     past: 'Lütfen ileri bir tarih ve saat seçin.',
 
+    missing: 'Lütfen adınızı yazın.',
+
     copied: 'Bağlantı kopyalandı',
 
-    failed: 'Bağlantıyı tarayıcınızdan kopyalayabilirsiniz.',
+    copyFail: 'Bağlantıyı tarayıcınızdan kopyalayabilirsiniz.',
 
     share: 'Sayfayı paylaş',
-    close: 'Kapat',
-    rotate: '3D modeli döndür',
-    other: 'Diğer hizmetler',
-    website: 'Web sitesi',
 
-    items: [
+    close: 'Kapat',
+
+    rotate: 'Logoyu döndür',
+
+    site: 'Web sitesi',
+
+    style: 'Saç modeli',
+
+    other: 'Diğer hizmetler',
+
+    filters: [
+      'Tümü',
+      'Fade',
+      'Klasik',
+      'Kıvırcık'
+    ],
+
+    looksList: [
+
+      ['Taper Fade','Yumuşak geçiş'],
+
+      ['Mid Fade','Orta seviyede geçiş'],
+
+      ['Classic','Klasik kesim'],
+
+      ['Curly Fade','Kıvırcık saç']
+
+    ],
+
+    services: [
 
       ['Saç kesimi','Modern ve klasik kesimler'],
 
       ['Sakal şekillendirme','Kesim ve şekillendirme'],
 
-      ['Cilt bakımı','Temizlik ve bakım'],
+      ['Cilt bakımı','Erkekler için cilt bakımı'],
 
-      ['Protein bakımı','Saç bakımı'],
+      ['Protein bakımı','Saç tipinize uygun bakım'],
 
       ['Saç boyama','Size uygun renk'],
 
-      ['Saç şekillendirme','Son dokunuş']
+      ['Saç şekillendirme','Yıkama ve şekillendirme']
 
     ]
 
   },
 
+  /* ENGLISH */
+
   en: {
 
-    h1: 'Your style.',
-    h2: 'An artist’s touch.',
+    skip: 'Skip to content',
 
-    intro: 'From haircuts to beard grooming. Explore our services and request an appointment in Istanbul.',
+    find: 'Find the salon ↗',
+
+    navLooks: 'Lookbook',
+
+    navMenu: 'Services',
+
+    navContact: 'Contact',
 
     book: 'Request an appointment',
-    menu: 'Services',
-    place: 'Fatih, Istanbul, Türkiye',
-    placeShort: 'Fatih, Istanbul',
+
+    hero1: 'The art of',
+
+    hero2: 'the cut.',
+
+    intro: 'Haircuts, beard styling and men’s grooming. Find your next look in the heart of Istanbul.',
+
+    explore: 'Explore styles',
+
+    concept: 'Illustrative creative image',
+
     call: 'Call us',
+
     route: 'Get directions',
-    choose: 'Choose your look',
-    hint: 'Select a service to request an appointment.',
-    first: 'Haircut',
-    firstDesc: 'Modern and classic cuts',
-    social: 'Explore our work',
-    socialHint: 'Follow our latest looks and videos.',
-    visit: 'See you in Istanbul.',
+
+    looks: 'Find your next look.',
+
+    looksDesc: 'Explore different styles and choose one to discuss with your barber.',
+
+    galleryNote: 'AI-generated style inspiration, not documented salon work. See real work on the salon’s social accounts.',
+
+    menuTitle: 'It is in the details.',
+
+    menuDesc: 'From haircuts to grooming, choose your service and request an appointment.',
+
+    prices: 'Prices & packages',
+
+    social: 'Stay connected.',
+
+    socialDesc: 'Follow the salon’s work or contact us directly to request an appointment.',
+
+    visit: 'See you in Fatih.',
+
     save: 'Save contact',
+
+    chosen: 'Selected style',
+
     name: 'Your name',
+
     service: 'Service',
+
     date: 'Preferred date',
+
     time: 'Preferred time',
 
-    note: 'WhatsApp will open so you can send your request. The salon must confirm your appointment. Times are in Istanbul time.',
+    notice: 'WhatsApp will open so you can send your request. The salon must confirm your appointment. Times are in Istanbul time.',
 
     send: 'Continue to WhatsApp',
 
@@ -2145,17 +3152,44 @@ const T = {
 
     past: 'Please choose a future date and time.',
 
-    copied: 'Link copied',
+    missing: 'Please enter your name.',
 
-    failed: 'Copy the link from your browser address bar.',
+    copied: 'Page link copied',
+
+    copyFail: 'Copy the link from your browser address bar.',
 
     share: 'Share page',
-    close: 'Close',
-    rotate: 'Rotate 3D object',
-    other: 'Other service',
-    website: 'Website',
 
-    items: [
+    close: 'Close',
+
+    rotate: 'Rotate logo',
+
+    site: 'Website',
+
+    style: 'Style',
+
+    other: 'Other service',
+
+    filters: [
+      'All',
+      'Fade',
+      'Classic',
+      'Curly'
+    ],
+
+    looksList: [
+
+      ['Taper Fade','Soft transition'],
+
+      ['Mid Fade','Balanced fade'],
+
+      ['Classic','Timeless cut'],
+
+      ['Curly Fade','Defined curls']
+
+    ],
+
+    services: [
 
       ['Haircut','Modern and classic cuts'],
 
@@ -2163,11 +3197,11 @@ const T = {
 
       ['Facial care','Cleansing and care'],
 
-      ['Hair protein','Hair care'],
+      ['Hair protein','Care for your hair type'],
 
       ['Hair coloring','Find your shade'],
 
-      ['Hair styling','The finishing touch']
+      ['Hair styling','Wash and styling']
 
     ]
 
@@ -2175,54 +3209,170 @@ const T = {
 
 };
 
-/* =========================================
-   INTERFACE ENGINE
-========================================= */
+/* ===========================================
+   LOOKBOOK DATA
+=========================================== */
 
-const $ = id => document.getElementById(id);
+const LOOKS = [
 
-const icon = id => `
-  <svg class="ico" aria-hidden="true">
-    <use href="#i-${id}"/>
-  </svg>
-`;
+  {
+    img: 'taper.webp',
+    group: 1
+  },
 
-const icons = [
+  {
+    img: 'fade.webp',
+    group: 1
+  },
 
-  'scissors',
-  'beard',
-  'sparkles',
-  'drop',
-  'color',
-  'wind'
+  {
+    img: 'classic.webp',
+    group: 2
+  },
+
+  {
+    img: 'curly.webp',
+    group: 3
+  }
 
 ];
 
+/* UTILITIES */
+
+const $ = id => document.getElementById(id);
+
+const ico = id => `
+
+  <svg class="ico" aria-hidden="true">
+
+    <use href="#i-${id}"/>
+
+  </svg>
+
+`;
+
 let lang = 'ar';
-let toastTimer;
 
-function setLang(value) {
+let filter = 0;
 
-  lang = T[value] ? value : 'ar';
+let selectedLook = null;
 
-  const d = T[lang];
+let timer;
+
+let turn = 0;
+
+/* ===========================================
+   INTERACTIVE GALLERY
+=========================================== */
+
+function renderGallery() {
+
+  const d = TEXT[lang];
+
+  $('filters').innerHTML = d.filters.map((f,i) => `
+
+    <button class="filter"
+            type="button"
+            data-filter="${i}"
+            aria-pressed="${i===filter}">
+
+      ${f}
+
+    </button>
+
+  `).join('');
+
+  $('gallery').innerHTML = LOOKS.map((v,i) =>
+
+    !filter || v.group === filter ? `
+
+      <button class="look"
+              type="button"
+              data-look="${i}">
+
+        <span class="look-photo">
+
+          <img src="assets/${v.img}"
+               alt=""
+               width="420"
+               height="457"
+               loading="lazy"
+               decoding="async">
+
+          <span class="look-index">
+            0${i+1}
+          </span>
+
+        </span>
+
+        <span class="look-copy">
+
+          <span>
+
+            <b dir="ltr">
+              ${d.looksList[i][0]}
+            </b>
+
+            <small>
+              ${d.looksList[i][1]}
+            </small>
+
+          </span>
+
+          <span class="out">
+
+            ${ico('arrow')}
+
+          </span>
+
+        </span>
+
+      </button>
+
+    ` : ''
+
+  ).join('');
+
+}
+
+/* ===========================================
+   LANGUAGE SWITCHING
+=========================================== */
+
+function setLanguage(value) {
+
+  lang = TEXT[value] ? value : 'ar';
+
+  const d = TEXT[lang];
 
   document.documentElement.lang = lang;
 
   document.documentElement.dir =
     lang === 'ar' ? 'rtl' : 'ltr';
 
-  document.querySelectorAll('[data-t]').forEach(el => {
+  document.querySelector('.nav').style.direction =
+    lang === 'ar' ? 'rtl' : 'ltr';
 
-    el.textContent = d[el.dataset.t];
+  document.querySelectorAll('[data-t]').forEach(e => {
+
+    const key = e.dataset.t;
+
+    if(key in d) {
+
+      e.textContent = d[key];
+
+    }
 
   });
 
-  document.querySelectorAll('[data-lang]').forEach(el => {
+  document.querySelectorAll('[data-lang]').forEach(b => {
 
-    el.setAttribute(
+    b.setAttribute(
+
       'aria-pressed',
-      String(el.dataset.lang === lang)
+
+      String(b.dataset.lang === lang)
+
     );
 
   });
@@ -2231,63 +3381,141 @@ function setLang(value) {
 
   $('close').setAttribute('aria-label',d.close);
 
-  $('spin').setAttribute('aria-label',d.rotate);
+  $('badge').setAttribute('aria-label',d.rotate);
 
   const prev = $('service').value;
 
-  $('services').innerHTML = d.items.slice(1).map((s,j) => `
+  renderGallery();
 
-    <button class="service-row"
-            data-service="${j+1}">
+  /* SERVICES MENU */
+
+  $('services').innerHTML = d.services.map((s,i) => `
+
+    <button class="service"
+            type="button"
+            data-service="${i}">
 
       <span class="num">
-        0${j+2}
-      </span>
 
-      <span class="row-icon">
-        ${icon(icons[j+1])}
+        0${i+1} /
+
       </span>
 
       <span>
 
-        <b>${s[0]}</b>
+        <b>
 
-        <small>${s[1]}</small>
+          ${s[0]}
+
+        </b>
+
+        <small>
+
+          ${s[1]}
+
+        </small>
 
       </span>
 
       <span class="out">
-        ${icon('arrow')}
+
+        ${ico('arrow')}
+
       </span>
 
     </button>
 
   `).join('');
 
-  $('directory').innerHTML = CONFIG.links.map((v,i) => `
+  /* DIRECTORY LINKS */
+
+  const links = [
+
+    [
+      d.site,
+      'globe',
+      CONFIG.website
+    ],
+
+    [
+      'Google Maps',
+      'map',
+      CONFIG.maps
+    ],
+
+    [
+      'Yandex Maps',
+      'map',
+      CONFIG.yandex
+    ],
+
+    [
+      'Seansım',
+      'calendar',
+      CONFIG.seansim
+    ],
+
+    [
+      d.call,
+      'phone',
+      'tel:'+CONFIG.phone
+    ]
+
+  ];
+
+  $('directory').innerHTML = links.map(v => `
 
     <a href="${v[2]}"
-       target="_blank"
-       rel="noopener">
+       ${v[2].startsWith('tel:')
+          ? ''
+          : 'target="_blank" rel="noopener"'}>
 
-      ${icon(v[1])}
+      ${ico(v[1])}
 
       <span>
-        ${i === 0 ? d.website : v[0]}
+
+        ${v[0]}
+
       </span>
 
       <span class="out">
-        ${icon('arrow')}
+
+        ${ico('arrow')}
+
       </span>
 
     </a>
 
-  `).join('');
+  `).join('') + `
 
-  $('service').innerHTML = d.items.map((s,i) => `
+    <button type="button" data-save>
+
+      ${ico('save')}
+
+      <span>
+
+        ${d.save}
+
+      </span>
+
+      <span class="out">
+
+        ${ico('arrow')}
+
+      </span>
+
+    </button>
+
+  `;
+
+  /* BOOKING FORM SERVICES */
+
+  $('service').innerHTML = d.services.map((s,i) => `
 
     <option value="${i}">
+
       ${s[0]}
+
     </option>
 
   `).join('') +
@@ -2300,212 +3528,111 @@ function setLang(value) {
 
   }
 
+  if(selectedLook !== null) {
+
+    $('lookName').textContent =
+      d.looksList[selectedLook][0];
+
+  }
+
   try {
 
     localStorage.setItem(
-      'dha-v3-language',
+
+      'dha-signature-lang',
+
       lang
+
     );
 
-  } catch {}
+  } catch(e) {}
 
 }
 
-/* =========================================
-   ISTANBUL TIMEZONE & APPOINTMENT REQUEST
-========================================= */
+/* ===========================================
+   ISTANBUL LOCAL TIME
+=========================================== */
 
-function nowTR() {
+function istanbulNow() {
 
-  const parts = new Intl.DateTimeFormat('en-GB',{
+  const p = new Intl.DateTimeFormat('en-GB',{
 
     timeZone: 'Europe/Istanbul',
+
     year: 'numeric',
+
     month: '2-digit',
+
     day: '2-digit',
+
     hour: '2-digit',
+
     minute: '2-digit',
+
     hourCycle: 'h23'
 
   }).formatToParts(new Date());
 
-  const g = k => parts.find(x => x.type === k).value;
+  const get = k =>
 
-  return `${g('year')}-${g('month')}-${g('day')}T${g('hour')}:${g('minute')}`;
+    p.find(x => x.type === k).value;
+
+  return `${get('year')}-${get('month')}-${get('day')}T${get('hour')}:${get('minute')}`;
 
 }
 
-function book(i = 0) {
+/* ===========================================
+   BOOKING ENGINE
+=========================================== */
 
-  $('date').min = nowTR().slice(0,10);
+function openBook(service = 0,look = null) {
+
+  selectedLook = look;
+
+  $('selectedLook').hidden = look === null;
+
+  if(look !== null) {
+
+    $('lookImage').src =
+      'assets/' + LOOKS[look].img;
+
+    $('lookName').textContent =
+      TEXT[lang].looksList[look][0];
+
+  }
+
+  $('date').min =
+    istanbulNow().slice(0,10);
 
   if(
+
     !$('date').value ||
+
     $('date').value < $('date').min
+
   ) {
 
     $('date').value = $('date').min;
 
   }
 
-  $('service').value = String(i);
+  $('service').value = String(service);
 
   $('error').textContent = '';
 
-  $('booking').showModal();
+  if(!$('booking').open) {
+
+    $('booking').showModal();
+
+  }
 
 }
 
-document.addEventListener('click',e => {
-
-  const l = e.target.closest('[data-lang]');
-
-  const b = e.target.closest('[data-book]');
-
-  const s = e.target.closest('[data-service]');
-
-  if(l) setLang(l.dataset.lang);
-
-  if(b) book();
-
-  if(s) book(Number(s.dataset.service));
-
-});
-
-$('close').onclick = () => $('booking').close();
-
-$('booking').addEventListener('click',e => {
-
-  if(e.target !== $('booking')) return;
-
-  const r = $('booking').getBoundingClientRect();
-
-  if(
-    e.clientX < r.left ||
-    e.clientX > r.right ||
-    e.clientY < r.top ||
-    e.clientY > r.bottom
-  ) {
-
-    $('booking').close();
-
-  }
-
-});
-
-$('form').addEventListener('submit',e => {
-
-  e.preventDefault();
-
-  const d = T[lang];
-
-  const name = $('name').value.trim();
-
-  const date = $('date').value;
-
-  const time = $('time').value;
-
-  if(!name) {
-
-    $('name').focus();
-
-    return;
-
-  }
-
-  if(`${date}T${time}` <= nowTR()) {
-
-    $('error').textContent = d.past;
-
-    return;
-
-  }
-
-  const s =
-    d.items[Number($('service').value)]?.[0] ||
-    d.other;
-
-  const msg = [
-
-    d.hello,
-
-    '',
-
-    `${d.name}: ${name}`,
-
-    `${d.service}: ${s}`,
-
-    `${d.date}: ${date}`,
-
-    `${d.time}: ${time} (Istanbul)`
-
-  ].join('\n');
-
-  location.href =
-    'https://wa.me/' +
-    CONFIG.booking +
-    '?text=' +
-    encodeURIComponent(msg);
-
-});
-
-/* =========================================
-   SHARING & NOTIFICATIONS
-========================================= */
-
-function toast(msg) {
-
-  $('toast').textContent = msg;
-
-  $('toast').hidden = false;
-
-  clearTimeout(toastTimer);
-
-  toastTimer = setTimeout(() => {
-
-    $('toast').hidden = true;
-
-  },2600);
-
-}
-
-$('share').onclick = async () => {
-
-  try {
-
-    if(navigator.share) {
-
-      await navigator.share({
-
-        title: CONFIG.name,
-
-        url: location.href
-
-      });
-
-    } else {
-
-      await navigator.clipboard.writeText(location.href);
-
-      toast(T[lang].copied);
-
-    }
-
-  } catch(e) {
-
-    if(e.name !== 'AbortError') {
-
-      toast(T[lang].failed);
-
-    }
-
-  }
-
-};
-
-/* DIGITAL VCARD / NFC READY */
-
-$('save').onclick = () => {
+/* ===========================================
+   DIGITAL BUSINESS CARD — VCARD
+=========================================== */
+
+function saveContact() {
 
   const v = [
 
@@ -2521,11 +3648,15 @@ $('save').onclick = () => {
 
     'TEL;TYPE=WORK,VOICE:' + CONFIG.phone,
 
-    'TEL;TYPE=WORK:+' + CONFIG.booking,
+    'TEL;TYPE=WORK,VOICE:+' + CONFIG.booking,
 
-    'URL:https://dubaihairartist.shop/',
+    'URL:' + CONFIG.website,
 
-    'END:VCARD'
+    'ADR;TYPE=WORK:;;Molla Gurani Sarı Musa Sokak No 10;Fatih;Istanbul;34093;Türkiye',
+
+    'END:VCARD',
+
+    ''
 
   ].join('\r\n');
 
@@ -2551,1181 +3682,435 @@ $('save').onclick = () => {
 
   a.remove();
 
-  setTimeout(() => URL.revokeObjectURL(url),1000);
+  setTimeout(() => URL.revokeObjectURL(url),1500);
 
-};
+}
 
-/* INITIALIZATION */
+/* ===========================================
+   GLOBAL CLICK HANDLERS
+=========================================== */
 
-try {
+document.addEventListener('click',e => {
 
-  lang =
-    localStorage.getItem('dha-v3-language') ||
-    'ar';
+  const langButton =
+    e.target.closest('[data-lang]');
 
-} catch {}
+  const f =
+    e.target.closest('[data-filter]');
 
-setLang(lang);
+  const look =
+    e.target.closest('[data-look]');
 
-$('year').textContent = new Date().getFullYear();
+  const service =
+    e.target.closest('[data-service]');
 
-document.querySelectorAll('[data-map]').forEach(a => {
+  if(langButton) {
 
-  a.href = CONFIG.maps;
+    setLanguage(langButton.dataset.lang);
+
+  }
+
+  if(f) {
+
+    filter = Number(f.dataset.filter);
+
+    renderGallery();
+
+    $('filters')
+
+      .querySelector(`[data-filter="${filter}"]`)
+
+      .focus({preventScroll:true});
+
+  }
+
+  if(look) {
+
+    openBook(
+
+      0,
+
+      Number(look.dataset.look)
+
+    );
+
+  }
+
+  if(service) {
+
+    openBook(Number(service.dataset.service));
+
+  }
+
+  if(e.target.closest('[data-book]')) {
+
+    openBook();
+
+  }
+
+  if(e.target.closest('[data-save]')) {
+
+    saveContact();
+
+  }
 
 });
 
-/* =========================================
-   BRANDCRAFT NATIVE 3D ENGINE
-   WebGL + Canvas Software Rendering
-========================================= */
+/* CLOSE MODAL */
 
-function createSculpture() {
+$('close').onclick = () =>
 
-  const canvas = $('scene');
+  $('booking').close();
 
-  const stage = $('stage');
+$('booking').addEventListener('click',e => {
 
-  const gl = canvas.getContext('webgl',{
+  if(e.target !== $('booking')) return;
 
-    alpha: true,
-
-    antialias: true,
-
-    premultipliedAlpha: false
-
-  });
-
-  const ctx = gl ? null : canvas.getContext('2d');
-
-  if(!gl && !ctx) return;
-
-  /* VERTEX SHADER */
-
-  const vs = `
-
-    attribute vec3 pos,norm,col;
-
-    uniform float ax,ay,aspect;
-
-    varying vec3 N,P,C;
-
-    vec3 turn(vec3 v) {
-
-      float x=cos(ax);
-      float s=sin(ax);
-      float y=cos(ay);
-      float t=sin(ay);
-
-      v=vec3(
-        v.x,
-        y*v.y-t*v.z,
-        t*v.y+y*v.z
-      );
-
-      return vec3(
-        x*v.x+s*v.z,
-        v.y,
-        -s*v.x+x*v.z
-      );
-
-    }
-
-    void main() {
-
-      P=turn(pos)+vec3(0,0,-7.4);
-
-      N=turn(norm);
-
-      C=col;
-
-      float f=2.7;
-
-      gl_Position=vec4(
-        P.x*f/aspect,
-        P.y*f,
-        -1.002*P.z-.2002,
-        -P.z
-      );
-
-    }
-
-  `;
-
-  /* METALLIC MATERIAL SHADER */
-
-  const fs = `
-
-    precision mediump float;
-
-    varying vec3 N,P,C;
-
-    void main() {
-
-      vec3 n=normalize(N);
-
-      vec3 v=normalize(-P);
-
-      vec3 r=reflect(-v,n);
-
-      vec3 l=normalize(vec3(-.6,1.,1.));
-
-      float d=max(dot(n,l),0.);
-
-      float s=pow(
-        max(dot(n,normalize(l+v)),0.),
-        48.
-      );
-
-      float band=pow(
-        max(0.,1.-abs(r.x+.35)),
-        10.
-      );
-
-      float fill=pow(
-        max(0.,1.-abs(r.y-.5)),
-        6.
-      );
-
-      float rim=pow(
-        1.-max(dot(n,v),0.),
-        3.
-      );
-
-      vec3 c=C*(
-        .34+.64*d+.72*band+.33*fill
-      )+vec3(
-        1.,.94,.79
-      )*(s*.9+rim*.18);
-
-      gl_FragColor=vec4(
-        clamp(c,0.,1.),
-        1.
-      );
-
-    }
-
-  `;
-
-  function shader(type,src) {
-
-    const s = gl.createShader(type);
-
-    gl.shaderSource(s,src);
-
-    gl.compileShader(s);
-
-    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) {
-
-      throw Error(gl.getShaderInfoLog(s));
-
-    }
-
-    return s;
-
-  }
-
-  let program,ax,ay,aspect;
-
-  if(gl) {
-
-    program = gl.createProgram();
-
-    gl.attachShader(
-
-      program,
-
-      shader(gl.VERTEX_SHADER,vs)
-
-    );
-
-    gl.attachShader(
-
-      program,
-
-      shader(gl.FRAGMENT_SHADER,fs)
-
-    );
-
-    gl.linkProgram(program);
-
-    if(!gl.getProgramParameter(program,gl.LINK_STATUS)) {
-
-      throw Error('WebGL link failed');
-
-    }
-
-    gl.useProgram(program);
-
-  }
-
-  /* THREE-DIMENSIONAL GEOMETRY */
-
-  const vertices = [];
-
-  const G = [.9,.67,.31];
-
-  const S = [.67,.70,.72];
-
-  const D = [.29,.20,.10];
-
-  const PI = Math.PI;
-
-  function vertex(p,n,c,a,z) {
-
-    a += .28;
-
-    const co = Math.cos(a);
-
-    const si = Math.sin(a);
-
-    vertices.push(
-
-      p[0]*co-p[1]*si,
-
-      p[0]*si+p[1]*co,
-
-      p[2]+z,
-
-      n[0]*co-n[1]*si,
-
-      n[0]*si+n[1]*co,
-
-      n[2],
-
-      ...c
-
-    );
-
-  }
-
-  function tri(p,q,r,n,m,k,c,a,z) {
-
-    vertex(p,n,c,a,z);
-
-    vertex(q,m,c,a,z);
-
-    vertex(r,k,c,a,z);
-
-  }
-
-  /* EXTRUDED METAL MESH */
-
-  function poly(points,depth,c,a=0,z=0) {
-
-    let area = 0;
-
-    for(let i=0;i<points.length;i++) {
-
-      const p = points[i];
-
-      const q = points[(i+1)%points.length];
-
-      area += p[0]*q[1]-q[0]*p[1];
-
-    }
-
-    if(area<0) {
-
-      points=points.slice().reverse();
-
-    }
-
-    const center=points.reduce(
-
-      (v,p)=>[
-
-        v[0]+p[0]/points.length,
-
-        v[1]+p[1]/points.length
-
-      ],
-
-      [0,0]
-
-    );
-
-    const h = depth/2;
-
-    const b = Math.min(.04,h*.6);
-
-    const layers = [
-
-      [h,.86],
-
-      [h-b,1],
-
-      [-h+b,1],
-
-      [-h,.86]
-
-    ];
-
-    const at = (p,l) => [
-
-      center[0]+(p[0]-center[0])*layers[l][1],
-
-      center[1]+(p[1]-center[1])*layers[l][1],
-
-      layers[l][0]
-
-    ];
-
-    for(let i=0;i<points.length;i++) {
-
-      const p=points[i];
-
-      const q=points[(i+1)%points.length];
-
-      const dx=q[0]-p[0];
-
-      const dy=q[1]-p[1];
-
-      const len=Math.hypot(dx,dy);
-
-      const nx=dy/len;
-
-      const ny=-dx/len;
-
-      tri(
-
-        [center[0],center[1],h],
-
-        at(p,0),
-
-        at(q,0),
-
-        [0,0,1],[0,0,1],[0,0,1],
-
-        c,a,z
-
-      );
-
-      tri(
-
-        [center[0],center[1],-h],
-
-        at(q,3),
-
-        at(p,3),
-
-        [0,0,-1],[0,0,-1],[0,0,-1],
-
-        c,a,z
-
-      );
-
-      for(let j=0;j<3;j++) {
-
-        const nz=j===0?.65:j===2?-.65:0;
-
-        const L=Math.hypot(1,nz);
-
-        const n=[nx/L,ny/L,nz/L];
-
-        tri(
-
-          at(p,j),
-
-          at(p,j+1),
-
-          at(q,j),
-
-          n,n,n,c,a,z
-
-        );
-
-        tri(
-
-          at(q,j),
-
-          at(p,j+1),
-
-          at(q,j+1),
-
-          n,n,n,c,a,z
-
-        );
-
-      }
-
-    }
-
-  }
-
-  /* TORUS HANDLE GEOMETRY */
-
-  function ring(cx,cy,R,r,sx,sy,c,a=0,z=0) {
-
-    const U=gl?72:40;
-
-    const V=gl?20:12;
-
-    function point(u,v) {
-
-      const co=Math.cos(u);
-
-      const si=Math.sin(u);
-
-      const cv=Math.cos(v);
-
-      const sv=Math.sin(v);
-
-      const n=[co*cv/sx,si*cv/sy,sv];
-
-      const L=Math.hypot(...n);
-
-      return [
-
-        [
-
-          cx+(R+r*cv)*co*sx,
-
-          cy+(R+r*cv)*si*sy,
-
-          r*sv
-
-        ],
-
-        n.map(x=>x/L)
-
-      ];
-
-    }
-
-    for(let i=0;i<U;i++) {
-
-      for(let j=0;j<V;j++) {
-
-        const p=point(
-
-          i*2*PI/U,
-
-          j*2*PI/V
-
-        );
-
-        const q=point(
-
-          (i+1)*2*PI/U,
-
-          j*2*PI/V
-
-        );
-
-        const r1=point(
-
-          (i+1)*2*PI/U,
-
-          (j+1)*2*PI/V
-
-        );
-
-        const s=point(
-
-          i*2*PI/U,
-
-          (j+1)*2*PI/V
-
-        );
-
-        tri(
-
-          p[0],q[0],r1[0],
-
-          p[1],q[1],r1[1],
-
-          c,a,z
-
-        );
-
-        tri(
-
-          p[0],r1[0],s[0],
-
-          p[1],r1[1],s[1],
-
-          c,a,z
-
-        );
-
-      }
-
-    }
-
-  }
-
-  function disk(x,y,r,depth,c,z) {
-
-    poly(
-
-      Array.from({length:48},(_,i)=>[
-
-        x+r*Math.cos(i*2*PI/48),
-
-        y+r*Math.sin(i*2*PI/48)
-
-      ]),
-
-      depth,c,0,z
-
-    );
-
-  }
-
-  /* CREATE THE SIGNATURE SCISSORS */
-
-  for(const [a,z] of [
-
-    [-.47,-.115],
-
-    [.47,.115]
-
-  ]) {
-
-    ring(
-
-      0,-1.16,.35,.092,
-
-      1,1.13,G,a,z
-
-    );
-
-    poly([
-
-      [-.11,-.86],
-
-      [.11,-.86],
-
-      [.16,-.30],
-
-      [.19,.16],
-
-      [-.18,.16],
-
-      [-.14,-.33]
-
-    ],.19,G,a,z);
-
-    poly([
-
-      [-.19,-.12],
-
-      [.19,-.12],
-
-      [.20,.32],
-
-      [.14,1.12],
-
-      [-.025,1.94],
-
-      [-.14,1.26],
-
-      [-.20,.40]
-
-    ],.18,S,a,z);
-
-    poly([
-
-      [-.17,.19],
-
-      [-.05,.19],
-
-      [-.045,1.64],
-
-      [-.12,1.14]
-
-    ],.035,G,a,z+.105);
-
-  }
-
-  disk(0,0,.18,.16,G,.22);
-
-  ring(
-
-    0,0,.105,.023,
-
-    1,1,D,0,.314
-
-  );
-
-  poly([
-
-    [-.075,-.015],
-
-    [.075,-.015],
-
-    [.075,.015],
-
-    [-.075,.015]
-
-  ],.018,D,-.35,.343);
-
-  /* HARDWARE ACCELERATED RENDERER */
-
-  if(gl) {
-
-    const buffer=gl.createBuffer();
-
-    gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
-
-    gl.bufferData(
-
-      gl.ARRAY_BUFFER,
-
-      new Float32Array(vertices),
-
-      gl.STATIC_DRAW
-
-    );
-
-    for(const [name,offset] of [
-
-      ['pos',0],
-
-      ['norm',12],
-
-      ['col',24]
-
-    ]) {
-
-      const loc=gl.getAttribLocation(program,name);
-
-      gl.enableVertexAttribArray(loc);
-
-      gl.vertexAttribPointer(
-
-        loc,
-
-        3,
-
-        gl.FLOAT,
-
-        false,
-
-        36,
-
-        offset
-
-      );
-
-    }
-
-    ax=gl.getUniformLocation(program,'ax');
-
-    ay=gl.getUniformLocation(program,'ay');
-
-    aspect=gl.getUniformLocation(program,'aspect');
-
-    gl.enable(gl.DEPTH_TEST);
-
-    gl.clearColor(0,0,0,0);
-
-  }
-
-  /* SOFTWARE 3D FALLBACK */
-
-  function software(A,B,W,H) {
-
-    const ca=Math.cos(A);
-
-    const sa=Math.sin(A);
-
-    const cb=Math.cos(B);
-
-    const sb=Math.sin(B);
-
-    const f=H*1.35;
-
-    const faces=[];
-
-    function turn(x,y,z) {
-
-      const Y=cb*y-sb*z;
-
-      const Z=sb*y+cb*z;
-
-      return [
-
-        ca*x+sa*Z,
-
-        Y,
-
-        -sa*x+ca*Z
-
-      ];
-
-    }
-
-    function unit(v) {
-
-      const L=Math.hypot(...v)||1;
-
-      return v.map(x=>x/L);
-
-    }
-
-    function dot(a,b) {
-
-      return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
-
-    }
-
-    const L=unit([-.6,1,1]);
-
-    for(let i=0;i<vertices.length;i+=27) {
-
-      let pos=[];
-
-      let N=[0,0,0];
-
-      let depth=0;
-
-      for(let j=0;j<3;j++) {
-
-        const k=i+j*9;
-
-        const p=turn(
-
-          vertices[k],
-
-          vertices[k+1],
-
-          vertices[k+2]
-
-        );
-
-        const n=turn(
-
-          vertices[k+3],
-
-          vertices[k+4],
-
-          vertices[k+5]
-
-        );
-
-        p[2]-=7.4;
-
-        depth+=p[2]/3;
-
-        pos.push([
-
-          W/2+f*p[0]/-p[2],
-
-          H/2-f*p[1]/-p[2]
-
-        ]);
-
-        for(let a=0;a<3;a++) {
-
-          N[a]+=n[a]/3;
-
-        }
-
-      }
-
-      N=unit(N);
-
-      if(N[2]<-.035) continue;
-
-      const V=[0,0,1];
-
-      const nv=dot(N,V);
-
-      const R=N.map((n,k)=>2*nv*n-V[k]);
-
-      const dif=Math.max(dot(N,L),0);
-
-      const spec=Math.pow(
-
-        Math.max(
-
-          dot(N,unit([L[0],L[1],L[2]+1])),
-
-          0
-
-        ),
-
-        48
-
-      );
-
-      const band=Math.pow(
-
-        Math.max(0,1-Math.abs(R[0]+.35)),
-
-        10
-
-      );
-
-      const fill=Math.pow(
-
-        Math.max(0,1-Math.abs(R[1]-.5)),
-
-        6
-
-      );
-
-      const rim=Math.pow(
-
-        1-Math.max(nv,0),
-
-        3
-
-      );
-
-      const factor=
-
-        .34+.64*dif+.72*band+.33*fill;
-
-      const hi=spec*.9+rim*.18;
-
-      const rgb=[0,1,2].map(a=>
-
-        Math.round(
-
-          255*Math.min(
-
-            1,
-
-            Math.max(
-
-              0,
-
-              vertices[i+6+a]*factor+
-
-              [1,.94,.79][a]*hi
-
-            )
-
-          )
-
-        )
-
-      );
-
-      faces.push({
-
-        pos,
-
-        depth,
-
-        color:`rgb(${rgb.join(',')})`
-
-      });
-
-    }
-
-    faces.sort((a,b)=>a.depth-b.depth);
-
-    ctx.clearRect(0,0,W,H);
-
-    ctx.lineWidth=.7;
-
-    for(const face of faces) {
-
-      const [p,q,r]=face.pos;
-
-      ctx.beginPath();
-
-      ctx.moveTo(...p);
-
-      ctx.lineTo(...q);
-
-      ctx.lineTo(...r);
-
-      ctx.closePath();
-
-      ctx.fillStyle=ctx.strokeStyle=face.color;
-
-      ctx.fill();
-
-      ctx.stroke();
-
-    }
-
-  }
-
-  /* ADAPTIVE ANIMATION ENGINE */
-
-  const reduced=matchMedia(
-
-    '(prefers-reduced-motion: reduce)'
-
-  ).matches;
-
-  let x=.11;
-
-  let y=.35;
-
-  let tx=.11;
-
-  let ty=.35;
-
-  let spin=0;
-
-  let target=0;
-
-  let visible=true;
-
-  let frame=0;
-
-  let dead=false;
-
-  function draw(t=0) {
-
-    if(dead) return;
-
-    const w=stage.clientWidth;
-
-    const h=stage.clientHeight;
-
-    const dpr=Math.min(devicePixelRatio||1,1.75);
-
-    if(!w||!h) return;
-
-    const W=Math.round(w*dpr);
-
-    const H=Math.round(h*dpr);
-
-    if(canvas.width!==W||canvas.height!==H) {
-
-      canvas.width=W;
-
-      canvas.height=H;
-
-      if(gl) gl.viewport(0,0,W,H);
-
-    }
-
-    x+=(tx-x)*.09;
-
-    y+=(ty-y)*.09;
-
-    spin+=(target-spin)*.065;
-
-    const motion=reduced?0:Math.sin(t*.0009)*.12;
-
-    if(gl) {
-
-      gl.uniform1f(ax,y+spin+motion);
-
-      gl.uniform1f(ay,x);
-
-      gl.uniform1f(aspect,W/H);
-
-      gl.clear(
-
-        gl.COLOR_BUFFER_BIT|
-
-        gl.DEPTH_BUFFER_BIT
-
-      );
-
-      gl.drawArrays(
-
-        gl.TRIANGLES,
-
-        0,
-
-        vertices.length/9
-
-      );
-
-    } else {
-
-      software(y+spin+motion,x,W,H);
-
-    }
-
-    stage.classList.add('ready');
-
-  }
-
-  let last=0;
-
-  function tick(t) {
-
-    frame=0;
-
-    if(!visible||document.hidden||dead) return;
-
-    if(gl||t-last>40) {
-
-      draw(t);
-
-      last=t;
-
-    }
-
-    if(!reduced||Math.abs(spin-target)>.005) {
-
-      frame=requestAnimationFrame(tick);
-
-    }
-
-  }
-
-  function wake() {
-
-    if(
-
-      !frame &&
-
-      visible &&
-
-      !document.hidden &&
-
-      !dead
-
-    ) {
-
-      frame=requestAnimationFrame(tick);
-
-    }
-
-  }
-
-  $('spin').hidden=false;
-
-  $('spin').onclick=()=>{
-
-    target+=2*PI;
-
-    if(reduced) {
-
-      spin=target;
-
-      ty+=PI/4;
-
-      y=ty;
-
-      draw();
-
-    } else {
-
-      wake();
-
-    }
-
-  };
-
-  /* DESKTOP POINTER INTERACTION */
+  const r = $('booking').getBoundingClientRect();
 
   if(
 
-    matchMedia('(hover:hover) and (pointer:fine)').matches &&
+    e.clientX < r.left ||
 
-    !reduced
+    e.clientX > r.right ||
+
+    e.clientY < r.top ||
+
+    e.clientY > r.bottom
 
   ) {
 
-    stage.addEventListener('pointermove',e=>{
-
-      const r=stage.getBoundingClientRect();
-
-      ty=.35+(e.clientX-r.left-r.width/2)/r.width*.85;
-
-      tx=.11+(e.clientY-r.top-r.height/2)/r.height*.5;
-
-    });
-
-    stage.addEventListener('pointerleave',()=>{
-
-      tx=.11;
-
-      ty=.35;
-
-    });
+    $('booking').close();
 
   }
 
-  /* PAUSE RENDERING WHEN OUT OF VIEW */
+});
 
-  if('IntersectionObserver' in window) {
+/* SERVICE CHANGE */
 
-    new IntersectionObserver(([e])=>{
+$('service').addEventListener('change',() => {
 
-      visible=e.isIntersecting;
+  if($('service').value !== '0') {
 
-      if(!visible&&frame) {
+    selectedLook = null;
 
-        cancelAnimationFrame(frame);
-
-        frame=0;
-
-      }
-
-      if(visible) wake();
-
-    },{
-
-      threshold:.01
-
-    }).observe(stage);
+    $('selectedLook').hidden = true;
 
   }
 
-  document.addEventListener('visibilitychange',()=>{
+});
 
-    if(document.hidden&&frame) {
+/* ===========================================
+   WHATSAPP APPOINTMENT REQUEST
+=========================================== */
 
-      cancelAnimationFrame(frame);
+$('bookingForm').addEventListener('submit',e => {
 
-      frame=0;
+  e.preventDefault();
+
+  const d = TEXT[lang];
+
+  const name = $('name').value.trim();
+
+  const date = $('date').value;
+
+  const time = $('time').value;
+
+  const i = Number($('service').value);
+
+  if(!name) {
+
+    $('error').textContent = d.missing;
+
+    $('name').focus();
+
+    return;
+
+  }
+
+  if(`${date}T${time}` <= istanbulNow()) {
+
+    $('error').textContent = d.past;
+
+    return;
+
+  }
+
+  const msg = [
+
+    d.hello,
+
+    '',
+
+    `${d.name}: ${name}`,
+
+    `${d.service}: ${d.services[i]?.[0] || d.other}`,
+
+    selectedLook !== null
+
+      ? `${d.style}: ${d.looksList[selectedLook][0]}`
+
+      : '',
+
+    `${d.date}: ${date}`,
+
+    `${d.time}: ${time} (Istanbul)`
+
+  ].filter(Boolean).join('\n');
+
+  window.location.href =
+
+    'https://wa.me/' +
+
+    CONFIG.booking +
+
+    '?text=' +
+
+    encodeURIComponent(msg);
+
+});
+
+/* ===========================================
+   TOAST NOTIFICATION
+=========================================== */
+
+function toast(msg) {
+
+  $('toast').textContent = msg;
+
+  $('toast').hidden = false;
+
+  clearTimeout(timer);
+
+  timer = setTimeout(() => {
+
+    $('toast').hidden = true;
+
+  },2700);
+
+}
+
+/* ===========================================
+   NATIVE SHARE SYSTEM
+=========================================== */
+
+$('share').onclick = async () => {
+
+  try {
+
+    if(navigator.share) {
+
+      await navigator.share({
+
+        title: CONFIG.name,
+
+        url: location.href
+
+      });
+
+    } else if(navigator.clipboard) {
+
+      await navigator.clipboard.writeText(
+
+        location.href
+
+      );
+
+      toast(TEXT[lang].copied);
 
     } else {
 
-      wake();
+      toast(TEXT[lang].copyFail);
 
     }
 
+  } catch(e) {
+
+    if(e.name !== 'AbortError') {
+
+      toast(TEXT[lang].copyFail);
+
+    }
+
+  }
+
+};
+
+/* ===========================================
+   INTERACTIVE CSS 3D LOGO
+=========================================== */
+
+$('badge').onclick = () => {
+
+  turn += 180;
+
+  $('badge').style.setProperty(
+
+    '--turn',
+
+    turn + 'deg'
+
+  );
+
+  $('badge').setAttribute(
+
+    'aria-pressed',
+
+    String(turn % 360 !== 0)
+
+  );
+
+};
+
+/* ===========================================
+   SCROLL ANIMATION ENGINE
+=========================================== */
+
+const reduced = matchMedia(
+
+  '(prefers-reduced-motion:reduce)'
+
+).matches;
+
+if(
+
+  !reduced &&
+
+  'IntersectionObserver' in window
+
+) {
+
+  document.body.classList.add('motion-ready');
+
+  const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(e => {
+
+      if(e.isIntersecting) {
+
+        e.target.classList.remove('pending');
+
+        observer.unobserve(e.target);
+
+      }
+
+    });
+
+  },{
+
+    threshold: .06
+
   });
 
-  window.addEventListener('resize',()=>{
+  document.querySelectorAll('.reveal').forEach(el => {
 
-    draw();
+    el.classList.add('pending');
 
-    wake();
-
-  });
-
-  canvas.addEventListener('webglcontextlost',e=>{
-
-    e.preventDefault();
-
-    dead=true;
-
-    if(frame) cancelAnimationFrame(frame);
-
-    stage.classList.remove('ready');
-
-    $('spin').hidden=true;
+    observer.observe(el);
 
   });
-
-  draw();
-
-  wake();
 
 }
 
-/* LAUNCH 3D EXPERIENCE */
+/* ===========================================
+   CINEMATIC PARALLAX
+=========================================== */
+
+if(
+
+  !reduced &&
+
+  matchMedia(
+
+    '(hover:hover) and (pointer:fine)'
+
+  ).matches
+
+) {
+
+  const hero = $('hero');
+
+  const photo = hero.querySelector('.hero-img');
+
+  hero.addEventListener('pointermove',e => {
+
+    const r = hero.getBoundingClientRect();
+
+    photo.style.transform = `
+
+      scale(1.035)
+
+      translate(
+
+        ${(e.clientX-r.left-r.width/2)/r.width*8}px,
+
+        ${(e.clientY-r.top-r.height/2)/r.height*5}px
+
+      )
+
+    `;
+
+  });
+
+  hero.addEventListener('pointerleave',() => {
+
+    photo.style.transform = 'scale(1.015)';
+
+  });
+
+}
+
+/* ===========================================
+   CENTRALIZED BUSINESS LINKS
+=========================================== */
+
+for(const [attr,url] of Object.entries({
+
+  map: CONFIG.maps,
+
+  phone: 'tel:' + CONFIG.phone,
+
+  wa: 'https://wa.me/' + CONFIG.booking,
+
+  site: CONFIG.website,
+
+  ig: CONFIG.instagram,
+
+  tt: CONFIG.tiktok
+
+})) {
+
+  document.querySelectorAll(
+
+    '[data-' + attr + ']'
+
+  ).forEach(a => {
+
+    a.href = url;
+
+  });
+
+}
+
+/* ===========================================
+   INITIALIZE WEBSITE
+=========================================== */
 
 try {
 
-  createSculpture();
+  lang = localStorage.getItem(
 
-} catch(e) {
+    'dha-signature-lang'
 
-  console.warn('3D fallback',e);
+  ) || 'ar';
 
-  $('stage').classList.remove('ready');
+} catch(e) {}
 
-  $('spin').hidden=true;
+setLanguage(lang);
 
-}
+$('year').textContent =
+
+  new Date().getFullYear();
 
 </script>
 
