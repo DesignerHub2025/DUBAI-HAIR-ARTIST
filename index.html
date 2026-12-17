@@ -1,1048 +1,1340 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#121210">
-<meta property="og:title" content="Dubai Hair Artist | Istanbul">
-<meta property="og:description" content="Choose your grooming service and request an appointment in Fatih, Istanbul.">
-<meta name="description" content="Dubai Hair Artist | Men's grooming in Fatih, Istanbul. Explore services and request an appointment.">
-<title>Dubai Hair Artist | Istanbul</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f1e8">
+<meta name="description" content="Dubai Hair Artist — Men's grooming, haircuts and beard styling in Istanbul.">
+<meta property="og:title" content="Dubai Hair Artist — Istanbul">
+<meta property="og:description" content="Discover your next look. Explore our services and request an appointment.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/jpeg" href="logo.jpg">
+<title>Dubai Hair Artist — Istanbul</title>
 
 <style>
+
+/* =========================================
+   BRANDCRAFT SIGNATURE DIGITAL EXPERIENCE
+   DUBAI HAIR ARTIST
+========================================= */
+
 :root {
-  --bg:#121210;
-  --ink:#f6f2e8;
-  --gold:#e4c184;
-  --muted:#b9b6ab;
-  --line:#ffffff1c;
-  --panel:#20201d;
-  --dark:#171612;
-  --r:26px;
+  --paper: #f4f1e8;
+  --ink: #151612;
+  --gold: #e9c66e;
+  --muted: #69685e;
+  --line: #15161220;
+  --radius: 28px;
+  --dark: #171814;
 }
 
 * {
-  box-sizing:border-box;
+  box-sizing: border-box;
 }
 
 html {
-  scroll-behavior:smooth;
-  color-scheme:dark;
+  scroll-behavior: smooth;
 }
 
 body {
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font:15px/1.65 system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
-  -webkit-font-smoothing:antialiased;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.55 system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
 button,input,select {
-  font:inherit;
+  font: inherit;
 }
 
 button,a {
-  touch-action:manipulation;
+  touch-action: manipulation;
 }
 
 button {
-  cursor:pointer;
-  color:inherit;
+  cursor: pointer;
+  color: inherit;
 }
 
 a {
-  text-decoration:none;
-  color:inherit;
+  color: inherit;
+  text-decoration: none;
 }
 
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline:2px solid var(--gold);
-  outline-offset:4px;
-}
-
-svg {
-  display:block;
+  outline: 2px solid #ad781a;
+  outline-offset: 4px;
 }
 
 ::selection {
-  background:var(--gold);
-  color:#121210;
+  background: var(--gold);
+  color: var(--ink);
 }
 
-.wrap {
-  width:min(1180px,calc(100% - 40px));
-  margin:auto;
+[hidden] {
+  display: none !important;
 }
 
-/* NAVIGATION */
-
-.nav {
-  height:84px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
+.ico {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
 }
 
-.brand {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  direction:ltr;
-}
-
-.monogram {
-  width:46px;
-  height:46px;
-  display:grid;
-  place-items:center;
-  border:1px solid #e4c18470;
-  border-radius:50%;
-  font:italic 26px Georgia,serif;
-  color:var(--gold);
-  background:radial-gradient(
-    circle at 30% 20%,
-    #373027,
-    #171612 75%
-  );
-}
-
-.wordmark {
-  font-weight:800;
-  letter-spacing:.12em;
-  font-size:12px;
-  line-height:1.3;
-}
-
-.wordmark small {
-  display:block;
-  letter-spacing:.25em;
-  font-size:8px;
-  color:var(--muted);
-  margin-top:4px;
-}
-
-.tools,.languages {
-  display:flex;
-  align-items:center;
-  gap:5px;
-  direction:ltr;
-}
-
-.languages {
-  border:1px solid var(--line);
-  padding:3px;
-  border-radius:100px;
-}
-
-.languages button,.share {
-  background:none;
-  border:0;
-  border-radius:100px;
-  color:var(--muted);
-  font-size:11px;
-  font-weight:800;
-  padding:7px 10px;
-}
-
-.languages button[aria-pressed=true] {
-  color:#16130d;
-  background:var(--gold);
-}
-
-.share {
-  border:1px solid var(--line);
-  width:40px;
-  height:40px;
-  display:grid;
-  place-items:center;
-  padding:0;
-}
-
-.share svg,.ico {
-  width:19px;
-  height:19px;
-  fill:none;
-  stroke:currentColor;
-  stroke-width:1.6;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-}
-
-/* HERO SECTION */
-
-.hero {
-  position:relative;
-  display:grid;
-  grid-template-columns:1.02fr 1fr;
-  min-height:550px;
-  isolation:isolate;
-  overflow:hidden;
-  border-radius:32px;
-  border:1px solid #ffffff20;
-  background:radial-gradient(
-    ellipse at 68% 32%,
-    #4b3a27 0%,
-    #25241f 37%,
-    #171714 73%
-  );
-}
-
-.hero:after {
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:-1;
-  opacity:.12;
-  pointer-events:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' opacity='.35' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
-}
-
-.hero-copy {
-  padding:clamp(30px,5vw,68px);
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:flex-start;
-  z-index:2;
-}
-
-.eyebrow,.index {
-  direction:ltr;
-  unicode-bidi:isolate;
-  color:var(--gold);
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:.21em;
-  text-transform:uppercase;
+.shell {
+  max-width: 1240px;
+  width: calc(100% - 56px);
+  margin: auto;
 }
 
 .eyebrow {
-  display:flex;
-  align-items:center;
-  gap:8px;
-  direction:ltr;
+  font: 700 10px/1.3 system-ui,sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
-.eyebrow:before {
-  content:"";
-  width:26px;
-  height:1px;
-  background:var(--gold);
+.muted {
+  color: var(--muted);
+}
+
+/* BUTTON SYSTEM */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 100px;
+  font-weight: 750;
+  transition: transform .22s,background .22s;
+}
+
+.pill:hover {
+  transform: translateY(-2px);
+}
+
+.pill:active {
+  transform: scale(.98);
+}
+
+.gold {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.black {
+  background: var(--ink);
+  color: white;
+}
+
+.outline {
+  background: transparent;
+  border: 1px solid var(--line);
+}
+
+.circle {
+  border: 1px solid var(--line);
+  background: transparent;
+  border-radius: 50%;
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   NAVIGATION & OFFICIAL LOGO
+========================================= */
+
+.header {
+  height: 86px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.wordmark {
+  direction: ltr;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-weight: 900;
+  letter-spacing: -.055em;
+  line-height: .92;
+  font-size: 19px;
+}
+
+.original-logo {
+  display: block;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  border-radius: 8px;
+}
+
+.wordmark small {
+  display: block;
+  font: 700 8px/1.4 system-ui,sans-serif;
+  letter-spacing: .18em;
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  direction: ltr;
+}
+
+.langs {
+  display: flex;
+  background: #e8e4d9;
+  border-radius: 100px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.langs button {
+  padding: 8px 12px;
+  font-size: 11px;
+  font-weight: 800;
+  border: 0;
+  background: transparent;
+  border-radius: 100px;
+  color: #666357;
+}
+
+.langs button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* =========================================
+   SIGNATURE HERO EXPERIENCE
+========================================= */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  border-radius: 36px;
+  overflow: hidden;
+  min-height: 520px;
+  background: var(--dark);
+  color: var(--paper);
+  position: relative;
+}
+
+.hero-copy {
+  padding: clamp(28px,5vw,72px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-copy .eyebrow {
+  color: #e9c66e;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.hero-copy .eyebrow:before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--gold);
+  transform: rotate(45deg);
 }
 
 h1 {
-  font-size:clamp(42px,5.2vw,76px);
-  line-height:1.05;
-  letter-spacing:-.05em;
-  margin:23px 0 18px;
-  max-width:660px;
-  font-weight:800;
+  font-size: clamp(44px,5.3vw,83px);
+  line-height: 1.04;
+  letter-spacing: -.065em;
+  margin: 25px 0 16px;
+  font-weight: 850;
 }
 
 html[dir=rtl] h1 {
-  letter-spacing:-.045em;
-  line-height:1.18;
+  line-height: 1.17;
+  letter-spacing: -.045em;
 }
 
-h1 em {
-  color:var(--gold);
-  font-style:normal;
-  display:block;
+h1 span {
+  display: block;
+}
+
+h1 .accent {
+  color: var(--gold);
 }
 
 .intro {
-  max-width:34ch;
-  color:var(--muted);
-  margin:0 0 26px;
-  font-size:15px;
+  max-width: 31ch;
+  color: #c6c2b4;
+  font-size: 15px;
+  line-height: 1.85;
+  margin: 0 0 27px;
 }
 
-/* PREMIUM BUTTONS */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+}
 
-.cta {
-  border:0;
-  border-radius:100px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:12px;
-  background:linear-gradient(
-    125deg,
-    #f4dda7,
-    #d2a963
+.hero-actions .outline {
+  border-color: #ffffff2d;
+  color: var(--paper);
+}
+
+.place {
+  margin: 24px 0 0;
+  color: #bcb8aa;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.place .ico {
+  width: 17px;
+  height: 17px;
+  color: var(--gold);
+}
+
+/* =========================================
+   REAL INTERACTIVE 3D STAGE
+========================================= */
+
+.stage {
+  position: relative;
+  min-height: 490px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  direction: ltr;
+  background: radial-gradient(
+    ellipse at 48% 34%,
+    #f3dd9c 0%,
+    #c8a25c 38%,
+    #765630 72%,
+    #272019 100%
   );
-  color:#17130c;
-  font-weight:800;
-  min-height:55px;
-  padding:14px 24px;
-  box-shadow:0 12px 32px #0004;
-  transition:transform .2s,box-shadow .2s;
+  isolation: isolate;
+  touch-action: pan-y;
 }
 
-.cta:hover {
-  transform:translateY(-2px);
-  box-shadow:0 16px 32px #0008;
+.stage:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    155deg,
+    #fff4 0%,
+    transparent 28%,
+    transparent 78%,
+    #15100b38 100%
+  );
+  pointer-events: none;
+  z-index: -1;
 }
 
-.cta:active {
-  transform:scale(.98);
-}
-
-.hero-copy .note {
-  display:flex;
-  align-items:center;
-  gap:8px;
-  color:var(--muted);
-  font-size:12px;
-  margin-top:19px;
-}
-
-.note .ico {
-  width:15px;
-  height:15px;
-  color:var(--gold);
-}
-
-/* INTERACTIVE 3D STYLE ARTWORK */
-
-.art {
-  position:relative;
-  min-height:530px;
-  overflow:hidden;
-  perspective:1100px;
-  direction:ltr;
-  display:grid;
-  place-items:center;
-  isolation:isolate;
-  touch-action:pan-y;
-}
-
-.art:before {
-  content:"";
-  position:absolute;
-  width:82%;
-  aspect-ratio:1;
-  border:1px solid #e4c18437;
-  border-radius:50%;
+.orbit {
+  position: absolute;
+  width: 76%;
+  aspect-ratio: 1;
+  border: 1px solid #fff8;
+  transform: rotateX(66deg) rotateZ(-26deg);
+  border-radius: 50%;
   box-shadow:
-    0 0 90px #b8984e13,
-    inset 0 0 50px #e4c18412;
-  transform:translateY(-4%) rotate(-13deg);
+    0 0 0 30px #fff1,
+    0 0 0 66px #fff1;
+  top: 15%;
+  pointer-events: none;
 }
 
-.art:after {
-  content:"";
-  position:absolute;
-  bottom:8%;
-  width:80%;
-  height:10%;
-  border-radius:50%;
-  background:#0009;
-  filter:blur(26px);
-  z-index:-1;
+.stage-title {
+  position: absolute;
+  top: 23px;
+  left: 24px;
+  color: #2e2318;
+  font-weight: 800;
+  letter-spacing: .14em;
+  font-size: 10px;
+  z-index: 2;
 }
 
-.artwork {
-  width:min(98%,590px);
-  height:auto;
-  overflow:visible;
-  filter:drop-shadow(0 24px 18px #0006);
-  transform:
-    rotateX(var(--rx,0deg))
-    rotateY(var(--ry,0deg));
-  transition:transform .18s ease-out;
+.stage-caption {
+  position: absolute;
+  bottom: 25px;
+  left: 25px;
+  color: #fff5df;
+  font-size: 10px;
+  letter-spacing: .15em;
+  z-index: 2;
 }
 
-.art-label {
-  position:absolute;
-  top:25px;
-  left:24px;
-  color:#e4c1849a;
-  font-size:9px;
-  letter-spacing:.22em;
-  line-height:1.6;
+.stage-caption strong {
+  display: block;
+  font: italic 25px/1 Georgia,serif;
+  letter-spacing: -.04em;
+  margin-bottom: 5px;
 }
 
-.art-tag {
-  position:absolute;
-  bottom:28px;
-  right:24px;
-  border:1px solid #e4c18450;
-  color:#e4c184;
-  padding:8px 15px;
-  border-radius:100px;
-  background:#191814aa;
-  backdrop-filter:blur(10px);
-  font-size:9px;
-  letter-spacing:.18em;
+.floor {
+  position: absolute;
+  bottom: 12%;
+  width: 70%;
+  height: 10%;
+  background: #25160480;
+  filter: blur(26px);
+  border-radius: 50%;
+  pointer-events: none;
 }
 
-.clipper {
-  animation:levitate 4.5s ease-in-out infinite;
-  will-change:translate;
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+  pointer-events: none;
 }
 
-@keyframes levitate {
-  0%,100% {
-    translate:0 0;
-  }
-  50% {
-    translate:0 -8px;
-  }
+.fallback {
+  position: absolute;
+  inset: 12% 12%;
+  width: 76%;
+  height: 76%;
+  filter: drop-shadow(8px 20px 15px #24140288);
+  z-index: 1;
 }
 
-/* QUICK CONTACT */
-
-.quick {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
-  margin:12px 0 56px;
+.stage.ready .fallback {
+  visibility: hidden;
 }
 
-.quick a {
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:9px;
-  min-height:58px;
-  border:1px solid var(--line);
-  border-radius:15px;
-  background:#1c1c19;
-  color:var(--ink);
-  font-weight:650;
-  font-size:13px;
-  transition:background .2s,border .2s;
+.spin {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #fff7;
+  background: #211b1480;
+  color: #fff;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  z-index: 3;
+  backdrop-filter: blur(8px);
 }
 
-.quick a:hover,.link:hover {
-  background:#29271f;
-  border-color:#e4c18466;
+.spin:hover {
+  background: #211b14;
 }
 
-.quick .ico {
-  color:var(--gold);
+/* =========================================
+   CONTACT ACTIONS
+========================================= */
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+  margin: 12px 0 58px;
 }
 
-/* CONTENT SECTIONS */
+.action {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fffdf7;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  min-height: 79px;
+  padding: 13px 16px;
+  transition: .2s;
+}
+
+.action:hover {
+  background: #eae6db;
+  transform: translateY(-2px);
+}
+
+.action b {
+  font-size: 14px;
+  display: block;
+}
+
+.action small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.action .tile {
+  height: 43px;
+  width: 43px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: #e8e4d8;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.action .tile.wa {
+  background: #dcebdc;
+  color: #17603f;
+}
+
+.action .out {
+  margin-inline-start: auto;
+  width: 17px;
+  height: 17px;
+  color: var(--muted);
+}
+
+/* =========================================
+   EDITORIAL SERVICE MENU
+========================================= */
 
 .section {
-  margin:0 0 50px;
+  margin: 0 0 56px;
 }
 
-.section-title {
-  display:flex;
-  justify-content:space-between;
-  align-items:end;
-  gap:16px;
-  margin-bottom:18px;
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 0 0 20px;
 }
 
-.section-title h2 {
-  font-size:clamp(25px,3.8vw,39px);
-  line-height:1.2;
-  margin:7px 0 0;
-  letter-spacing:-.035em;
+.section-head h2 {
+  font-size: clamp(28px,4.3vw,49px);
+  line-height: 1.05;
+  letter-spacing: -.055em;
+  margin: 8px 0 0;
+  font-weight: 820;
 }
 
-.section-title p {
-  color:var(--muted);
-  font-size:13px;
-  margin:0;
+.section-head p {
+  font-size: 13px;
+  color: var(--muted);
+  max-width: 24ch;
+  margin: 0;
 }
 
-/* BENTO SERVICE CARDS */
-
-.service-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
+.service-layout {
+  display: grid;
+  grid-template-columns: .72fr 1fr;
+  gap: 12px;
 }
 
-.service {
-  position:relative;
-  min-height:178px;
-  padding:21px;
-  border:1px solid var(--line);
-  background:linear-gradient(
-    150deg,
-    #2a2924,
-    #191917 70%
-  );
-  border-radius:var(--r);
-  text-align:start;
-  overflow:hidden;
-  display:flex;
-  flex-direction:column;
-  align-items:flex-start;
-  justify-content:space-between;
-  transition:transform .2s,border-color .2s;
+.feature {
+  position: relative;
+  min-height: 340px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  padding: 25px;
+  background: #dfc17d;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: start;
+  border: 0;
+  isolation: isolate;
 }
 
-.service:before {
-  content:"";
-  position:absolute;
-  top:-55px;
-  inset-inline-end:-55px;
-  width:150px;
-  height:150px;
-  border-radius:50%;
-  border:1px solid #e4c18418;
+.feature:before {
+  content: "DHA";
+  font: 900 clamp(100px,18vw,230px)/.8 system-ui,sans-serif;
+  letter-spacing: -.16em;
+  position: absolute;
+  inset-inline-end: 5%;
+  top: 20%;
+  color: #1f201010;
+  direction: ltr;
+  z-index: -1;
+}
+
+.feature:after {
+  content: "";
+  position: absolute;
+  inset-inline-end: -18%;
+  top: 5%;
+  width: 92%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #35290b25;
   box-shadow:
-    0 0 0 22px #e4c18406,
-    0 0 0 44px #e4c18404;
-  pointer-events:none;
+    0 0 0 24px #35290b0b,
+    0 0 0 48px #35290b08;
+  z-index: -1;
 }
 
-.service:hover {
-  transform:translateY(-4px);
-  border-color:#e4c18470;
-}
-
-.service .top {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  width:100%;
-}
-
-.tile-icon {
-  height:53px;
-  width:53px;
-  display:grid;
-  place-items:center;
-  border-radius:17px;
-  background:linear-gradient(
-    145deg,
-    #f4dda7,
-    #ad8249
-  );
+.feature .feature-art {
+  width: 144px;
+  height: 144px;
+  display: grid;
+  place-items: center;
+  background: #191a14;
+  color: var(--gold);
+  border-radius: 40px 40px 40px 10px;
   box-shadow:
-    inset 0 1px 1px #fff9,
-    0 7px 18px #0006;
-  color:#23190e;
-  transform:rotate(-7deg);
+    0 22px 32px #4e35053b,
+    inset 0 1px 1px #fff4;
+  transform: rotate(-10deg);
+  margin: 12px auto;
+  transition: transform .3s;
 }
 
-.tile-icon svg {
-  width:27px;
-  height:27px;
+.feature:hover .feature-art {
+  transform: rotate(-3deg) scale(1.05);
 }
 
-.service .num {
-  font-size:10px;
-  letter-spacing:.1em;
-  color:#b9a98b;
+.feature-art .ico {
+  width: 75px;
+  height: 75px;
+  stroke-width: 1.3;
 }
 
-.service .service-name {
-  display:block;
-  font-size:20px;
-  line-height:1.35;
-  margin:18px 0 4px;
-  font-weight:760;
+.feature strong {
+  font-size: clamp(27px,3vw,40px);
+  line-height: 1.15;
+  display: block;
+  letter-spacing: -.035em;
 }
 
-.service .service-desc {
-  display:block;
-  font-size:12px;
-  color:var(--muted);
-  margin:0;
-  max-width:28ch;
+.feature small {
+  font-size: 13px;
+  display: block;
+  margin-top: 7px;
 }
 
-/* SOCIAL LINKS */
-
-.link-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
+.service-menu {
+  display: grid;
+  gap: 0;
+  background: #fffdf7;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 3px 17px;
 }
 
-.link {
-  min-height:76px;
-  display:flex;
-  align-items:center;
-  gap:13px;
-  border:1px solid var(--line);
-  border-radius:18px;
-  padding:13px 16px;
-  background:#1d1d1a;
-  transition:.2s;
+.service-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 70px;
+  text-align: start;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  padding: 12px 1px;
+  width: 100%;
 }
 
-.link-icon {
-  height:44px;
-  width:44px;
-  display:grid;
-  place-items:center;
-  border-radius:14px;
-  background:#303028;
-  color:var(--gold);
-  flex:none;
+.service-row:last-child {
+  border-bottom: 0;
 }
 
-.link strong {
-  display:block;
-  font-size:15px;
-  line-height:1.4;
+.service-row:hover .row-icon {
+  background: #ead6a6;
+  transform: rotate(-6deg);
 }
 
-.link small {
-  display:block;
-  font-size:11px;
-  color:var(--muted);
-  margin-top:3px;
+.service-row .row-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: #f0ece2;
+  display: grid;
+  place-items: center;
+  transition: .2s;
+  flex-shrink: 0;
 }
 
-.link .arrow {
-  margin-inline-start:auto;
-  color:var(--gold);
-  flex:none;
+.service-row b {
+  display: block;
+  font-size: 16px;
 }
 
-/* LOCATION */
+.service-row small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+.service-row .num {
+  font: 700 10px system-ui;
+  color: #807f70;
+  direction: ltr;
+  flex-shrink: 0;
+}
+
+.service-row .out {
+  margin-inline-start: auto;
+  width: 18px;
+  color: #777466;
+}
+
+/* =========================================
+   SOCIAL EXPERIENCE
+========================================= */
+
+.social-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.social {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 176px;
+  padding: 23px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #262722;
+  color: white;
+  isolation: isolate;
+  transition: transform .22s;
+}
+
+.social:hover {
+  transform: translateY(-3px);
+}
+
+.social.ig {
+  background: radial-gradient(
+    ellipse at 5% 110%,
+    #f0b459 0%,
+    #a8475b 45%,
+    #55306a 85%
+  );
+}
+
+.social.tk {
+  background: #1b1c21;
+}
+
+.social:before {
+  content: attr(data-word);
+  position: absolute;
+  bottom: 8px;
+  inset-inline-end: 12px;
+  font: 900 clamp(60px,11vw,150px)/.8 system-ui,sans-serif;
+  letter-spacing: -.1em;
+  color: #ffffff12;
+  direction: ltr;
+  z-index: -1;
+}
+
+.social-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.social-top .ico {
+  width: 28px;
+  height: 28px;
+}
+
+.social-top .out {
+  width: 19px;
+  height: 19px;
+}
+
+.social b {
+  font-size: clamp(23px,3vw,36px);
+  letter-spacing: -.045em;
+  line-height: 1.1;
+  display: block;
+  direction: ltr;
+  text-align: start;
+}
+
+.social small {
+  display: block;
+  color: #ffffffbd;
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+.directory {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 9px;
+  margin-top: 10px;
+}
+
+.directory a {
+  background: #fffdf7;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  min-height: 64px;
+  transition: .2s;
+}
+
+.directory a:hover {
+  background: #e8e3d6;
+}
+
+.directory .out {
+  width: 15px;
+  height: 15px;
+  margin-inline-start: auto;
+  color: var(--muted);
+}
+
+/* LOCATION & DIGITAL CONTACT */
 
 .visit {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:24px;
-  background:#e7d1a6;
-  color:#211d17;
-  border-radius:var(--r);
-  padding:32px;
-  overflow:hidden;
-  position:relative;
-  isolation:isolate;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 22px;
+  padding: 32px;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--paper);
+  overflow: hidden;
+  isolation: isolate;
 }
 
-.visit:after {
-  content:"";
-  position:absolute;
-  inset-inline-end:-90px;
-  top:-160px;
-  width:420px;
-  aspect-ratio:1;
-  border-radius:50%;
-  border:1px solid #55442225;
-  box-shadow:
-    0 0 0 25px #55442209,
-    0 0 0 50px #55442207,
-    0 0 0 75px #55442205;
-  z-index:-1;
+.visit:before {
+  content: "";
+  position: absolute;
+  inset-inline-end: -60px;
+  top: -110px;
+  width: 340px;
+  height: 340px;
+  background: repeating-radial-gradient(
+    circle,
+    transparent 0 21px,
+    #d9b76b20 22px 23px
+  );
+  z-index: -1;
 }
 
 .visit h2 {
-  font-size:28px;
-  line-height:1.2;
-  margin:6px 0 7px;
+  font-size: clamp(25px,3.2vw,39px);
+  letter-spacing: -.04em;
+  line-height: 1.1;
+  margin: 8px 0;
 }
 
 .visit p {
-  margin:0;
-  color:#514635;
-  font-size:13px;
+  margin: 0;
+  color: #bebdb2;
+  font-size: 13px;
 }
 
-.visit .cta {
-  color:#f4e7cf;
-  background:#211d17;
-  flex:none;
-  box-shadow:none;
+.visit .eyebrow {
+  color: var(--gold);
+}
+
+.visit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.visit .outline {
+  border-color: #ffffff30;
+  color: var(--paper);
 }
 
 /* BRANDCRAFT SIGNATURE */
 
 .footer {
-  padding:12px 0 40px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  color:var(--muted);
-  font-size:11px;
-  gap:14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0 34px;
+  font-size: 11px;
+  color: var(--muted);
 }
 
 .credit {
-  color:var(--gold);
-  font-size:10px;
-  letter-spacing:.1em;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  direction: ltr;
 }
 
-.sticky {
-  display:none;
+.credit:hover {
+  color: var(--ink);
 }
 
-/* NOTIFICATIONS */
-
-.toast {
-  position:fixed;
-  z-index:5;
-  left:50%;
-  bottom:100px;
-  transform:translateX(-50%);
-  padding:10px 20px;
-  background:var(--gold);
-  color:#15130e;
-  border-radius:50px;
-  font-weight:700;
-  box-shadow:0 10px 30px #0008;
-  max-width:90%;
-  text-align:center;
+.mobilebar {
+  display: none;
 }
 
-.toast[hidden] {
-  display:none;
-}
-
-/* BOOKING DIALOG */
+/* =========================================
+   BOOKING INTERFACE
+========================================= */
 
 dialog {
-  position:fixed;
-  inset:0;
-  margin:auto;
-  width:min(480px,calc(100% - 28px));
-  max-height:calc(100dvh - 28px);
-  overflow:auto;
-  border:1px solid #e4c18460;
-  border-radius:26px;
-  background:#20201d;
-  color:var(--ink);
-  padding:25px;
-  box-shadow:0 24px 80px #0009;
+  border: 0;
+  border-radius: 26px;
+  background: #fffdf7;
+  color: var(--ink);
+  width: min(470px,calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 24px;
+  box-shadow: 0 20px 90px #0005;
 }
 
 dialog::backdrop {
-  background:#000a;
-  backdrop-filter:blur(8px);
+  background: #16150ec0;
+  backdrop-filter: blur(7px);
 }
 
-.modal-head {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
 }
 
-.modal-head h2 {
-  margin:0;
-  font-size:23px;
+.dialog-head h2 {
+  font-size: 25px;
+  margin: 0;
+  line-height: 1.2;
 }
 
-.close {
-  background:#ffffff0a;
-  border:1px solid var(--line);
-  border-radius:50%;
-  height:38px;
-  width:38px;
-  font-size:23px;
-  line-height:1;
-}
-
-.fields {
-  display:grid;
-  gap:14px;
-  margin:22px 0 15px;
+.form-fields {
+  display: grid;
+  gap: 13px;
 }
 
 .field {
-  display:grid;
-  gap:6px;
-  font-size:13px;
-  color:var(--muted);
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 12px;
 }
 
-.field input,.field select {
-  width:100%;
-  min-width:0;
-  border-radius:12px;
-  background:#151513;
-  border:1px solid #ffffff24;
-  padding:12px;
-  color:var(--ink);
-  min-height:49px;
+.field input,
+.field select {
+  min-height: 48px;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f1eee5;
+  color: var(--ink);
+  padding: 11px 12px;
 }
 
-.row-fields {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
 }
 
-.dialog-note {
-  font-size:12px;
-  color:var(--muted);
-  margin:12px 0 20px;
-}
-
-.full {
-  width:100%;
+.form-note {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 16px 0;
 }
 
 .error {
-  color:#ffc0ae;
-  font-size:12px;
-  margin:0 0 10px;
+  font-size: 12px;
+  color: #a02b21;
 }
 
 .error:empty {
-  display:none;
+  display: none;
 }
 
-/* RESPONSIVE MOBILE DESIGN */
+.full {
+  width: 100%;
+}
 
-@media(max-width:760px) {
+.toast {
+  position: fixed;
+  z-index: 10;
+  bottom: 92px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 30px);
+  padding: 11px 19px;
+  border-radius: 100px;
+  background: var(--ink);
+  color: white;
+  font-size: 13px;
+  text-align: center;
+  box-shadow: 0 10px 30px #0003;
+}
 
-  .wrap {
-    width:calc(100% - 28px);
+/* =========================================
+   MOBILE FIRST RESPONSIVE SYSTEM
+========================================= */
+
+@media(max-width:800px) {
+
+  .shell {
+    width: calc(100% - 28px);
   }
 
-  .nav {
-    height:74px;
+  .header {
+    height: 72px;
   }
 
   .wordmark {
-    font-size:10px;
-    letter-spacing:.06em;
+    font-size: 15px;
+    gap: 8px;
   }
 
   .wordmark small {
-    font-size:7px;
+    font-size: 7px;
   }
 
-  .monogram {
-    width:39px;
-    height:39px;
-    font-size:22px;
+  .original-logo {
+    width: 43px;
+    height: 43px;
   }
 
-  .brand {
-    gap:8px;
+  .header-tools {
+    gap: 5px;
   }
 
-  .languages button {
-    padding:7px 8px;
+  .langs button {
+    padding: 8px 9px;
   }
 
-  .share {
-    width:36px;
-    height:36px;
+  .circle {
+    width: 38px;
+    height: 38px;
   }
 
   .hero {
-    grid-template-columns:1fr;
-    min-height:0;
-    border-radius:25px;
+    grid-template-columns: 1fr;
+    border-radius: 26px;
+    min-height: 0;
   }
 
   .hero-copy {
-    padding:30px 24px 6px;
+    padding: 29px 24px 23px;
   }
 
-  .hero h1 {
-    font-size:clamp(42px,10vw,60px);
-    margin:16px 0 12px;
+  .hero-copy h1 {
+    font-size: clamp(43px,10vw,65px);
+    margin: 18px 0 12px;
   }
 
   .intro {
-    margin-bottom:19px;
-    font-size:13px;
+    font-size: 13px;
+    margin-bottom: 19px;
+    max-width: 36ch;
   }
 
-  .hero-copy .note {
-    margin-top:12px;
+  .hero-actions .pill {
+    min-height: 48px;
+    font-size: 13px;
+    padding: 10px 17px;
   }
 
-  .art {
-    min-height:0;
-    height:clamp(270px,78vw,385px);
-    margin-top:4px;
+  .place {
+    margin-top: 15px;
+    font-size: 11px;
   }
 
-  .artwork {
-    width:min(93%,415px);
-    height:100%;
+  .stage {
+    min-height: 0;
+    height: clamp(260px,77vw,375px);
   }
 
-  .art-label {
-    top:16px;
-    left:18px;
+  .stage-title {
+    font-size: 9px;
+    top: 16px;
+    left: 17px;
   }
 
-  .art-tag {
-    bottom:16px;
-    right:18px;
-    font-size:8px;
+  .stage-caption {
+    bottom: 17px;
+    left: 17px;
+    font-size: 8px;
   }
 
-  .quick {
-    gap:7px;
-    margin-bottom:37px;
+  .stage-caption strong {
+    font-size: 20px;
   }
 
-  .quick a {
-    font-size:11px;
-    gap:6px;
-    min-height:53px;
+  .spin {
+    bottom: 14px;
+    right: 14px;
+    width: 42px;
+    height: 42px;
   }
 
-  .quick .ico {
-    width:16px;
-    height:16px;
+  .actions {
+    gap: 6px;
+    margin: 9px 0 38px;
+  }
+
+  .action {
+    min-height: 76px;
+    padding: 9px 4px;
+    flex-direction: column;
+    gap: 5px;
+    justify-content: center;
+    text-align: center;
+    border-radius: 15px;
+  }
+
+  .action .tile {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+  }
+
+  .action .tile .ico {
+    width: 18px;
+    height: 18px;
+  }
+
+  .action b {
+    font-size: 11px;
+  }
+
+  .action small,
+  .action .out {
+    display: none;
   }
 
   .section {
-    margin-bottom:34px;
+    margin-bottom: 36px;
   }
 
-  .section-title {
-    margin-bottom:13px;
+  .section-head {
+    margin-bottom: 13px;
   }
 
-  .section-title p {
-    display:none;
+  .section-head h2 {
+    font-size: 31px;
   }
 
-  .service-grid {
-    grid-template-columns:1fr 1fr;
-    gap:9px;
+  .section-head p {
+    display: none;
   }
 
-  .service {
-    min-height:158px;
-    padding:15px;
-    border-radius:20px;
+  .service-layout {
+    grid-template-columns: 1fr;
+    gap: 9px;
   }
 
-  .service .service-name {
-    display:block;
-    font-size:16px;
+  .feature {
+    min-height: 165px;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 10px;
   }
 
-  .service .service-desc {
-    display:block;
-    font-size:11px;
+  .feature .eyebrow {
+    grid-column: 1/-1;
   }
 
-  .tile-icon {
-    width:45px;
-    height:45px;
-    border-radius:14px;
+  .feature .feature-art {
+    grid-row: 2;
+    grid-column: 2;
+    width: 90px;
+    height: 90px;
+    border-radius: 26px 26px 26px 7px;
+    margin: 0 8px;
+    transform: rotate(-9deg);
   }
 
-  .tile-icon svg {
-    width:24px;
-    height:24px;
+  .feature .feature-art .ico {
+    width: 48px;
+    height: 48px;
   }
 
-  .link-grid {
-    grid-template-columns:1fr;
-    gap:8px;
+  .feature strong {
+    font-size: 27px;
   }
 
-  .link {
-    min-height:68px;
-    padding:10px 13px;
+  .feature small {
+    font-size: 11px;
+  }
+
+  .service-menu {
+    border-radius: 22px;
+    padding: 0 12px;
+  }
+
+  .service-row {
+    min-height: 67px;
+  }
+
+  .social-grid {
+    gap: 8px;
+  }
+
+  .social {
+    padding: 16px;
+    min-height: 139px;
+    border-radius: 21px;
+  }
+
+  .social b {
+    font-size: 22px;
+  }
+
+  .social small {
+    font-size: 10px;
+  }
+
+  .directory {
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+
+  .directory a {
+    padding: 10px;
+    min-height: 55px;
+    font-size: 11px;
   }
 
   .visit {
-    flex-direction:column;
-    align-items:flex-start;
-    padding:24px;
-    gap:18px;
+    grid-template-columns: 1fr;
+    padding: 25px;
+    gap: 18px;
   }
 
-  .visit h2 {
-    font-size:24px;
+  .visit .pill {
+    font-size: 12px;
+    padding: 10px 16px;
+    min-height: 46px;
   }
 
   .footer {
-    flex-direction:column;
-    text-align:center;
-    padding-bottom:115px;
+    flex-direction: column;
+    text-align: center;
+    padding-bottom: 108px;
   }
 
-  .sticky {
-    display:flex;
-    position:fixed;
-    z-index:4;
-    bottom:0;
-    left:0;
-    right:0;
-    gap:10px;
-    align-items:center;
-    padding:10px 14px max(10px,env(safe-area-inset-bottom));
-    background:#121210e8;
-    border-top:1px solid var(--line);
-    backdrop-filter:blur(16px);
+  .mobilebar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 5;
+    padding: 10px 14px max(10px,env(safe-area-inset-bottom));
+    background: #f4f1e8e8;
+    border-top: 1px solid var(--line);
+    backdrop-filter: blur(14px);
+    display: flex;
+    gap: 8px;
   }
 
-  .sticky .cta {
-    flex:1;
-    min-height:51px;
+  .mobilebar .pill {
+    flex: 1;
   }
 
-  .sticky .call {
-    border:1px solid var(--line);
-    border-radius:50%;
-    width:51px;
-    height:51px;
-    display:grid;
-    place-items:center;
-    color:var(--gold);
+  .mobilebar .circle {
+    width: 50px;
+    height: 50px;
+    background: #fffdf7;
   }
 
-  .hero .cta {
-    min-height:49px;
-    padding:12px 18px;
-    font-size:13px;
+  .mobilebar .ico {
+    width: 21px;
+    height: 21px;
   }
 }
 
-@media(max-width:355px) {
+@media(max-width:350px) {
 
   .wordmark small {
-    display:none;
+    display: none;
   }
 
-  .languages button {
-    padding:6px;
+  .wordmark {
+    font-size: 13px;
+  }
+
+  .original-logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .header-tools .circle {
+    width: 34px;
+    height: 34px;
+  }
+
+  .langs button {
+    padding: 7px;
   }
 
   .hero-copy {
-    padding-inline:19px;
+    padding-inline: 18px;
   }
 
-  .quick a {
-    gap:4px;
-    font-size:10px;
+  .hero-copy h1 {
+    font-size: 39px;
+  }
+
+  .social b {
+    font-size: 19px;
+  }
+
+  .two {
+    grid-template-columns: 1fr;
   }
 }
 
 @media(prefers-reduced-motion:reduce) {
-
-  *,*:before,*:after {
-    scroll-behavior:auto!important;
-    transition:none!important;
-    animation:none!important;
-  }
-
-  .artwork {
-    transform:none!important;
-  }
-
-  .clipper {
-    animation:none;
-    will-change:auto;
+  *,*::before,*::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
   }
 }
+
 </style>
 </head>
 
@@ -1053,111 +1345,121 @@ dialog::backdrop {
 <svg xmlns="http://www.w3.org/2000/svg"
      width="0"
      height="0"
-     style="position:absolute"
-     aria-hidden="true">
+     aria-hidden="true"
+     style="position:absolute">
 
 <defs>
 
-  <symbol id="i-scissors" viewBox="0 0 24 24">
-    <circle cx="6" cy="6" r="3"/>
-    <circle cx="6" cy="18" r="3"/>
-    <path d="M8.2 8.2 21 21M8.2 15.8 21 3M14 14l-3-3"/>
-  </symbol>
+<symbol id="i-scissors" viewBox="0 0 24 24">
+  <circle cx="6" cy="6" r="3"/>
+  <circle cx="6" cy="18" r="3"/>
+  <path d="M8.2 8.2 21 21M8.2 15.8 21 3M14 14l-3-3"/>
+</symbol>
 
-  <symbol id="i-beard" viewBox="0 0 24 24">
-    <path d="M5 5c0 9 1 14 7 16 6-2 7-7 7-16M5 11c2 2 4 1 7 3 3-2 5-1 7-3M9 9h.01M15 9h.01"/>
-  </symbol>
+<symbol id="i-beard" viewBox="0 0 24 24">
+  <path d="M4 6c0 10 2 13 8 16 6-3 8-6 8-16M5 12c3 1 5 0 7 3 2-3 4-2 7-3M8 8h.1M16 8h.1"/>
+</symbol>
 
-  <symbol id="i-sparkle" viewBox="0 0 24 24">
-    <path d="M12 2c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10zM19 2v5M16.5 4.5h5"/>
-  </symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24">
+  <path d="M12 2c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10zM20 2v5M17.5 4.5h5"/>
+</symbol>
 
-  <symbol id="i-drop" viewBox="0 0 24 24">
-    <path d="M12 2C9 7 4 11 4 15a8 8 0 0 0 16 0c0-4-5-8-8-13zM8 15c0 2 1 3 3 4"/>
-  </symbol>
+<symbol id="i-drop" viewBox="0 0 24 24">
+  <path d="M12 2C9 7 4 11 4 15a8 8 0 0 0 16 0c0-4-5-8-8-13zM8 15c0 2 1 3 3 4"/>
+</symbol>
 
-  <symbol id="i-color" viewBox="0 0 24 24">
-    <path d="m14 4 6 6-9 10H4v-7L14 4zM12 6l6 6M4 17l3 3M17 3l4 4"/>
-  </symbol>
+<symbol id="i-color" viewBox="0 0 24 24">
+  <path d="m14 4 6 6-9 10H4v-7L14 4zM12 6l6 6M4 17l3 3M17 3l4 4"/>
+</symbol>
 
-  <symbol id="i-wind" viewBox="0 0 24 24">
-    <path d="M3 8h13a3 3 0 1 0-3-3M2 12h18a2 2 0 1 1-2 2M4 16h9a3 3 0 1 1-3 3"/>
-  </symbol>
+<symbol id="i-wind" viewBox="0 0 24 24">
+  <path d="M3 8h13a3 3 0 1 0-3-3M2 12h18a2 2 0 1 1-2 2M4 16h9a3 3 0 1 1-3 3"/>
+</symbol>
 
-  <symbol id="i-chat" viewBox="0 0 24 24">
-    <path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.1-4.4A8.5 8.5 0 1 1 20 11.5z"/>
-    <path d="M8 8c0 4 4 7 7 7l1-2-3-1-1 1-2-2 1-1-1-3-2 1z"/>
-  </symbol>
+<symbol id="i-phone" viewBox="0 0 24 24">
+  <path d="M7 3H4c-1 0-2 1-2 3 0 8 8 16 16 16 2 0 3-1 3-2v-3l-6-3-2 2c-3-1-4-2-5-5l2-2-3-6z"/>
+</symbol>
 
-  <symbol id="i-phone" viewBox="0 0 24 24">
-    <path d="M7 3H4c-1 0-2 1-2 3 0 8 8 16 16 16 2 0 3-1 3-2v-3l-6-3-2 2c-3-1-4-2-5-5l2-2-3-6z"/>
-  </symbol>
+<symbol id="i-chat" viewBox="0 0 24 24">
+  <path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.1-4.4A8.5 8.5 0 1 1 20 11.5z"/>
+  <path d="M8 8c0 4 4 7 7 7l1-2-3-1-1 1-2-2 1-1-1-3-2 1z"/>
+</symbol>
 
-  <symbol id="i-map" viewBox="0 0 24 24">
-    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0z"/>
-    <circle cx="12" cy="10" r="2.5"/>
-  </symbol>
+<symbol id="i-map" viewBox="0 0 24 24">
+  <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0z"/>
+  <circle cx="12" cy="10" r="2.5"/>
+</symbol>
 
-  <symbol id="i-arrow" viewBox="0 0 24 24">
-    <path d="M5 19 19 5M7 5h12v12"/>
-  </symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24">
+  <path d="M5 19 19 5M7 5h12v12"/>
+</symbol>
 
-  <symbol id="i-share" viewBox="0 0 24 24">
-    <path d="M12 16V3m-5 5 5-5 5 5M5 12v8h14v-8"/>
-  </symbol>
+<symbol id="i-share" viewBox="0 0 24 24">
+  <path d="M12 16V3m-5 5 5-5 5 5M5 12v8h14v-8"/>
+</symbol>
 
-  <symbol id="i-instagram" viewBox="0 0 24 24">
-    <rect x="3" y="3" width="18" height="18" rx="5"/>
-    <circle cx="12" cy="12" r="4"/>
-    <path d="M17.5 6.5h.01"/>
-  </symbol>
+<symbol id="i-instagram" viewBox="0 0 24 24">
+  <rect x="3" y="3" width="18" height="18" rx="5"/>
+  <circle cx="12" cy="12" r="4"/>
+  <path d="M17.5 6.5h.01"/>
+</symbol>
 
-  <symbol id="i-tiktok" viewBox="0 0 24 24">
-    <path d="M14 3v13a4 4 0 1 1-4-4M14 3c1 3 3 5 6 5"
-          stroke-width="2.7"/>
-  </symbol>
+<symbol id="i-tiktok" viewBox="0 0 24 24">
+  <path d="M14 3v13a4 4 0 1 1-4-4M14 3c1 3 3 5 6 5"
+        stroke-width="2.7"/>
+</symbol>
 
-  <symbol id="i-globe" viewBox="0 0 24 24">
-    <circle cx="12" cy="12" r="9"/>
-    <ellipse cx="12" cy="12" rx="4" ry="9"/>
-    <path d="M3 12h18"/>
-  </symbol>
+<symbol id="i-globe" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="9"/>
+  <ellipse cx="12" cy="12" rx="4" ry="9"/>
+  <path d="M3 12h18"/>
+</symbol>
 
-  <symbol id="i-calendar" viewBox="0 0 24 24">
-    <rect x="3" y="5" width="18" height="16" rx="3"/>
-    <path d="M7 3v4M17 3v4M3 10h18m-13 5 3 3 5-5"/>
-  </symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24">
+  <rect x="3" y="5" width="18" height="16" rx="3"/>
+  <path d="M7 3v4M17 3v4M3 10h18m-13 5 3 3 5-5"/>
+</symbol>
+
+<symbol id="i-rotate" viewBox="0 0 24 24">
+  <path d="M20 9a8 8 0 1 0 0 6M20 3v6h-6"/>
+</symbol>
+
+<symbol id="i-save" viewBox="0 0 24 24">
+  <rect x="3" y="5" width="18" height="14" rx="3"/>
+  <circle cx="8" cy="10" r="2"/>
+  <path d="M5.5 15c.5-3 4.5-3 5 0M14 10h4M14 14h4"/>
+</symbol>
 
 </defs>
 </svg>
 
-<main class="wrap">
+<main class="shell">
 
 <!-- HEADER -->
 
-<header class="nav">
+<header class="header">
 
-  <a class="brand"
+  <a class="wordmark"
      href="#top"
      aria-label="Dubai Hair Artist">
 
-    <div class="monogram">
-      D
-      <span style="font-size:14px;position:absolute;margin:20px 0 0 17px">
-        A
-      </span>
-    </div>
+    <img class="original-logo"
+         src="logo.jpg"
+         alt="Dubai Hair Artist"
+         width="56"
+         height="56">
 
-    <div class="wordmark">
-      DUBAI HAIR ARTIST
-      <small>GENTLEMEN'S GROOMING</small>
-    </div>
+    <span>
+      DUBAI HAIR<br>ARTIST
+      <small>ISTANBUL / TÜRKİYE</small>
+    </span>
 
   </a>
 
-  <div class="tools">
+  <div class="header-tools">
 
-    <div class="languages" aria-label="Language">
+    <div class="langs" aria-label="Language">
+
       <button data-lang="ar" aria-pressed="true">
         عربي
       </button>
@@ -1169,356 +1471,188 @@ dialog::backdrop {
       <button data-lang="en" aria-pressed="false">
         EN
       </button>
+
     </div>
 
-    <button class="share"
-            id="share"
-            aria-label="Share">
-
-      <svg class="ico">
-        <use href="#i-share"/>
-      </svg>
-
+    <button class="circle" id="share" aria-label="Share">
+      <svg class="ico"><use href="#i-share"/></svg>
     </button>
 
   </div>
+
 </header>
 
-<!-- HERO -->
+<!-- HERO SECTION -->
 
 <section id="top" class="hero">
 
   <div class="hero-copy">
 
     <div class="eyebrow">
-      FATIH / ISTANBUL
+      DUBAI HAIR ARTIST / IST.
     </div>
 
     <h1>
-      <span data-t="hero1">
-        إطلالة مختلفة.
-      </span>
-
-      <em data-t="hero2">
-        بتوقيع فنان.
-      </em>
+      <span data-t="h1">أسلوبك.</span>
+      <span class="accent" data-t="h2">بلمسة فنان.</span>
     </h1>
 
     <p class="intro" data-t="intro">
-      قصات الشعر، تحديد اللحية والعناية الرجالية.
-      اختر خدمتك وابدأ إطلالتك الجديدة في قلب إسطنبول.
+      من قص الشعر إلى العناية باللحية.
+      اكتشف الخدمات واطلب موعدك في إسطنبول.
     </p>
 
-    <button class="cta" data-book>
+    <div class="hero-actions">
 
-      <svg class="ico">
-        <use href="#i-calendar"/>
-      </svg>
+      <button class="pill gold" data-book>
+        <svg class="ico"><use href="#i-calendar"/></svg>
+        <span data-t="book">اطلب موعدك</span>
+        <svg class="ico"><use href="#i-arrow"/></svg>
+      </button>
 
-      <span data-t="book">
-        اطلب موعدك
-      </span>
+      <a class="pill outline" href="#menu" data-t="menu">
+        الخدمات
+      </a>
 
-      <svg class="ico">
-        <use href="#i-arrow"/>
-      </svg>
+    </div>
 
-    </button>
-
-    <div class="note">
-
-      <svg class="ico">
-        <use href="#i-map"/>
-      </svg>
-
-      <span data-t="location">
-        ملا غوراني، الفاتح، إسطنبول
-      </span>
-
+    <div class="place">
+      <svg class="ico"><use href="#i-map"/></svg>
+      <span data-t="place">الفاتح، إسطنبول، تركيا</span>
     </div>
 
   </div>
 
-<!-- ORIGINAL 3D STYLE VECTOR SCULPTURE -->
+  <!-- INTERACTIVE 3D ARTWORK -->
 
-<div class="art" id="art" aria-hidden="true">
+  <div class="stage" id="stage">
 
-  <div class="art-label">
-    DHA / OBJECT 01
-    <br>
-    THE ART OF GROOMING
+    <div class="orbit"></div>
+    <div class="floor"></div>
+
+    <div class="stage-title">
+      DHA / THE ART OF GROOMING
+    </div>
+
+    <svg class="fallback"
+         viewBox="0 0 300 300"
+         aria-hidden="true">
+
+      <defs>
+
+        <linearGradient id="fg"
+                        gradientUnits="userSpaceOnUse"
+                        x1="110" y1="0"
+                        x2="195" y2="300">
+
+          <stop stop-color="#5f3b12"/>
+          <stop offset=".35" stop-color="#fff0b6"/>
+          <stop offset=".58" stop-color="#b57b2d"/>
+          <stop offset="1" stop-color="#f6d889"/>
+
+        </linearGradient>
+
+      </defs>
+
+      <g stroke="url(#fg)"
+         stroke-width="15"
+         fill="none"
+         stroke-linecap="round">
+
+        <g transform="rotate(-28 150 150)">
+          <ellipse cx="150" cy="229" rx="25" ry="33"/>
+          <path d="M150 196V139L150 38"/>
+        </g>
+
+        <g transform="rotate(28 150 150)">
+          <ellipse cx="150" cy="229" rx="25" ry="33"/>
+          <path d="M150 196V139L150 38"/>
+        </g>
+
+      </g>
+
+      <circle cx="150"
+              cy="150"
+              r="11"
+              fill="#b17a2e"
+              stroke="#fff0b6"
+              stroke-width="3"/>
+
+    </svg>
+
+    <canvas id="scene" aria-hidden="true"></canvas>
+
+    <div class="stage-caption">
+      <strong>Art of grooming.</strong>
+      MEN'S GROOMING / IST.
+    </div>
+
+    <button class="spin"
+            id="spin"
+            aria-label="Rotate 3D object"
+            hidden>
+
+      <svg class="ico"><use href="#i-rotate"/></svg>
+
+    </button>
+
   </div>
 
-  <svg class="artwork"
-       viewBox="0 0 520 520"
-       xmlns="http://www.w3.org/2000/svg">
-
-    <defs>
-
-      <linearGradient id="metal" x1="0" x2="1" y1="0" y2=".4">
-        <stop stop-color="#59452a"/>
-        <stop offset=".16" stop-color="#e6c585"/>
-        <stop offset=".4" stop-color="#9f7942"/>
-        <stop offset=".58" stop-color="#f6e0aa"/>
-        <stop offset=".84" stop-color="#a17b43"/>
-        <stop offset="1" stop-color="#332719"/>
-      </linearGradient>
-
-      <linearGradient id="black" x1="0" x2="1">
-        <stop stop-color="#090909"/>
-        <stop offset=".25" stop-color="#494947"/>
-        <stop offset=".43" stop-color="#222321"/>
-        <stop offset=".8" stop-color="#101110"/>
-        <stop offset="1" stop-color="#3d3d37"/>
-      </linearGradient>
-
-      <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
-        <stop stop-color="#faf2dd"/>
-        <stop offset=".18" stop-color="#888982"/>
-        <stop offset=".44" stop-color="#d1d0c5"/>
-        <stop offset=".65" stop-color="#333633"/>
-        <stop offset="1" stop-color="#a9a99d"/>
-      </linearGradient>
-
-      <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
-        <stop stop-color="#464338"/>
-        <stop offset="1" stop-color="#121310"/>
-      </linearGradient>
-
-      <radialGradient id="glow">
-        <stop stop-color="#f1c574" stop-opacity=".22"/>
-        <stop offset="1" stop-color="#f1c574" stop-opacity="0"/>
-      </radialGradient>
-
-      <pattern id="teeth"
-               width="8"
-               height="28"
-               patternUnits="userSpaceOnUse">
-
-        <path d="M0 27V4Q4-2 8 4v23"
-              fill="url(#silver)"
-              stroke="#38362e"
-              stroke-width="1"/>
-
-      </pattern>
-
-    </defs>
-
-    <circle cx="260"
-            cy="248"
-            r="235"
-            fill="url(#glow)"/>
-
-    <!-- FLOATING GOLD RING -->
-
-    <g transform="rotate(-17 260 245)">
-
-      <ellipse cx="260" cy="245"
-               rx="203" ry="145"
-               fill="none"
-               stroke="#b68e50"
-               stroke-width="12"
-               opacity=".45"/>
-
-      <ellipse cx="260" cy="241"
-               rx="203" ry="145"
-               fill="none"
-               stroke="url(#metal)"
-               stroke-width="8"/>
-
-      <ellipse cx="260" cy="238"
-               rx="203" ry="145"
-               fill="none"
-               stroke="#f9dfaa"
-               stroke-width="1"
-               opacity=".8"/>
-
-    </g>
-
-    <!-- PRODUCT PLATFORM -->
-
-    <g>
-
-      <path d="M75 444v24c0 22 83 39 185 39s185-17 185-39v-24"
-            fill="url(#base)"
-            stroke="#11120f"/>
-
-      <ellipse cx="260" cy="444"
-               rx="185" ry="38"
-               fill="#35342e"
-               stroke="#c5a66b"
-               stroke-width="1.1"/>
-
-      <ellipse cx="260" cy="444"
-               rx="143" ry="25"
-               fill="#211f19"
-               stroke="#60543a"/>
-
-      <ellipse cx="260" cy="442"
-               rx="77" ry="15"
-               fill="#0c0c0a"
-               opacity=".68"/>
-
-    </g>
-
-    <!-- GOLD AND BLACK HAIR CLIPPER -->
-
-    <g class="clipper"
-       transform="translate(260 248) rotate(-16) translate(-260 -248)">
-
-      <path d="M202 127 219 102h82l25 28 10 62-15 181c-4 48-25 72-59 72-38 0-58-25-63-73l-17-181z"
-            fill="#171713"
-            stroke="#0b0b0a"
-            stroke-width="3"
-            transform="translate(10 9)"/>
-
-      <path d="M202 127 219 102h82l25 28 10 62-15 181c-4 48-25 72-59 72-38 0-58-25-63-73l-17-181z"
-            fill="url(#metal)"
-            stroke="#c5a16c"
-            stroke-width="1.3"/>
-
-      <path d="M208 171q51-22 105 0l-10 196c-3 39-16 59-41 59s-40-20-43-59z"
-            fill="url(#black)"
-            stroke="#10110f"
-            stroke-width="2"/>
-
-      <path d="M217 178q44-15 85-1l-10 192q-2 35-30 48-27-13-31-47z"
-            fill="#1c1e1b"
-            opacity=".42"/>
-
-      <rect x="202" y="89"
-            width="121" height="55"
-            rx="8"
-            fill="url(#silver)"
-            stroke="#242620"
-            stroke-width="1.5"/>
-
-      <rect x="197" y="65"
-            width="131" height="33"
-            rx="3"
-            fill="url(#teeth)"/>
-
-      <rect x="203" y="95"
-            width="118" height="7"
-            rx="2"
-            fill="#e3dfce"/>
-
-      <circle cx="222" cy="124" r="4" fill="#484841"/>
-      <circle cx="303" cy="124" r="4" fill="#484841"/>
-
-      <path d="M194 149h135"
-            stroke="#f6dfaa"
-            stroke-width="2"
-            opacity=".7"/>
-
-      <path d="M198 207l14 159"
-            stroke="#ffe4ac"
-            stroke-width="2"
-            opacity=".55"/>
-
-      <rect x="248" y="201"
-            width="28" height="53"
-            rx="14"
-            fill="#0d0d0c"
-            stroke="#77664b"/>
-
-      <circle cx="262" cy="218"
-              r="9"
-              fill="url(#metal)"/>
-
-      <path d="M262 214v8"
-            stroke="#403320"
-            stroke-width="1.4"/>
-
-      <text x="261" y="297"
-            fill="#e5c58b"
-            text-anchor="middle"
-            font-size="22"
-            font-family="Georgia,serif"
-            font-style="italic">DHA</text>
-
-      <text x="261" y="312"
-            fill="#c4a577"
-            text-anchor="middle"
-            font-size="6.5"
-            letter-spacing="1.3"
-            font-family="sans-serif">HAIR ARTIST</text>
-
-      <rect x="251" y="367"
-            width="21" height="5"
-            rx="2.5"
-            fill="#b5cd9b"
-            opacity=".8"/>
-
-      <path d="M245 434q16 5 32 0"
-            stroke="#f5d89d"
-            stroke-width="1.2"
-            opacity=".6"/>
-
-    </g>
-
-    <!-- LIGHT REFLECTIONS -->
-
-    <g fill="none"
-       stroke="#f2d9a2"
-       stroke-width="1.2"
-       opacity=".85">
-
-      <path d="M410 105v28M396 119h28M115 256v18M106 265h18M379 346v12M373 352h12"/>
-
-    </g>
-
-    <circle cx="404" cy="161" r="2.5" fill="#f1cf8a"/>
-    <circle cx="118" cy="190" r="2" fill="#f1cf8a"/>
-
-  </svg>
-
-  <div class="art-tag">
-    DESIGNED FOR DETAIL
-  </div>
-
-</div>
 </section>
 
-<!-- QUICK ACTIONS -->
+<!-- QUICK CONTACT ACTIONS -->
 
-<nav class="quick" aria-label="Quick links">
+<nav class="actions" aria-label="Contact">
 
-  <a href="https://wa.me/905553336652"
+  <a class="action"
+     href="https://wa.me/905553336652"
      target="_blank"
      rel="noopener">
 
-    <svg class="ico">
-      <use href="#i-chat"/>
-    </svg>
-
-    WhatsApp
-
-  </a>
-
-  <a href="tel:+905550333338">
-
-    <svg class="ico">
-      <use href="#i-phone"/>
-    </svg>
-
-    <span data-t="call">
-      اتصل بنا
+    <span class="tile wa">
+      <svg class="ico"><use href="#i-chat"/></svg>
     </span>
 
+    <span>
+      <b>WhatsApp</b>
+      <small dir="ltr">+90 555 333 66 52</small>
+    </span>
+
+    <svg class="ico out"><use href="#i-arrow"/></svg>
+
   </a>
 
-  <a href="https://maps.google.com/?q=Dubai+Hair+Artist+Fatih+Istanbul"
+  <a class="action" href="tel:+905550333338">
+
+    <span class="tile">
+      <svg class="ico"><use href="#i-phone"/></svg>
+    </span>
+
+    <span>
+      <b data-t="call">اتصل بنا</b>
+      <small dir="ltr">+90 555 033 33 38</small>
+    </span>
+
+    <svg class="ico out"><use href="#i-arrow"/></svg>
+
+  </a>
+
+  <a class="action"
+     data-map
      target="_blank"
-     rel="noopener">
+     rel="noopener"
+     href="https://maps.google.com/?q=Dubai+Hair+Artist+Fatih+Istanbul">
 
-    <svg class="ico">
-      <use href="#i-map"/>
-    </svg>
-
-    <span data-t="directions">
-      الاتجاهات
+    <span class="tile">
+      <svg class="ico"><use href="#i-map"/></svg>
     </span>
+
+    <span>
+      <b data-t="route">الاتجاهات</b>
+      <small data-t="placeShort">الفاتح، إسطنبول</small>
+    </span>
+
+    <svg class="ico out"><use href="#i-arrow"/></svg>
 
   </a>
 
@@ -1526,94 +1660,152 @@ dialog::backdrop {
 
 <!-- SERVICES -->
 
-<section class="section">
+<section class="section" id="menu">
 
-  <div class="section-title">
+  <div class="section-head">
 
     <div>
-
-      <div class="index">
-        01 / THE MENU
+      <div class="eyebrow muted">
+        01 / THE SERVICE MENU
       </div>
 
-      <h2 data-t="services">
-        اختر إطلالتك.
-      </h2>
-
+      <h2 data-t="choose">اختر إطلالتك</h2>
     </div>
 
-    <p data-t="serviceHint">
-      اختر الخدمة لإرسال طلب موعد.
+    <p data-t="hint">
+      اضغط على الخدمة لطلب موعد.
     </p>
 
   </div>
 
-  <div class="service-grid" id="services"></div>
+  <div class="service-layout">
 
-</section>
+    <button class="feature" data-service="0">
 
-<!-- SOCIAL MEDIA AND WEBSITE -->
+      <span class="eyebrow">
+        THE SIGNATURE CUT / 01
+      </span>
 
-<section class="section">
+      <span class="feature-art">
+        <svg class="ico"><use href="#i-scissors"/></svg>
+      </span>
 
-  <div class="section-title">
+      <span>
+        <strong data-t="first">قص الشعر</strong>
+        <small data-t="firstDesc">قصات عصرية وكلاسيكية</small>
+      </span>
 
-    <div>
+    </button>
 
-      <div class="index">
-        02 / CONNECT
-      </div>
-
-      <h2 data-t="connect">
-        كل روابطنا، في مكان واحد.
-      </h2>
-
-    </div>
+    <div class="service-menu" id="services"></div>
 
   </div>
 
-  <div class="link-grid" id="links"></div>
+</section>
+
+<!-- SOCIAL EXPERIENCE -->
+
+<section class="section">
+
+  <div class="section-head">
+
+    <div>
+      <div class="eyebrow muted">
+        02 / THE SOCIAL CLUB
+      </div>
+
+      <h2 data-t="social">شاهد أعمالنا</h2>
+    </div>
+
+    <p data-t="socialHint">
+      تابع الإطلالات والفيديوهات على حساباتنا.
+    </p>
+
+  </div>
+
+  <div class="social-grid">
+
+    <a class="social ig"
+       data-word="IG"
+       href="https://www.instagram.com/dubaihairartist/"
+       target="_blank"
+       rel="noopener">
+
+      <div class="social-top">
+        <svg class="ico"><use href="#i-instagram"/></svg>
+        <svg class="ico out"><use href="#i-arrow"/></svg>
+      </div>
+
+      <span>
+        <b>Instagram</b>
+        <small dir="ltr">@dubaihairartist</small>
+      </span>
+
+    </a>
+
+    <a class="social tk"
+       data-word="TT"
+       href="https://www.tiktok.com/@dubaihairartist"
+       target="_blank"
+       rel="noopener">
+
+      <div class="social-top">
+        <svg class="ico"><use href="#i-tiktok"/></svg>
+        <svg class="ico out"><use href="#i-arrow"/></svg>
+      </div>
+
+      <span>
+        <b>TikTok</b>
+        <small dir="ltr">@dubaihairartist</small>
+      </span>
+
+    </a>
+
+  </div>
+
+  <div class="directory" id="directory"></div>
 
 </section>
 
-<!-- SALON LOCATION -->
+<!-- LOCATION & CONTACT -->
 
 <section class="section visit">
 
   <div>
 
-    <div class="index" style="color:#70582e">
-      03 / ISTANBUL
+    <div class="eyebrow">
+      03 / FIND US
     </div>
 
-    <h2 data-t="visit">
-      نلتقي في الفاتح.
-    </h2>
+    <h2 data-t="visit">موعدنا في إسطنبول.</h2>
 
-    <p data-t="location">
-      ملا غوراني، الفاتح، إسطنبول
-    </p>
+    <p data-t="place">الفاتح، إسطنبول، تركيا</p>
 
   </div>
 
-  <a class="cta"
-     href="https://maps.google.com/?q=Dubai+Hair+Artist+Fatih+Istanbul"
-     target="_blank"
-     rel="noopener">
+  <div class="visit-actions">
 
-    <svg class="ico">
-      <use href="#i-map"/>
-    </svg>
+    <a class="pill gold"
+       data-map
+       href="https://maps.google.com/?q=Dubai+Hair+Artist+Fatih+Istanbul"
+       target="_blank"
+       rel="noopener">
 
-    <span data-t="directions">
-      الاتجاهات
-    </span>
+      <svg class="ico"><use href="#i-map"/></svg>
+      <span data-t="route">الاتجاهات</span>
 
-  </a>
+    </a>
+
+    <button class="pill outline" id="save">
+      <svg class="ico"><use href="#i-save"/></svg>
+      <span data-t="save">حفظ جهة الاتصال</span>
+    </button>
+
+  </div>
 
 </section>
 
-<!-- FOOTER -->
+<!-- BRANDCRAFT CREDIT -->
 
 <footer class="footer">
 
@@ -1626,7 +1818,7 @@ dialog::backdrop {
      target="_blank"
      rel="noopener">
 
-    DIGITAL EXPERIENCE BY BRANDCRAFT ↗
+    DESIGN & DEVELOPMENT BY BRANDCRAFT ↗
 
   </a>
 
@@ -1634,60 +1826,57 @@ dialog::backdrop {
 
 </main>
 
-<!-- MOBILE BOOKING BAR -->
+<!-- MOBILE FIXED BOOKING BAR -->
 
-<div class="sticky">
+<div class="mobilebar">
 
-  <button class="cta" data-book>
+  <button class="pill black" data-book>
 
-    <svg class="ico">
-      <use href="#i-calendar"/>
-    </svg>
-
-    <span data-t="book">
-      اطلب موعدك
-    </span>
+    <svg class="ico"><use href="#i-calendar"/></svg>
+    <span data-t="book">اطلب موعدك</span>
 
   </button>
 
-  <a class="call"
-     href="tel:+905550333338"
-     aria-label="Call">
+  <a class="circle"
+     href="https://wa.me/905553336652"
+     target="_blank"
+     rel="noopener"
+     aria-label="WhatsApp">
 
-    <svg class="ico">
-      <use href="#i-phone"/>
-    </svg>
+    <svg class="ico"><use href="#i-chat"/></svg>
 
   </a>
 
 </div>
 
-<!-- APPOINTMENT REQUEST -->
+<!-- BOOKING MODAL -->
 
-<dialog id="booking" aria-labelledby="bookingTitle">
+<dialog id="booking" aria-labelledby="dialogTitle">
 
   <form id="form">
 
-    <div class="modal-head">
+    <div class="dialog-head">
 
-      <h2 id="bookingTitle" data-t="book">
+      <h2 id="dialogTitle" data-t="book">
         اطلب موعدك
       </h2>
 
       <button type="button"
-              class="close"
+              class="circle"
               id="close"
-              aria-label="Close">×</button>
+              aria-label="Close">
+
+        ×
+
+      </button>
 
     </div>
 
-    <div class="fields">
+    <div class="form-fields">
 
       <label class="field">
 
-        <span data-t="name">
-          الاسم
-        </span>
+        <span data-t="name">اسمك</span>
 
         <input id="name"
                autocomplete="name"
@@ -1698,38 +1887,22 @@ dialog::backdrop {
 
       <label class="field">
 
-        <span data-t="service">
-          الخدمة
-        </span>
+        <span data-t="service">الخدمة</span>
 
         <select id="service" required></select>
 
       </label>
 
-      <div class="row-fields">
+      <div class="two">
 
         <label class="field">
-
-          <span data-t="date">
-            التاريخ المفضل
-          </span>
-
-          <input type="date"
-                 id="date"
-                 required>
-
+          <span data-t="date">التاريخ المفضل</span>
+          <input id="date" type="date" required>
         </label>
 
         <label class="field">
-
-          <span data-t="time">
-            الوقت المفضل
-          </span>
-
-          <input type="time"
-                 id="time"
-                 required>
-
+          <span data-t="time">الوقت المفضل</span>
+          <input id="time" type="time" required>
         </label>
 
       </div>
@@ -1738,21 +1911,19 @@ dialog::backdrop {
 
     <p class="error" id="error" role="alert"></p>
 
-    <p class="dialog-note" data-t="notice">
+    <p class="form-note" data-t="note">
+
       سيُفتح واتساب لإرسال طلبك.
-      الموعد غير مؤكد حتى يرد الصالون.
-      التوقيت بتوقيت إسطنبول.
+      الموعد يحتاج إلى تأكيد الصالون،
+      والأوقات بتوقيت إسطنبول.
+
     </p>
 
-    <button type="submit" class="cta full">
+    <button type="submit" class="pill black full">
 
-      <svg class="ico">
-        <use href="#i-chat"/>
-      </svg>
+      <svg class="ico"><use href="#i-chat"/></svg>
 
-      <span data-t="send">
-        متابعة عبر واتساب
-      </span>
+      <span data-t="send">متابعة عبر واتساب</span>
 
     </button>
 
@@ -1764,93 +1935,113 @@ dialog::backdrop {
 
 <script>
 
-/* ==========================================
-   DUBAI HAIR ARTIST
-   DIGITAL EXPERIENCE BY BRANDCRAFT
-   MULTILINGUAL INTERFACE
-========================================== */
+/* =========================================
+   BUSINESS CONFIGURATION
+========================================= */
 
-const DATA = {
+const CONFIG = {
+
+  name: 'Dubai Hair Artist',
+
+  phone: '+905550333338',
+
+  booking: '905553336652',
+
+  maps: 'https://maps.google.com/?q=Dubai+Hair+Artist+Fatih+Istanbul',
+
+  links: [
+
+    [
+      'Website',
+      'globe',
+      'https://dubaihairartist.shop/'
+    ],
+
+    [
+      'Seansım',
+      'calendar',
+      'https://bul.seansim.com/isletme/dubai-hair-artist-fatih/'
+    ],
+
+    [
+      'Google Maps',
+      'map',
+      'https://maps.google.com/?q=Dubai+Hair+Artist+Fatih+Istanbul'
+    ],
+
+    [
+      'Yandex Maps',
+      'map',
+      'https://yandex.com.tr/maps/org/dubai_hair_artist/147918811287/'
+    ]
+
+  ]
+
+};
+
+/* =========================================
+   MULTILINGUAL CONTENT
+========================================= */
+
+const T = {
 
   ar: {
 
-    hero1:'إطلالة مختلفة.',
+    h1: 'أسلوبك.',
+    h2: 'بلمسة فنان.',
 
-    hero2:'بتوقيع فنان.',
+    intro: 'من قص الشعر إلى العناية باللحية. اكتشف الخدمات واطلب موعدك في إسطنبول.',
 
-    intro:'قصات الشعر، تحديد اللحية والعناية الرجالية. اختر خدمتك وابدأ إطلالتك الجديدة في قلب إسطنبول.',
+    book: 'اطلب موعدك',
+    menu: 'الخدمات',
+    place: 'الفاتح، إسطنبول، تركيا',
+    placeShort: 'الفاتح، إسطنبول',
+    call: 'اتصل بنا',
+    route: 'الاتجاهات',
+    choose: 'اختر إطلالتك',
+    hint: 'اضغط على الخدمة لطلب موعد.',
+    first: 'قص الشعر',
+    firstDesc: 'قصات عصرية وكلاسيكية',
+    social: 'شاهد أعمالنا',
+    socialHint: 'تابع الإطلالات والفيديوهات على حساباتنا.',
+    visit: 'موعدنا في إسطنبول.',
+    save: 'حفظ جهة الاتصال',
+    name: 'اسمك',
+    service: 'الخدمة',
+    date: 'التاريخ المفضل',
+    time: 'الوقت المفضل',
 
-    book:'اطلب موعدك',
+    note: 'سيُفتح واتساب لإرسال طلبك. الموعد يحتاج إلى تأكيد الصالون، والأوقات بتوقيت إسطنبول.',
 
-    location:'ملا غوراني، الفاتح، إسطنبول',
+    send: 'متابعة عبر واتساب',
 
-    call:'اتصل بنا',
+    hello: 'مرحبًا Dubai Hair Artist، أود طلب موعد.',
 
-    directions:'الاتجاهات',
+    past: 'يرجى اختيار تاريخ ووقت في المستقبل.',
 
-    services:'اختر إطلالتك.',
+    copied: 'تم نسخ الرابط',
 
-    serviceHint:'اختر الخدمة لإرسال طلب موعد.',
+    failed: 'انسخ الرابط من شريط عنوان المتصفح.',
 
-    connect:'كل روابطنا، في مكان واحد.',
+    share: 'مشاركة الصفحة',
+    close: 'إغلاق',
+    rotate: 'تدوير المجسم',
+    other: 'خدمة أخرى',
+    website: 'الموقع الإلكتروني',
 
-    visit:'نلتقي في الفاتح.',
+    items: [
 
-    name:'الاسم',
+      ['قص الشعر','قصات عصرية وكلاسيكية'],
 
-    service:'الخدمة',
+      ['تحديد اللحية','تحديد وتصفيف'],
 
-    date:'التاريخ المفضل',
+      ['العناية بالبشرة','تنظيف وعناية'],
 
-    time:'الوقت المفضل',
+      ['بروتين الشعر','العناية بالشعر'],
 
-    notice:'سيُفتح واتساب لإرسال طلبك. الموعد غير مؤكد حتى يرد الصالون. التوقيت بتوقيت إسطنبول.',
+      ['صبغ الشعر','اختيار اللون المناسب'],
 
-    send:'متابعة عبر واتساب',
-
-    other:'خدمة أخرى',
-
-    hello:'مرحباً Dubai Hair Artist، أود طلب موعد.',
-
-    copied:'تم نسخ الرابط',
-
-    copyFail:'تعذر النسخ، انسخ الرابط من المتصفح.',
-
-    past:'اختر موعداً في المستقبل.',
-
-    share:'مشاركة الصفحة',
-
-    close:'إغلاق',
-
-    cards:[
-
-      ['قص الشعر','عصري أو كلاسيكي'],
-
-      ['تحديد اللحية','خطوط دقيقة وتصفيف'],
-
-      ['العناية بالبشرة','تنظيف وعناية للرجال'],
-
-      ['بروتين الشعر','عناية حسب نوع الشعر'],
-
-      ['صبغ الشعر','اختر اللون المناسب'],
-
-      ['تصفيف الشعر','اللمسة النهائية']
-
-    ],
-
-    links:[
-
-      'تابع أحدث الإطلالات',
-
-      'شاهد الفيديوهات',
-
-      'الموقع والباقات',
-
-      'دليل الصالون',
-
-      'موقع الصالون على الخريطة',
-
-      'افتح خرائط جوجل'
+      ['تصفيف الشعر','لمسة نهائية']
 
     ]
 
@@ -1858,83 +2049,63 @@ const DATA = {
 
   tr: {
 
-    hero1:'Yeni bir tarz.',
+    h1: 'Tarzınız.',
+    h2: 'Usta bir dokunuşla.',
 
-    hero2:'Usta bir dokunuş.',
+    intro: 'Saç kesiminden sakal bakımına kadar hizmetlerimizi inceleyin, İstanbul’da randevunuzu planlayın.',
 
-    intro:'Saç kesimi, sakal şekillendirme ve erkek bakımı. Fatih’te tarzınızı yenilemek için dilediğiniz hizmeti seçin.',
+    book: 'Randevu iste',
+    menu: 'Hizmetler',
+    place: 'Fatih, İstanbul, Türkiye',
+    placeShort: 'Fatih, İstanbul',
+    call: 'Bizi arayın',
+    route: 'Yol tarifi al',
+    choose: 'Tarzınızı seçin',
+    hint: 'Randevu istemek için bir hizmet seçin.',
+    first: 'Saç kesimi',
+    firstDesc: 'Modern ve klasik kesimler',
+    social: 'Çalışmalarımızı görün',
 
-    book:'Randevu iste',
+    socialHint: 'Son kesimleri ve videoları hesaplarımızdan takip edin.',
 
-    location:'Molla Gürani, Fatih, İstanbul',
+    visit: 'İstanbul’da görüşelim.',
+    save: 'Rehbere kaydet',
+    name: 'Adınız',
+    service: 'Hizmet',
+    date: 'Tercih ettiğiniz tarih',
+    time: 'Tercih ettiğiniz saat',
 
-    call:'Bizi arayın',
+    note: 'Talebinizi WhatsApp üzerinden gönderebilirsiniz. Randevu, salonun onayıyla kesinleşir. Saatler İstanbul saatine göredir.',
 
-    directions:'Yol tarifi al',
+    send: 'WhatsApp’a geç',
 
-    services:'Tarzınızı seçin.',
+    hello: 'Merhaba Dubai Hair Artist, randevu almak istiyorum.',
 
-    serviceHint:'Randevu istemek için bir hizmet seçin.',
+    past: 'Lütfen ileri bir tarih ve saat seçin.',
 
-    connect:'Tüm bağlantılarımız bir arada.',
+    copied: 'Bağlantı kopyalandı',
 
-    visit:'Fatih’te görüşelim.',
+    failed: 'Bağlantıyı tarayıcınızdan kopyalayabilirsiniz.',
 
-    name:'Adınız',
+    share: 'Sayfayı paylaş',
+    close: 'Kapat',
+    rotate: '3D modeli döndür',
+    other: 'Diğer hizmetler',
+    website: 'Web sitesi',
 
-    service:'Hizmet',
-
-    date:'Tercih ettiğiniz tarih',
-
-    time:'Tercih ettiğiniz saat',
-
-    notice:'Talebinizi WhatsApp üzerinden gönderebilirsiniz. Randevu, salonun onayıyla kesinleşir. Saatler İstanbul saatine göredir.',
-
-    send:'WhatsApp’a geç',
-
-    other:'Diğer hizmetler',
-
-    hello:'Merhaba Dubai Hair Artist, randevu almak istiyorum.',
-
-    copied:'Bağlantı kopyalandı',
-
-    copyFail:'Bağlantı kopyalanamadı. Tarayıcıdan kopyalayabilirsiniz.',
-
-    past:'Lütfen ileri bir tarih ve saat seçin.',
-
-    share:'Sayfayı paylaş',
-
-    close:'Kapat',
-
-    cards:[
+    items: [
 
       ['Saç kesimi','Modern ve klasik kesimler'],
 
-      ['Sakal şekillendirme','Belirgin ve özenli hatlar'],
+      ['Sakal şekillendirme','Kesim ve şekillendirme'],
 
-      ['Cilt bakımı','Erkekler için cilt bakımı'],
+      ['Cilt bakımı','Temizlik ve bakım'],
 
-      ['Protein bakımı','Saç tipinize uygun bakım'],
+      ['Protein bakımı','Saç bakımı'],
 
-      ['Saç boyama','Size uygun rengi seçin'],
+      ['Saç boyama','Size uygun renk'],
 
       ['Saç şekillendirme','Son dokunuş']
-
-    ],
-
-    links:[
-
-      'Son çalışmalarımızı görün',
-
-      'Videolarımızı izleyin',
-
-      'Web sitesi ve paketler',
-
-      'İşletme profili',
-
-      'Salonun haritadaki konumu',
-
-      'Google Haritalar’da aç'
 
     ]
 
@@ -1942,83 +2113,61 @@ const DATA = {
 
   en: {
 
-    hero1:'A new look.',
+    h1: 'Your style.',
+    h2: 'An artist’s touch.',
 
-    hero2:'An artist’s touch.',
+    intro: 'From haircuts to beard grooming. Explore our services and request an appointment in Istanbul.',
 
-    intro:'Haircuts, beard styling and men’s grooming. Find your next look in the heart of Istanbul.',
+    book: 'Request an appointment',
+    menu: 'Services',
+    place: 'Fatih, Istanbul, Türkiye',
+    placeShort: 'Fatih, Istanbul',
+    call: 'Call us',
+    route: 'Get directions',
+    choose: 'Choose your look',
+    hint: 'Select a service to request an appointment.',
+    first: 'Haircut',
+    firstDesc: 'Modern and classic cuts',
+    social: 'Explore our work',
+    socialHint: 'Follow our latest looks and videos.',
+    visit: 'See you in Istanbul.',
+    save: 'Save contact',
+    name: 'Your name',
+    service: 'Service',
+    date: 'Preferred date',
+    time: 'Preferred time',
 
-    book:'Request an appointment',
+    note: 'WhatsApp will open so you can send your request. The salon must confirm your appointment. Times are in Istanbul time.',
 
-    location:'Molla Gürani, Fatih, Istanbul',
+    send: 'Continue to WhatsApp',
 
-    call:'Call us',
+    hello: 'Hello Dubai Hair Artist, I would like to request an appointment.',
 
-    directions:'Get directions',
+    past: 'Please choose a future date and time.',
 
-    services:'Choose your look.',
+    copied: 'Link copied',
 
-    serviceHint:'Choose a service to request an appointment.',
+    failed: 'Copy the link from your browser address bar.',
 
-    connect:'All our links, in one place.',
+    share: 'Share page',
+    close: 'Close',
+    rotate: 'Rotate 3D object',
+    other: 'Other service',
+    website: 'Website',
 
-    visit:'See you in Fatih.',
-
-    name:'Your name',
-
-    service:'Service',
-
-    date:'Preferred date',
-
-    time:'Preferred time',
-
-    notice:'WhatsApp will open so you can send your request. The salon must confirm your appointment. Times are in Istanbul time.',
-
-    send:'Continue to WhatsApp',
-
-    other:'Other service',
-
-    hello:'Hello Dubai Hair Artist, I would like to request an appointment.',
-
-    copied:'Link copied',
-
-    copyFail:'Could not copy. Copy the link from your browser.',
-
-    past:'Please choose a future date and time.',
-
-    share:'Share page',
-
-    close:'Close',
-
-    cards:[
+    items: [
 
       ['Haircut','Modern and classic cuts'],
 
-      ['Beard styling','Precision and definition'],
+      ['Beard styling','Trim and definition'],
 
-      ['Facial care','Men’s skin care'],
+      ['Facial care','Cleansing and care'],
 
-      ['Hair protein','Care for your hair type'],
+      ['Hair protein','Hair care'],
 
       ['Hair coloring','Find your shade'],
 
       ['Hair styling','The finishing touch']
-
-    ],
-
-    links:[
-
-      'See our latest looks',
-
-      'Watch our videos',
-
-      'Website and packages',
-
-      'Salon directory profile',
-
-      'Find us on the map',
-
-      'Open Google Maps'
 
     ]
 
@@ -2026,58 +2175,9 @@ const DATA = {
 
 };
 
-/* SOCIAL MEDIA LINKS */
-
-const ICONS = [
-  'scissors',
-  'beard',
-  'sparkle',
-  'drop',
-  'color',
-  'wind'
-];
-
-const LINKS = [
-
-  [
-    'Instagram',
-    'instagram',
-    'https://www.instagram.com/dubaihairartist/'
-  ],
-
-  [
-    'TikTok',
-    'tiktok',
-    'https://www.tiktok.com/@dubaihairartist'
-  ],
-
-  [
-    'Website',
-    'globe',
-    'https://dubaihairartist.shop/'
-  ],
-
-  [
-    'Seansım',
-    'calendar',
-    'https://bul.seansim.com/isletme/dubai-hair-artist-fatih/'
-  ],
-
-  [
-    'Yandex Maps',
-    'map',
-    'https://yandex.com.tr/maps/org/dubai_hair_artist/147918811287/'
-  ],
-
-  [
-    'Google Maps',
-    'map',
-    'https://maps.google.com/?q=Dubai+Hair+Artist+Fatih+Istanbul'
-  ]
-
-];
-
-/* UTILITIES */
+/* =========================================
+   INTERFACE ENGINE
+========================================= */
 
 const $ = id => document.getElementById(id);
 
@@ -2087,33 +2187,42 @@ const icon = id => `
   </svg>
 `;
 
+const icons = [
+
+  'scissors',
+  'beard',
+  'sparkles',
+  'drop',
+  'color',
+  'wind'
+
+];
+
 let lang = 'ar';
-let timer;
+let toastTimer;
 
-/* LANGUAGE SWITCHER */
+function setLang(value) {
 
-function setLang(l) {
+  lang = T[value] ? value : 'ar';
 
-  lang = DATA[l] ? l : 'ar';
-
-  const d = DATA[lang];
+  const d = T[lang];
 
   document.documentElement.lang = lang;
 
   document.documentElement.dir =
     lang === 'ar' ? 'rtl' : 'ltr';
 
-  document.querySelectorAll('[data-t]').forEach(e => {
+  document.querySelectorAll('[data-t]').forEach(el => {
 
-    e.textContent = d[e.dataset.t];
+    el.textContent = d[el.dataset.t];
 
   });
 
-  document.querySelectorAll('[data-lang]').forEach(b => {
+  document.querySelectorAll('[data-lang]').forEach(el => {
 
-    b.setAttribute(
+    el.setAttribute(
       'aria-pressed',
-      String(b.dataset.lang === lang)
+      String(el.dataset.lang === lang)
     );
 
   });
@@ -2122,68 +2231,52 @@ function setLang(l) {
 
   $('close').setAttribute('aria-label',d.close);
 
-  const selected = $('service').value;
+  $('spin').setAttribute('aria-label',d.rotate);
 
-  /* GENERATE SERVICE CARDS */
+  const prev = $('service').value;
 
-  $('services').innerHTML = d.cards.map((c,i) => `
+  $('services').innerHTML = d.items.slice(1).map((s,j) => `
 
-    <button class="service" data-service="${i}">
+    <button class="service-row"
+            data-service="${j+1}">
 
-      <span class="top">
+      <span class="num">
+        0${j+2}
+      </span>
 
-        <span class="tile-icon">
-          ${icon(ICONS[i])}
-        </span>
-
-        <span class="num" dir="ltr">
-          0${i+1} /
-        </span>
-
+      <span class="row-icon">
+        ${icon(icons[j+1])}
       </span>
 
       <span>
 
-        <strong class="service-name">
-          ${c[0]}
-        </strong>
+        <b>${s[0]}</b>
 
-        <span class="service-desc">
-          ${c[1]}
-        </span>
+        <small>${s[1]}</small>
 
+      </span>
+
+      <span class="out">
+        ${icon('arrow')}
       </span>
 
     </button>
 
   `).join('');
 
-  /* GENERATE SOCIAL LINK CARDS */
+  $('directory').innerHTML = CONFIG.links.map((v,i) => `
 
-  $('links').innerHTML = LINKS.map((v,i) => `
-
-    <a class="link"
-       href="${v[2]}"
+    <a href="${v[2]}"
        target="_blank"
        rel="noopener">
 
-      <span class="link-icon">
-        ${icon(v[1])}
-      </span>
+      ${icon(v[1])}
 
       <span>
-
-        <strong>
-          ${v[0]}
-        </strong>
-
-        <small>
-          ${d.links[i]}
-        </small>
-
+        ${i === 0 ? d.website : v[0]}
       </span>
 
-      <span class="arrow">
+      <span class="out">
         ${icon('arrow')}
       </span>
 
@@ -2191,67 +2284,60 @@ function setLang(l) {
 
   `).join('');
 
-  /* UPDATE BOOKING SERVICES */
-
-  $('service').innerHTML = d.cards.map((c,i) => `
+  $('service').innerHTML = d.items.map((s,i) => `
 
     <option value="${i}">
-      ${c[0]}
+      ${s[0]}
     </option>
 
   `).join('') +
 
   `<option value="6">${d.other}</option>`;
 
-  if(selected !== '') {
+  if(prev !== '') {
 
-    $('service').value = selected;
+    $('service').value = prev;
 
   }
 
   try {
 
-    localStorage.setItem('dha-lang',lang);
+    localStorage.setItem(
+      'dha-v3-language',
+      lang
+    );
 
   } catch {}
 
 }
 
-/* ISTANBUL TIMEZONE */
+/* =========================================
+   ISTANBUL TIMEZONE & APPOINTMENT REQUEST
+========================================= */
 
-function istanbulNow() {
+function nowTR() {
 
-  const p = new Intl.DateTimeFormat('en-GB',{
+  const parts = new Intl.DateTimeFormat('en-GB',{
 
-    timeZone:'Europe/Istanbul',
-
-    year:'numeric',
-
-    month:'2-digit',
-
-    day:'2-digit',
-
-    hour:'2-digit',
-
-    minute:'2-digit',
-
-    hourCycle:'h23'
+    timeZone: 'Europe/Istanbul',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23'
 
   }).formatToParts(new Date());
 
-  const g = k => p.find(x => x.type === k).value;
+  const g = k => parts.find(x => x.type === k).value;
 
   return `${g('year')}-${g('month')}-${g('day')}T${g('hour')}:${g('minute')}`;
 
 }
 
-/* OPEN BOOKING MODAL */
+function book(i = 0) {
 
-function openBook(i = 0) {
-
-  const now = istanbulNow();
-
-  $('date').min = now.slice(0,10);
+  $('date').min = nowTR().slice(0,10);
 
   if(
     !$('date').value ||
@@ -2270,76 +2356,54 @@ function openBook(i = 0) {
 
 }
 
-/* CLICK EVENTS */
-
 document.addEventListener('click',e => {
 
   const l = e.target.closest('[data-lang]');
 
-  if(l) {
-
-    setLang(l.dataset.lang);
-
-  }
-
   const b = e.target.closest('[data-book]');
-
-  if(b) {
-
-    openBook();
-
-  }
 
   const s = e.target.closest('[data-service]');
 
-  if(s) {
+  if(l) setLang(l.dataset.lang);
 
-    openBook(Number(s.dataset.service));
+  if(b) book();
 
-  }
+  if(s) book(Number(s.dataset.service));
 
 });
-
-/* CLOSE BOOKING MODAL */
 
 $('close').onclick = () => $('booking').close();
 
 $('booking').addEventListener('click',e => {
 
-  if(e.target === $('booking')) {
+  if(e.target !== $('booking')) return;
 
-    const r = $('booking').getBoundingClientRect();
+  const r = $('booking').getBoundingClientRect();
 
-    if(
-      e.clientX < r.left ||
-      e.clientX > r.right ||
-      e.clientY < r.top ||
-      e.clientY > r.bottom
-    ) {
+  if(
+    e.clientX < r.left ||
+    e.clientX > r.right ||
+    e.clientY < r.top ||
+    e.clientY > r.bottom
+  ) {
 
-      $('booking').close();
-
-    }
+    $('booking').close();
 
   }
 
 });
 
-/* WHATSAPP BOOKING REQUEST */
-
 $('form').addEventListener('submit',e => {
 
   e.preventDefault();
 
-  const d = DATA[lang];
+  const d = T[lang];
 
   const name = $('name').value.trim();
 
   const date = $('date').value;
 
   const time = $('time').value;
-
-  const i = Number($('service').value);
 
   if(!name) {
 
@@ -2349,13 +2413,17 @@ $('form').addEventListener('submit',e => {
 
   }
 
-  if(`${date}T${time}` <= istanbulNow()) {
+  if(`${date}T${time}` <= nowTR()) {
 
     $('error').textContent = d.past;
 
     return;
 
   }
+
+  const s =
+    d.items[Number($('service').value)]?.[0] ||
+    d.other;
 
   const msg = [
 
@@ -2365,7 +2433,7 @@ $('form').addEventListener('submit',e => {
 
     `${d.name}: ${name}`,
 
-    `${d.service}: ${d.cards[i]?.[0] || d.other}`,
+    `${d.service}: ${s}`,
 
     `${d.date}: ${date}`,
 
@@ -2373,31 +2441,33 @@ $('form').addEventListener('submit',e => {
 
   ].join('\n');
 
-  window.location.href =
-    'https://wa.me/905553336652?text=' +
+  location.href =
+    'https://wa.me/' +
+    CONFIG.booking +
+    '?text=' +
     encodeURIComponent(msg);
 
 });
 
-/* TOAST NOTIFICATION */
+/* =========================================
+   SHARING & NOTIFICATIONS
+========================================= */
 
-function toast(t) {
+function toast(msg) {
 
-  $('toast').textContent = t;
+  $('toast').textContent = msg;
 
   $('toast').hidden = false;
 
-  clearTimeout(timer);
+  clearTimeout(toastTimer);
 
-  timer = setTimeout(() => {
+  toastTimer = setTimeout(() => {
 
     $('toast').hidden = true;
 
-  },2400);
+  },2600);
 
 }
-
-/* NATIVE SHARE */
 
 $('share').onclick = async () => {
 
@@ -2407,9 +2477,9 @@ $('share').onclick = async () => {
 
       await navigator.share({
 
-        title:'Dubai Hair Artist',
+        title: CONFIG.name,
 
-        url:location.href
+        url: location.href
 
       });
 
@@ -2417,7 +2487,7 @@ $('share').onclick = async () => {
 
       await navigator.clipboard.writeText(location.href);
 
-      toast(DATA[lang].copied);
+      toast(T[lang].copied);
 
     }
 
@@ -2425,7 +2495,7 @@ $('share').onclick = async () => {
 
     if(e.name !== 'AbortError') {
 
-      toast(DATA[lang].copyFail);
+      toast(T[lang].failed);
 
     }
 
@@ -2433,59 +2503,1229 @@ $('share').onclick = async () => {
 
 };
 
-/* INTERACTIVE 3D PARALLAX */
+/* DIGITAL VCARD / NFC READY */
 
-if(
-  matchMedia(
-    '(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)'
-  ).matches
-) {
+$('save').onclick = () => {
 
-  const art = $('art');
+  const v = [
 
-  art.addEventListener('pointermove',e => {
+    'BEGIN:VCARD',
 
-    const r = art.getBoundingClientRect();
+    'VERSION:3.0',
 
-    art.style.setProperty(
+    'FN:Dubai Hair Artist',
 
-      '--ry',
+    'N:;Dubai Hair Artist;;;',
 
-      `${((e.clientX-r.left)/r.width-.5)*20}deg`
+    'ORG:Dubai Hair Artist',
 
-    );
+    'TEL;TYPE=WORK,VOICE:' + CONFIG.phone,
 
-    art.style.setProperty(
+    'TEL;TYPE=WORK:+' + CONFIG.booking,
 
-      '--rx',
+    'URL:https://dubaihairartist.shop/',
 
-      `${(.5-(e.clientY-r.top)/r.height)*15}deg`
+    'END:VCARD'
 
-    );
+  ].join('\r\n');
 
-  });
+  const url = URL.createObjectURL(
 
-  art.addEventListener('pointerleave',() => {
+    new Blob([v],{
 
-    art.style.setProperty('--rx','0deg');
+      type: 'text/vcard;charset=utf-8'
 
-    art.style.setProperty('--ry','0deg');
+    })
 
-  });
+  );
 
-}
+  const a = document.createElement('a');
+
+  a.href = url;
+
+  a.download = 'Dubai-Hair-Artist.vcf';
+
+  document.body.append(a);
+
+  a.click();
+
+  a.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+
+};
 
 /* INITIALIZATION */
 
 try {
 
-  lang = localStorage.getItem('dha-lang') || 'ar';
+  lang =
+    localStorage.getItem('dha-v3-language') ||
+    'ar';
 
 } catch {}
 
 setLang(lang);
 
 $('year').textContent = new Date().getFullYear();
+
+document.querySelectorAll('[data-map]').forEach(a => {
+
+  a.href = CONFIG.maps;
+
+});
+
+/* =========================================
+   BRANDCRAFT NATIVE 3D ENGINE
+   WebGL + Canvas Software Rendering
+========================================= */
+
+function createSculpture() {
+
+  const canvas = $('scene');
+
+  const stage = $('stage');
+
+  const gl = canvas.getContext('webgl',{
+
+    alpha: true,
+
+    antialias: true,
+
+    premultipliedAlpha: false
+
+  });
+
+  const ctx = gl ? null : canvas.getContext('2d');
+
+  if(!gl && !ctx) return;
+
+  /* VERTEX SHADER */
+
+  const vs = `
+
+    attribute vec3 pos,norm,col;
+
+    uniform float ax,ay,aspect;
+
+    varying vec3 N,P,C;
+
+    vec3 turn(vec3 v) {
+
+      float x=cos(ax);
+      float s=sin(ax);
+      float y=cos(ay);
+      float t=sin(ay);
+
+      v=vec3(
+        v.x,
+        y*v.y-t*v.z,
+        t*v.y+y*v.z
+      );
+
+      return vec3(
+        x*v.x+s*v.z,
+        v.y,
+        -s*v.x+x*v.z
+      );
+
+    }
+
+    void main() {
+
+      P=turn(pos)+vec3(0,0,-7.4);
+
+      N=turn(norm);
+
+      C=col;
+
+      float f=2.7;
+
+      gl_Position=vec4(
+        P.x*f/aspect,
+        P.y*f,
+        -1.002*P.z-.2002,
+        -P.z
+      );
+
+    }
+
+  `;
+
+  /* METALLIC MATERIAL SHADER */
+
+  const fs = `
+
+    precision mediump float;
+
+    varying vec3 N,P,C;
+
+    void main() {
+
+      vec3 n=normalize(N);
+
+      vec3 v=normalize(-P);
+
+      vec3 r=reflect(-v,n);
+
+      vec3 l=normalize(vec3(-.6,1.,1.));
+
+      float d=max(dot(n,l),0.);
+
+      float s=pow(
+        max(dot(n,normalize(l+v)),0.),
+        48.
+      );
+
+      float band=pow(
+        max(0.,1.-abs(r.x+.35)),
+        10.
+      );
+
+      float fill=pow(
+        max(0.,1.-abs(r.y-.5)),
+        6.
+      );
+
+      float rim=pow(
+        1.-max(dot(n,v),0.),
+        3.
+      );
+
+      vec3 c=C*(
+        .34+.64*d+.72*band+.33*fill
+      )+vec3(
+        1.,.94,.79
+      )*(s*.9+rim*.18);
+
+      gl_FragColor=vec4(
+        clamp(c,0.,1.),
+        1.
+      );
+
+    }
+
+  `;
+
+  function shader(type,src) {
+
+    const s = gl.createShader(type);
+
+    gl.shaderSource(s,src);
+
+    gl.compileShader(s);
+
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) {
+
+      throw Error(gl.getShaderInfoLog(s));
+
+    }
+
+    return s;
+
+  }
+
+  let program,ax,ay,aspect;
+
+  if(gl) {
+
+    program = gl.createProgram();
+
+    gl.attachShader(
+
+      program,
+
+      shader(gl.VERTEX_SHADER,vs)
+
+    );
+
+    gl.attachShader(
+
+      program,
+
+      shader(gl.FRAGMENT_SHADER,fs)
+
+    );
+
+    gl.linkProgram(program);
+
+    if(!gl.getProgramParameter(program,gl.LINK_STATUS)) {
+
+      throw Error('WebGL link failed');
+
+    }
+
+    gl.useProgram(program);
+
+  }
+
+  /* THREE-DIMENSIONAL GEOMETRY */
+
+  const vertices = [];
+
+  const G = [.9,.67,.31];
+
+  const S = [.67,.70,.72];
+
+  const D = [.29,.20,.10];
+
+  const PI = Math.PI;
+
+  function vertex(p,n,c,a,z) {
+
+    a += .28;
+
+    const co = Math.cos(a);
+
+    const si = Math.sin(a);
+
+    vertices.push(
+
+      p[0]*co-p[1]*si,
+
+      p[0]*si+p[1]*co,
+
+      p[2]+z,
+
+      n[0]*co-n[1]*si,
+
+      n[0]*si+n[1]*co,
+
+      n[2],
+
+      ...c
+
+    );
+
+  }
+
+  function tri(p,q,r,n,m,k,c,a,z) {
+
+    vertex(p,n,c,a,z);
+
+    vertex(q,m,c,a,z);
+
+    vertex(r,k,c,a,z);
+
+  }
+
+  /* EXTRUDED METAL MESH */
+
+  function poly(points,depth,c,a=0,z=0) {
+
+    let area = 0;
+
+    for(let i=0;i<points.length;i++) {
+
+      const p = points[i];
+
+      const q = points[(i+1)%points.length];
+
+      area += p[0]*q[1]-q[0]*p[1];
+
+    }
+
+    if(area<0) {
+
+      points=points.slice().reverse();
+
+    }
+
+    const center=points.reduce(
+
+      (v,p)=>[
+
+        v[0]+p[0]/points.length,
+
+        v[1]+p[1]/points.length
+
+      ],
+
+      [0,0]
+
+    );
+
+    const h = depth/2;
+
+    const b = Math.min(.04,h*.6);
+
+    const layers = [
+
+      [h,.86],
+
+      [h-b,1],
+
+      [-h+b,1],
+
+      [-h,.86]
+
+    ];
+
+    const at = (p,l) => [
+
+      center[0]+(p[0]-center[0])*layers[l][1],
+
+      center[1]+(p[1]-center[1])*layers[l][1],
+
+      layers[l][0]
+
+    ];
+
+    for(let i=0;i<points.length;i++) {
+
+      const p=points[i];
+
+      const q=points[(i+1)%points.length];
+
+      const dx=q[0]-p[0];
+
+      const dy=q[1]-p[1];
+
+      const len=Math.hypot(dx,dy);
+
+      const nx=dy/len;
+
+      const ny=-dx/len;
+
+      tri(
+
+        [center[0],center[1],h],
+
+        at(p,0),
+
+        at(q,0),
+
+        [0,0,1],[0,0,1],[0,0,1],
+
+        c,a,z
+
+      );
+
+      tri(
+
+        [center[0],center[1],-h],
+
+        at(q,3),
+
+        at(p,3),
+
+        [0,0,-1],[0,0,-1],[0,0,-1],
+
+        c,a,z
+
+      );
+
+      for(let j=0;j<3;j++) {
+
+        const nz=j===0?.65:j===2?-.65:0;
+
+        const L=Math.hypot(1,nz);
+
+        const n=[nx/L,ny/L,nz/L];
+
+        tri(
+
+          at(p,j),
+
+          at(p,j+1),
+
+          at(q,j),
+
+          n,n,n,c,a,z
+
+        );
+
+        tri(
+
+          at(q,j),
+
+          at(p,j+1),
+
+          at(q,j+1),
+
+          n,n,n,c,a,z
+
+        );
+
+      }
+
+    }
+
+  }
+
+  /* TORUS HANDLE GEOMETRY */
+
+  function ring(cx,cy,R,r,sx,sy,c,a=0,z=0) {
+
+    const U=gl?72:40;
+
+    const V=gl?20:12;
+
+    function point(u,v) {
+
+      const co=Math.cos(u);
+
+      const si=Math.sin(u);
+
+      const cv=Math.cos(v);
+
+      const sv=Math.sin(v);
+
+      const n=[co*cv/sx,si*cv/sy,sv];
+
+      const L=Math.hypot(...n);
+
+      return [
+
+        [
+
+          cx+(R+r*cv)*co*sx,
+
+          cy+(R+r*cv)*si*sy,
+
+          r*sv
+
+        ],
+
+        n.map(x=>x/L)
+
+      ];
+
+    }
+
+    for(let i=0;i<U;i++) {
+
+      for(let j=0;j<V;j++) {
+
+        const p=point(
+
+          i*2*PI/U,
+
+          j*2*PI/V
+
+        );
+
+        const q=point(
+
+          (i+1)*2*PI/U,
+
+          j*2*PI/V
+
+        );
+
+        const r1=point(
+
+          (i+1)*2*PI/U,
+
+          (j+1)*2*PI/V
+
+        );
+
+        const s=point(
+
+          i*2*PI/U,
+
+          (j+1)*2*PI/V
+
+        );
+
+        tri(
+
+          p[0],q[0],r1[0],
+
+          p[1],q[1],r1[1],
+
+          c,a,z
+
+        );
+
+        tri(
+
+          p[0],r1[0],s[0],
+
+          p[1],r1[1],s[1],
+
+          c,a,z
+
+        );
+
+      }
+
+    }
+
+  }
+
+  function disk(x,y,r,depth,c,z) {
+
+    poly(
+
+      Array.from({length:48},(_,i)=>[
+
+        x+r*Math.cos(i*2*PI/48),
+
+        y+r*Math.sin(i*2*PI/48)
+
+      ]),
+
+      depth,c,0,z
+
+    );
+
+  }
+
+  /* CREATE THE SIGNATURE SCISSORS */
+
+  for(const [a,z] of [
+
+    [-.47,-.115],
+
+    [.47,.115]
+
+  ]) {
+
+    ring(
+
+      0,-1.16,.35,.092,
+
+      1,1.13,G,a,z
+
+    );
+
+    poly([
+
+      [-.11,-.86],
+
+      [.11,-.86],
+
+      [.16,-.30],
+
+      [.19,.16],
+
+      [-.18,.16],
+
+      [-.14,-.33]
+
+    ],.19,G,a,z);
+
+    poly([
+
+      [-.19,-.12],
+
+      [.19,-.12],
+
+      [.20,.32],
+
+      [.14,1.12],
+
+      [-.025,1.94],
+
+      [-.14,1.26],
+
+      [-.20,.40]
+
+    ],.18,S,a,z);
+
+    poly([
+
+      [-.17,.19],
+
+      [-.05,.19],
+
+      [-.045,1.64],
+
+      [-.12,1.14]
+
+    ],.035,G,a,z+.105);
+
+  }
+
+  disk(0,0,.18,.16,G,.22);
+
+  ring(
+
+    0,0,.105,.023,
+
+    1,1,D,0,.314
+
+  );
+
+  poly([
+
+    [-.075,-.015],
+
+    [.075,-.015],
+
+    [.075,.015],
+
+    [-.075,.015]
+
+  ],.018,D,-.35,.343);
+
+  /* HARDWARE ACCELERATED RENDERER */
+
+  if(gl) {
+
+    const buffer=gl.createBuffer();
+
+    gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+
+    gl.bufferData(
+
+      gl.ARRAY_BUFFER,
+
+      new Float32Array(vertices),
+
+      gl.STATIC_DRAW
+
+    );
+
+    for(const [name,offset] of [
+
+      ['pos',0],
+
+      ['norm',12],
+
+      ['col',24]
+
+    ]) {
+
+      const loc=gl.getAttribLocation(program,name);
+
+      gl.enableVertexAttribArray(loc);
+
+      gl.vertexAttribPointer(
+
+        loc,
+
+        3,
+
+        gl.FLOAT,
+
+        false,
+
+        36,
+
+        offset
+
+      );
+
+    }
+
+    ax=gl.getUniformLocation(program,'ax');
+
+    ay=gl.getUniformLocation(program,'ay');
+
+    aspect=gl.getUniformLocation(program,'aspect');
+
+    gl.enable(gl.DEPTH_TEST);
+
+    gl.clearColor(0,0,0,0);
+
+  }
+
+  /* SOFTWARE 3D FALLBACK */
+
+  function software(A,B,W,H) {
+
+    const ca=Math.cos(A);
+
+    const sa=Math.sin(A);
+
+    const cb=Math.cos(B);
+
+    const sb=Math.sin(B);
+
+    const f=H*1.35;
+
+    const faces=[];
+
+    function turn(x,y,z) {
+
+      const Y=cb*y-sb*z;
+
+      const Z=sb*y+cb*z;
+
+      return [
+
+        ca*x+sa*Z,
+
+        Y,
+
+        -sa*x+ca*Z
+
+      ];
+
+    }
+
+    function unit(v) {
+
+      const L=Math.hypot(...v)||1;
+
+      return v.map(x=>x/L);
+
+    }
+
+    function dot(a,b) {
+
+      return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+
+    }
+
+    const L=unit([-.6,1,1]);
+
+    for(let i=0;i<vertices.length;i+=27) {
+
+      let pos=[];
+
+      let N=[0,0,0];
+
+      let depth=0;
+
+      for(let j=0;j<3;j++) {
+
+        const k=i+j*9;
+
+        const p=turn(
+
+          vertices[k],
+
+          vertices[k+1],
+
+          vertices[k+2]
+
+        );
+
+        const n=turn(
+
+          vertices[k+3],
+
+          vertices[k+4],
+
+          vertices[k+5]
+
+        );
+
+        p[2]-=7.4;
+
+        depth+=p[2]/3;
+
+        pos.push([
+
+          W/2+f*p[0]/-p[2],
+
+          H/2-f*p[1]/-p[2]
+
+        ]);
+
+        for(let a=0;a<3;a++) {
+
+          N[a]+=n[a]/3;
+
+        }
+
+      }
+
+      N=unit(N);
+
+      if(N[2]<-.035) continue;
+
+      const V=[0,0,1];
+
+      const nv=dot(N,V);
+
+      const R=N.map((n,k)=>2*nv*n-V[k]);
+
+      const dif=Math.max(dot(N,L),0);
+
+      const spec=Math.pow(
+
+        Math.max(
+
+          dot(N,unit([L[0],L[1],L[2]+1])),
+
+          0
+
+        ),
+
+        48
+
+      );
+
+      const band=Math.pow(
+
+        Math.max(0,1-Math.abs(R[0]+.35)),
+
+        10
+
+      );
+
+      const fill=Math.pow(
+
+        Math.max(0,1-Math.abs(R[1]-.5)),
+
+        6
+
+      );
+
+      const rim=Math.pow(
+
+        1-Math.max(nv,0),
+
+        3
+
+      );
+
+      const factor=
+
+        .34+.64*dif+.72*band+.33*fill;
+
+      const hi=spec*.9+rim*.18;
+
+      const rgb=[0,1,2].map(a=>
+
+        Math.round(
+
+          255*Math.min(
+
+            1,
+
+            Math.max(
+
+              0,
+
+              vertices[i+6+a]*factor+
+
+              [1,.94,.79][a]*hi
+
+            )
+
+          )
+
+        )
+
+      );
+
+      faces.push({
+
+        pos,
+
+        depth,
+
+        color:`rgb(${rgb.join(',')})`
+
+      });
+
+    }
+
+    faces.sort((a,b)=>a.depth-b.depth);
+
+    ctx.clearRect(0,0,W,H);
+
+    ctx.lineWidth=.7;
+
+    for(const face of faces) {
+
+      const [p,q,r]=face.pos;
+
+      ctx.beginPath();
+
+      ctx.moveTo(...p);
+
+      ctx.lineTo(...q);
+
+      ctx.lineTo(...r);
+
+      ctx.closePath();
+
+      ctx.fillStyle=ctx.strokeStyle=face.color;
+
+      ctx.fill();
+
+      ctx.stroke();
+
+    }
+
+  }
+
+  /* ADAPTIVE ANIMATION ENGINE */
+
+  const reduced=matchMedia(
+
+    '(prefers-reduced-motion: reduce)'
+
+  ).matches;
+
+  let x=.11;
+
+  let y=.35;
+
+  let tx=.11;
+
+  let ty=.35;
+
+  let spin=0;
+
+  let target=0;
+
+  let visible=true;
+
+  let frame=0;
+
+  let dead=false;
+
+  function draw(t=0) {
+
+    if(dead) return;
+
+    const w=stage.clientWidth;
+
+    const h=stage.clientHeight;
+
+    const dpr=Math.min(devicePixelRatio||1,1.75);
+
+    if(!w||!h) return;
+
+    const W=Math.round(w*dpr);
+
+    const H=Math.round(h*dpr);
+
+    if(canvas.width!==W||canvas.height!==H) {
+
+      canvas.width=W;
+
+      canvas.height=H;
+
+      if(gl) gl.viewport(0,0,W,H);
+
+    }
+
+    x+=(tx-x)*.09;
+
+    y+=(ty-y)*.09;
+
+    spin+=(target-spin)*.065;
+
+    const motion=reduced?0:Math.sin(t*.0009)*.12;
+
+    if(gl) {
+
+      gl.uniform1f(ax,y+spin+motion);
+
+      gl.uniform1f(ay,x);
+
+      gl.uniform1f(aspect,W/H);
+
+      gl.clear(
+
+        gl.COLOR_BUFFER_BIT|
+
+        gl.DEPTH_BUFFER_BIT
+
+      );
+
+      gl.drawArrays(
+
+        gl.TRIANGLES,
+
+        0,
+
+        vertices.length/9
+
+      );
+
+    } else {
+
+      software(y+spin+motion,x,W,H);
+
+    }
+
+    stage.classList.add('ready');
+
+  }
+
+  let last=0;
+
+  function tick(t) {
+
+    frame=0;
+
+    if(!visible||document.hidden||dead) return;
+
+    if(gl||t-last>40) {
+
+      draw(t);
+
+      last=t;
+
+    }
+
+    if(!reduced||Math.abs(spin-target)>.005) {
+
+      frame=requestAnimationFrame(tick);
+
+    }
+
+  }
+
+  function wake() {
+
+    if(
+
+      !frame &&
+
+      visible &&
+
+      !document.hidden &&
+
+      !dead
+
+    ) {
+
+      frame=requestAnimationFrame(tick);
+
+    }
+
+  }
+
+  $('spin').hidden=false;
+
+  $('spin').onclick=()=>{
+
+    target+=2*PI;
+
+    if(reduced) {
+
+      spin=target;
+
+      ty+=PI/4;
+
+      y=ty;
+
+      draw();
+
+    } else {
+
+      wake();
+
+    }
+
+  };
+
+  /* DESKTOP POINTER INTERACTION */
+
+  if(
+
+    matchMedia('(hover:hover) and (pointer:fine)').matches &&
+
+    !reduced
+
+  ) {
+
+    stage.addEventListener('pointermove',e=>{
+
+      const r=stage.getBoundingClientRect();
+
+      ty=.35+(e.clientX-r.left-r.width/2)/r.width*.85;
+
+      tx=.11+(e.clientY-r.top-r.height/2)/r.height*.5;
+
+    });
+
+    stage.addEventListener('pointerleave',()=>{
+
+      tx=.11;
+
+      ty=.35;
+
+    });
+
+  }
+
+  /* PAUSE RENDERING WHEN OUT OF VIEW */
+
+  if('IntersectionObserver' in window) {
+
+    new IntersectionObserver(([e])=>{
+
+      visible=e.isIntersecting;
+
+      if(!visible&&frame) {
+
+        cancelAnimationFrame(frame);
+
+        frame=0;
+
+      }
+
+      if(visible) wake();
+
+    },{
+
+      threshold:.01
+
+    }).observe(stage);
+
+  }
+
+  document.addEventListener('visibilitychange',()=>{
+
+    if(document.hidden&&frame) {
+
+      cancelAnimationFrame(frame);
+
+      frame=0;
+
+    } else {
+
+      wake();
+
+    }
+
+  });
+
+  window.addEventListener('resize',()=>{
+
+    draw();
+
+    wake();
+
+  });
+
+  canvas.addEventListener('webglcontextlost',e=>{
+
+    e.preventDefault();
+
+    dead=true;
+
+    if(frame) cancelAnimationFrame(frame);
+
+    stage.classList.remove('ready');
+
+    $('spin').hidden=true;
+
+  });
+
+  draw();
+
+  wake();
+
+}
+
+/* LAUNCH 3D EXPERIENCE */
+
+try {
+
+  createSculpture();
+
+} catch(e) {
+
+  console.warn('3D fallback',e);
+
+  $('stage').classList.remove('ready');
+
+  $('spin').hidden=true;
+
+}
 
 </script>
 
